@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">17 of 17 variables · ADaMIG v1.3 / OCCDS v1.1 / NCA v1.0</p>
 <ul class="list" id="list"><li class="grp"><b>Identifiers</b></li><li><details class="row" id="ADCM-ASEQ">
-<summary><span class="vn">ASEQ</span><span class="lab">Analysis Sequence Number</span>
+<summary><span class="vn">ASEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each ADCM record unique within a subject. Usually one record per CM record, more if one medication maps to several ATC classes.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-CMSEQ">CMSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="ADCM-CMSEQ">
-<summary><span class="vn">CMSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">CMSEQ</span><span class="lab">Copied from CM</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">CMSEQ copied from SDTM CM.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMSEQ">CMSEQ <small>(CM)</small></button></div></div>
 
 </div></details></li><li class="grp"><b>Treatment</b></li><li><details class="row" id="ADCM-TRTA">
-<summary><span class="vn">TRTA</span><span class="lab">Actual Treatment</span>
+<summary><span class="vn">TRTA</span><span class="lab">Treatment for summaries</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The actual treatment, usually TRT01A from ADSL.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTxxA">TRTxxA <small>(ADSL)</small></button></div></div>
 
 </div></details></li><li class="grp"><b>Dictionary and coding</b></li><li><details class="row" id="ADCM-CMTRT">
-<summary><span class="vn">CMTRT</span><span class="lab">Reported Name of Drug, Med, or Therapy</span>
+<summary><span class="vn">CMTRT</span><span class="lab">Verbatim name, copied from CM</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Copied from CM.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMTRT">CMTRT <small>(CM)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADCM-CMDECOD">
-<summary><span class="vn">CMDECOD</span><span class="lab">Standardized Medication Name</span>
+<summary><span class="vn">CMDECOD</span><span class="lab">Coded name, copied from CM</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The WHODrug preferred name, copied from CM. Con-med tables count subjects by this.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMDECOD">CMDECOD <small>(CM)</small></button><button class="rel in" data-go="ADCM-AOCCPFL">AOCCPFL</button></div></div>
 
 </div></details></li><li><details class="row" id="ADCM-ATCy">
-<summary><span class="vn">ATCy</span><span class="lab">ATC Level y Text</span>
+<summary><span class="vn">ATCy</span><span class="lab">ATC class text, e.g. ATC2</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The ATC class text at level y, e.g. ATC1 = 'NERVOUS SYSTEM', ATC2 = 'ANALGESICS'. One variable per level you analyse.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-CMDECOD">CMDECOD</button><button class="rel in" data-go="CMCLAS">CMCLAS <small>(CM)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADCM-ATCyCD">
-<summary><span class="vn">ATCyCD</span><span class="lab">ATC Level y Code</span>
+<summary><span class="vn">ATCyCD</span><span class="lab">ATC class code, e.g. N02</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The ATC code at level y, e.g. ATC2CD = 'N02'.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-ATCy">ATCy</button></div></div>
 
 </div></details></li><li class="grp"><b>Timing</b></li><li><details class="row" id="ADCM-ASTDT">
-<summary><span class="vn">ASTDT</span><span class="lab">Analysis Start Date</span>
+<summary><span class="vn">ASTDT</span><span class="lab">Start date, imputed if needed</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The medication start date as a numeric date, with partial dates imputed per the SAP.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-ASTDTF">ASTDTF</button><button class="rel in" data-go="ADCM-PREFL">PREFL</button><button class="rel in" data-go="CMSTDTC">CMSTDTC <small>(CM)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/date-imputation/" data-go="date-imputation"><small>Tool</small>Date imputation <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADCM-ASTDTF">
-<summary><span class="vn">ASTDTF</span><span class="lab">Analysis Start Date Imputation Flag</span>
+<summary><span class="vn">ASTDTF</span><span class="lab">Which part was imputed</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">D, M or Y depending on which part of the start date was imputed.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-ASTDT">ASTDT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/date-imputation/" data-go="date-imputation"><small>Tool</small>Date imputation <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADCM-AENDT">
-<summary><span class="vn">AENDT</span><span class="lab">Analysis End Date</span>
+<summary><span class="vn">AENDT</span><span class="lab">End date, imputed if needed</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The medication end date as a numeric date.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-AENDTF">AENDTF</button><button class="rel in" data-go="CMENDTC">CMENDTC <small>(CM)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/date-imputation/" data-go="date-imputation"><small>Tool</small>Date imputation <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADCM-AENDTF">
-<summary><span class="vn">AENDTF</span><span class="lab">Analysis End Date Imputation Flag</span>
+<summary><span class="vn">AENDTF</span><span class="lab">Which part was imputed</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">D, M or Y depending on which part of the end date was imputed.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-AENDT">AENDT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/date-imputation/" data-go="date-imputation"><small>Tool</small>Date imputation <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADCM-ASTDY">
-<summary><span class="vn">ASTDY</span><span class="lab">Analysis Start Relative Day</span>
+<summary><span class="vn">ASTDY</span><span class="lab">Study day it started</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Days from the anchor (usually TRTSDT) to ASTDT.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-ASTDT">ASTDT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li class="grp"><b>Analysis flags</b></li><li><details class="row" id="ADCM-PREFL">
-<summary><span class="vn">PREFL</span><span class="lab">Pre-treatment Flag</span>
+<summary><span class="vn">PREFL</span><span class="lab">Taken before first dose</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">'Y' if the medication started (or was taken) before first study treatment: a prior medication.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-ONTRTFL">ONTRTFL</button><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT <small>(ADSL)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADCM-ONTRTFL">
-<summary><span class="vn">ONTRTFL</span><span class="lab">On Treatment Record Flag</span>
+<summary><span class="vn">ONTRTFL</span><span class="lab">Taken during treatment</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">'Y' if the medication was taken at any point during the on-treatment period: a concomitant medication.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-PREFL">PREFL</button><button class="rel in" data-go="ADCM-FUPFL">FUPFL</button><button class="rel in" data-go="ADSL-TRTEDT">TRTEDT <small>(ADSL)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADCM-FUPFL">
-<summary><span class="vn">FUPFL</span><span class="lab">Follow-up Flag</span>
+<summary><span class="vn">FUPFL</span><span class="lab">Started in follow-up</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">'Y' if the medication started during the post-treatment follow-up period.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-ONTRTFL">ONTRTFL</button></div></div>
 
 </div></details></li><li class="grp"><b>Occurrence flags</b></li><li><details class="row" id="ADCM-AOCCPFL">
-<summary><span class="vn">AOCCPFL</span><span class="lab">1st Occurrence of Preferred Term Flag</span>
+<summary><span class="vn">AOCCPFL</span><span class="lab">First record per medication</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">'Y' on the first record per subject per medication name (within ATC class), for counting subjects.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADCM-CMDECOD">CMDECOD</button></div></div>
 
 </div></details></li><li><details class="row" id="ADCM-AOCCzzFL">
-<summary><span class="vn">AOCCzzFL</span><span class="lab">1st Occurrence of ...</span>
+<summary><span class="vn">AOCCzzFL</span><span class="lab">First record at another level</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Extra first-occurrence flags as needed, e.g. AOCC01FL for the first record per ATC level 1 class.</p>
@@ -218,7 +218,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

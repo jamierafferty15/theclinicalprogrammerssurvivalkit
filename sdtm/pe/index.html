@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">28 of 28 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="PESEQ">
-<summary><span class="vn">PESEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">PESEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each PE record unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPE-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="PESPID">
-<summary><span class="vn">PESPID</span><span class="lab">Sponsor-Defined Identifier</span>
+<summary><span class="vn">PESPID</span><span class="lab">Sponsor's own record ID</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The sponsor's own identifier, e.g. a line number on the CRF page.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PESEQ">PESEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="PEGRPID">
-<summary><span class="vn">PEGRPID</span><span class="lab">Group ID</span>
+<summary><span class="vn">PEGRPID</span><span class="lab">Ties related findings together</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Ties together related findings, e.g. all findings from one examination.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PESEQ">PESEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="PETESTCD">
-<summary><span class="vn">PETESTCD</span><span class="lab">Body System Examined Short Name</span>
+<summary><span class="vn">PETESTCD</span><span class="lab">Code for the body system</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A short code for the part of the body examined, e.g. HEENT, CV, SKIN.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PETEST">PETEST</button><button class="rel in" data-go="PEORRES">PEORRES</button></div></div>
 
 </div></details></li><li><details class="row" id="PETEST">
-<summary><span class="vn">PETEST</span><span class="lab">Body System Examined</span>
+<summary><span class="vn">PETEST</span><span class="lab">Name of the body system</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The full name of the body part or system examined.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PETESTCD">PETESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="PECAT">
-<summary><span class="vn">PECAT</span><span class="lab">Category for Examination</span>
+<summary><span class="vn">PECAT</span><span class="lab">Grouping, e.g. general vs symptom-led</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A grouping you choose, e.g. 'GENERAL' vs 'SYMPTOM-DIRECTED'.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PESCAT">PESCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="PESCAT">
-<summary><span class="vn">PESCAT</span><span class="lab">Subcategory for Examination</span>
+<summary><span class="vn">PESCAT</span><span class="lab">Finer grouping within PECAT</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A further grouping under PECAT.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PECAT">PECAT</button></div></div>
 
 </div></details></li><li><details class="row" id="PEORRES">
-<summary><span class="vn">PEORRES</span><span class="lab">Verbatim Examination Finding</span>
+<summary><span class="vn">PEORRES</span><span class="lab">Finding, or NORMAL</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The finding as recorded. 'NORMAL' when the body system was examined and nothing abnormal was found; otherwise a description of the abnormality.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PESTRESC">PESTRESC</button><button class="rel in" data-go="PESTAT">PESTAT</button></div></div>
 
 </div></details></li><li><details class="row" id="PEMODIFY">
-<summary><span class="vn">PEMODIFY</span><span class="lab">Modified Reported Term</span>
+<summary><span class="vn">PEMODIFY</span><span class="lab">Finding as changed for coding</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The version of PEORRES the coder used, if findings are coded and the text had to be changed.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PEORRES">PEORRES</button></div></div>
 
 </div></details></li><li><details class="row" id="PESTRESC">
-<summary><span class="vn">PESTRESC</span><span class="lab">Character Result/Finding in Std Format</span>
+<summary><span class="vn">PESTRESC</span><span class="lab">Standardised finding</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The standardised finding: the dictionary term if abnormal findings are coded, otherwise PEORRES. 'NORMAL' stays 'NORMAL'.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PEORRES">PEORRES</button><button class="rel in" data-go="PEBODSYS">PEBODSYS</button></div></div>
 
 </div></details></li><li><details class="row" id="PEBODSYS">
-<summary><span class="vn">PEBODSYS</span><span class="lab">Body System or Organ Class</span>
+<summary><span class="vn">PEBODSYS</span><span class="lab">Organ class, if coded</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The body system or organ class from coding abnormal findings, e.g. a MedDRA SOC.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PESTRESC">PESTRESC</button></div></div>
 
 </div></details></li><li><details class="row" id="PESTAT">
-<summary><span class="vn">PESTAT</span><span class="lab">Completion Status</span>
+<summary><span class="vn">PESTAT</span><span class="lab">Exam not done</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">NOT DONE when the exam, or a body system, wasn't examined.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PEREASND">PEREASND</button><button class="rel in" data-go="PEORRES">PEORRES</button></div></div>
 
 </div></details></li><li><details class="row" id="PEREASND">
-<summary><span class="vn">PEREASND</span><span class="lab">Reason Not Examined</span>
+<summary><span class="vn">PEREASND</span><span class="lab">Why it wasn't examined</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Why the exam or body system wasn't examined.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PESTAT">PESTAT</button></div></div>
 
 </div></details></li><li><details class="row" id="PELOC">
-<summary><span class="vn">PELOC</span><span class="lab">Location of Physical Exam Finding</span>
+<summary><span class="vn">PELOC</span><span class="lab">Where the finding is</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where on the body an abnormal finding is, e.g. ARM for a rash.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PELAT">PELAT</button></div></div>
 
 </div></details></li><li><details class="row" id="PELAT">
-<summary><span class="vn">PELAT</span><span class="lab">Laterality</span>
+<summary><span class="vn">PELAT</span><span class="lab">Left, right or both</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Which side PELOC refers to.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PELOC">PELOC</button></div></div>
 
 </div></details></li><li><details class="row" id="PEMETHOD">
-<summary><span class="vn">PEMETHOD</span><span class="lab">Method of Test or Examination</span>
+<summary><span class="vn">PEMETHOD</span><span class="lab">How it was examined</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The method used, e.g. inspection, palpation, auscultation.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PETESTCD">PETESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="PELOBXFL">
-<summary><span class="vn">PELOBXFL</span><span class="lab">Last Observation Before Exposure Flag</span>
+<summary><span class="vn">PELOBXFL</span><span class="lab">Last exam before first dose</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Marks the last non-missing finding before first dose, per body system.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFXSTDTC">RFXSTDTC <small>(DM)</small></button><button class="rel in" data-go="LBLOBXFL">LBLOBXFL <small>(LB)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="PEEVAL">
-<summary><span class="vn">PEEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">PEEVAL</span><span class="lab">Who did the exam</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The role of the person who did the examination, e.g. INVESTIGATOR.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PEDTC">PEDTC</button></div></div>
 
 </div></details></li><li><details class="row" id="PEDTC">
-<summary><span class="vn">PEDTC</span><span class="lab">Date/Time of Examination</span>
+<summary><span class="vn">PEDTC</span><span class="lab">When the exam was done</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the examination was done.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PEDY">PEDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="PEDY">
-<summary><span class="vn">PEDY</span><span class="lab">Study Day of Examination</span>
+<summary><span class="vn">PEDY</span><span class="lab">Study day of the exam</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of PEDTC.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PEDTC">PEDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li class="grp"><b>SUPPPE</b>Supplemental qualifiers: one row per extra value, linked back to a PE row</li><li><details class="row" id="SUPPPE-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPPE that's always PE.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPE-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPPE-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPE-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the PE variable that identifies the parent row, usually PESEQ.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPE-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="PESEQ">PESEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPE-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '4' for PESEQ = 4.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPE-IDVAR">IDVAR</button><button class="rel in" data-go="PESEQ">PESEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPE-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if PE had a standard slot for it.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPE-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPPE-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPE-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPE-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPE-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that PE record.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPE-QNAM">QNAM</button><button class="rel in" data-go="SUPPPE-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPE-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPE-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPPE-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPE-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -317,7 +317,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

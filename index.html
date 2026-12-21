@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">35 of 35 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="USUBJID">
-<summary><span class="vn">USUBJID</span><span class="lab">Unique Subject Identifier</span>
+<summary><span class="vn">USUBJID</span><span class="lab">Subject ID unique across all studies</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The subject's identifier across the whole submission. DM has exactly one row per USUBJID, and every other domain joins to it.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUBJID">SUBJID</button><button class="rel in" data-go="SITEID">SITEID</button></div></div>
 
 </div></details></li><li><details class="row" id="SUBJID">
-<summary><span class="vn">SUBJID</span><span class="lab">Subject Identifier for the Study</span>
+<summary><span class="vn">SUBJID</span><span class="lab">Subject ID within this study</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The subject's identifier as used within this study, typically the number on the CRF. It's the topic variable of DM.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="USUBJID">USUBJID</button><button class="rel in" data-go="SITEID">SITEID</button></div></div>
 
 </div></details></li><li><details class="row" id="RFSTDTC">
-<summary><span class="vn">RFSTDTC</span><span class="lab">Subject Reference Start Date/Time</span>
+<summary><span class="vn">RFSTDTC</span><span class="lab">Day 1 for study day sums</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The sponsor-defined reference start date, usually the first dose. Every --DY variable in every domain counts from this date, so it's one of the most important values in the submission.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFXSTDTC">RFXSTDTC</button><button class="rel in" data-go="RFENDTC">RFENDTC</button><button class="rel in" data-go="LBDY">LBDY <small>(LB)</small></button><button class="rel in" data-go="AESTDY">AESTDY <small>(AE)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="RFENDTC">
-<summary><span class="vn">RFENDTC</span><span class="lab">Subject Reference End Date/Time</span>
+<summary><span class="vn">RFENDTC</span><span class="lab">Sponsor-defined end date</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The sponsor-defined reference end date, often the last dose or the end-of-study date.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFSTDTC">RFSTDTC</button><button class="rel in" data-go="RFXENDTC">RFXENDTC</button><button class="rel in" data-go="RFPENDTC">RFPENDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="RFXSTDTC">
-<summary><span class="vn">RFXSTDTC</span><span class="lab">Date/Time of First Study Treatment</span>
+<summary><span class="vn">RFXSTDTC</span><span class="lab">First dose date and time</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The first time the subject received study treatment, taken from EX. Unlike RFSTDTC, its definition is fixed by the standard.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXSTDTC">EXSTDTC <small>(EX)</small></button><button class="rel in" data-go="RFSTDTC">RFSTDTC</button><button class="rel in" data-go="LBLOBXFL">LBLOBXFL <small>(LB)</small></button><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT <small>(ADSL)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="RFXENDTC">
-<summary><span class="vn">RFXENDTC</span><span class="lab">Date/Time of Last Study Treatment</span>
+<summary><span class="vn">RFXENDTC</span><span class="lab">Last dose date and time</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The last time the subject received study treatment, taken from EX.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXENDTC">EXENDTC <small>(EX)</small></button><button class="rel in" data-go="RFXSTDTC">RFXSTDTC</button><button class="rel in" data-go="ADSL-TRTEDT">TRTEDT <small>(ADSL)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="RFICDTC">
-<summary><span class="vn">RFICDTC</span><span class="lab">Date/Time of Informed Consent</span>
+<summary><span class="vn">RFICDTC</span><span class="lab">When consent was given</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the subject gave informed consent to take part.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFPENDTC">RFPENDTC</button><button class="rel in" data-go="DMDTC">DMDTC</button><button class="rel in" data-go="DSSTDTC">DSSTDTC <small>(DS)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="RFPENDTC">
-<summary><span class="vn">RFPENDTC</span><span class="lab">Date/Time of End of Participation</span>
+<summary><span class="vn">RFPENDTC</span><span class="lab">Last contact of any kind</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The last date the subject had any contact with the study, including follow-up and screening.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFICDTC">RFICDTC</button><button class="rel in" data-go="RFENDTC">RFENDTC</button><button class="rel in" data-go="DTHDTC">DTHDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="DTHDTC">
-<summary><span class="vn">DTHDTC</span><span class="lab">Date/Time of Death</span>
+<summary><span class="vn">DTHDTC</span><span class="lab">When the subject died</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The date of death, wherever in the study it was recorded.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DTHFL">DTHFL</button><button class="rel in" data-go="AESDTH">AESDTH <small>(AE)</small></button><button class="rel in" data-go="AEOUT">AEOUT <small>(AE)</small></button><button class="rel in" data-go="ADSL-DTHDT">DTHDT <small>(ADSL)</small></button><button class="rel in" data-go="DDTESTCD">DDTESTCD <small>(DD)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="DTHFL">
-<summary><span class="vn">DTHFL</span><span class="lab">Subject Death Flag</span>
+<summary><span class="vn">DTHFL</span><span class="lab">Subject died during the study</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Y if the subject died, for any reason, at any time covered by the study data.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DTHDTC">DTHDTC</button><button class="rel in" data-go="DSDECOD">DSDECOD <small>(DS)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="SITEID">
-<summary><span class="vn">SITEID</span><span class="lab">Study Site Identifier</span>
+<summary><span class="vn">SITEID</span><span class="lab">Site where the subject enrolled</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The identifier of the site the subject belongs to.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="USUBJID">USUBJID</button><button class="rel in" data-go="INVNAM">INVNAM</button><button class="rel in" data-go="COUNTRY">COUNTRY</button></div></div>
 
 </div></details></li><li><details class="row" id="INVNAM">
-<summary><span class="vn">INVNAM</span><span class="lab">Investigator Name</span>
+<summary><span class="vn">INVNAM</span><span class="lab">Principal investigator's name</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the investigator at the subject's site.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SITEID">SITEID</button></div></div>
 
 </div></details></li><li><details class="row" id="BRTHDTC">
-<summary><span class="vn">BRTHDTC</span><span class="lab">Date/Time of Birth</span>
+<summary><span class="vn">BRTHDTC</span><span class="lab">Date of birth, if collected</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The subject's date of birth, often collected as a partial date such as year only.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AGE">AGE</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a><a class="pglink" href="/tools/age/" data-go="age"><small>Tool</small>Age calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="AGE">
-<summary><span class="vn">AGE</span><span class="lab">Age</span>
+<summary><span class="vn">AGE</span><span class="lab">Age at reference point</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The subject's age, either collected or derived from date of birth.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AGEU">AGEU</button><button class="rel in" data-go="BRTHDTC">BRTHDTC</button><button class="rel in" data-go="ADSL-AAGE">AAGE <small>(ADSL)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/age/" data-go="age"><small>Tool</small>Age calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="AGEU">
-<summary><span class="vn">AGEU</span><span class="lab">Age Units</span>
+<summary><span class="vn">AGEU</span><span class="lab">Units for age, e.g. years</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The units for AGE, usually YEARS. Paediatric studies may use MONTHS, WEEKS or DAYS.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AGE">AGE</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/age/" data-go="age"><small>Tool</small>Age calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SEX">
-<summary><span class="vn">SEX</span><span class="lab">Sex</span>
+<summary><span class="vn">SEX</span><span class="lab">Sex of the subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The subject's sex, using the SEX codelist, e.g. F, M or U.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AGE">AGE</button></div></div>
 
 </div></details></li><li><details class="row" id="RACE">
-<summary><span class="vn">RACE</span><span class="lab">Race</span>
+<summary><span class="vn">RACE</span><span class="lab">Race of the subject</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The subject's race, as self-reported, using the RACE codelist.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ETHNIC">ETHNIC</button><button class="rel in" data-go="SUPPDM-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="ETHNIC">
-<summary><span class="vn">ETHNIC</span><span class="lab">Ethnicity</span>
+<summary><span class="vn">ETHNIC</span><span class="lab">Ethnicity of the subject</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The subject's ethnicity, e.g. HISPANIC OR LATINO / NOT HISPANIC OR LATINO.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RACE">RACE</button></div></div>
 
 </div></details></li><li><details class="row" id="ARMCD">
-<summary><span class="vn">ARMCD</span><span class="lab">Planned Arm Code</span>
+<summary><span class="vn">ARMCD</span><span class="lab">Code for the planned arm</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Short code for the arm the subject was randomised or assigned to. It must match an ARMCD in the Trial Arms (TA) dataset.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ARM">ARM</button><button class="rel in" data-go="ACTARMCD">ACTARMCD</button><button class="rel in" data-go="ARMNRS">ARMNRS</button><button class="rel in" data-go="TA-ARMCD">ARMCD <small>(TA)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ARM">
-<summary><span class="vn">ARM</span><span class="lab">Description of Planned Arm</span>
+<summary><span class="vn">ARM</span><span class="lab">Name of the planned arm</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The full name of the planned arm, e.g. 'Drug X 10 mg'. One ARMCD, one ARM.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ARMCD">ARMCD</button><button class="rel in" data-go="ACTARM">ACTARM</button><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP <small>(ADSL)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ACTARMCD">
-<summary><span class="vn">ACTARMCD</span><span class="lab">Actual Arm Code</span>
+<summary><span class="vn">ACTARMCD</span><span class="lab">Code for the arm actually received</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Code for the arm the subject actually experienced, which can differ from the planned arm if they got the wrong treatment.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ARMCD">ARMCD</button><button class="rel in" data-go="ACTARM">ACTARM</button><button class="rel in" data-go="ARMNRS">ARMNRS</button><button class="rel in" data-go="ACTARMUD">ACTARMUD</button></div></div>
 
 </div></details></li><li><details class="row" id="ACTARM">
-<summary><span class="vn">ACTARM</span><span class="lab">Description of Actual Arm</span>
+<summary><span class="vn">ACTARM</span><span class="lab">Name of the arm actually received</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The full name that goes with ACTARMCD.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ACTARMCD">ACTARMCD</button><button class="rel in" data-go="ARM">ARM</button></div></div>
 
 </div></details></li><li><details class="row" id="ARMNRS">
-<summary><span class="vn">ARMNRS</span><span class="lab">Reason Arm and/or Actual Arm is Null</span>
+<summary><span class="vn">ARMNRS</span><span class="lab">Why an arm value is empty</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Explains why ARMCD and/or ACTARMCD is null: SCREEN FAILURE, NOT ASSIGNED, ASSIGNED, NOT TREATED or UNPLANNED TREATMENT.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ARMCD">ARMCD</button><button class="rel in" data-go="ACTARMCD">ACTARMCD</button><button class="rel in" data-go="ACTARMUD">ACTARMUD</button></div></div>
 
 </div></details></li><li><details class="row" id="ACTARMUD">
-<summary><span class="vn">ACTARMUD</span><span class="lab">Description of Unplanned Actual Arm</span>
+<summary><span class="vn">ACTARMUD</span><span class="lab">What the subject actually got</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A description of what the subject actually received when it doesn't match any planned arm.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ARMNRS">ARMNRS</button><button class="rel in" data-go="ACTARMCD">ACTARMCD</button></div></div>
 
 </div></details></li><li><details class="row" id="COUNTRY">
-<summary><span class="vn">COUNTRY</span><span class="lab">Country</span>
+<summary><span class="vn">COUNTRY</span><span class="lab">Country of the subject's site</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The country of the subject's site, as a three-letter ISO code, e.g. GBR or USA.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SITEID">SITEID</button></div></div>
 
 </div></details></li><li><details class="row" id="DMDTC">
-<summary><span class="vn">DMDTC</span><span class="lab">Date/Time of Collection</span>
+<summary><span class="vn">DMDTC</span><span class="lab">When demographics were collected</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the demographic data were collected, usually the screening visit.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DMDY">DMDY</button><button class="rel in" data-go="AGE">AGE</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="DMDY">
-<summary><span class="vn">DMDY</span><span class="lab">Study Day of Collection</span>
+<summary><span class="vn">DMDY</span><span class="lab">Study day demographics were collected</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of DMDTC, counted from RFSTDTC, so usually negative.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DMDTC">DMDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li class="grp"><b>SUPPDM</b>Supplemental qualifiers: extra subject-level values, linked to DM by USUBJID alone</li><li><details class="row" id="SUPPDM-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPDM that's always DM.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPDM-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDM-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Usually left null in SUPPDM. DM has one row per subject, so USUBJID alone is enough to find the parent row.</p>
@@ -324,7 +324,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="USUBJID">USUBJID</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDM-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Null in SUPPDM, for the same reason as IDVAR: USUBJID already identifies the one DM row.</p>
@@ -333,7 +333,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-IDVAR">IDVAR</button><button class="rel in" data-go="USUBJID">USUBJID</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDM-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if DM had a standard slot for it.</p>
@@ -342,7 +342,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPDM-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDM-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -351,7 +351,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDM-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that DM record.</p>
@@ -360,7 +360,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-QNAM">QNAM</button><button class="rel in" data-go="SUPPDM-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDM-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -369,7 +369,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPDM-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDM-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -380,7 +380,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

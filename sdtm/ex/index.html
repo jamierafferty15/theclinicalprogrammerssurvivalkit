@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">29 of 29 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="EXSEQ">
-<summary><span class="vn">EXSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">EXSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each exposure row unique within a subject, and gives SUPPEX and RELREC something to point at.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXLNKID">EXLNKID</button><button class="rel in" data-go="SUPPEX-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="EXLNKID">
-<summary><span class="vn">EXLNKID</span><span class="lab">Link ID</span>
+<summary><span class="vn">EXLNKID</span><span class="lab">ID linking to related records</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">An identifier shared with related records in another domain, most often the EC rows that this EX row was built from.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECLNKID">ECLNKID <small>(EC)</small></button><button class="rel in" data-go="EXSEQ">EXSEQ</button><button class="rel in" data-go="RELREC-RELID">RELID <small>(RELREC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="EXTRT">
-<summary><span class="vn">EXTRT</span><span class="lab">Name of Treatment</span>
+<summary><span class="vn">EXTRT</span><span class="lab">Name of the treatment given</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the protocol-specified treatment the subject actually received, unblinded, e.g. the drug name or PLACEBO.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECTRT">ECTRT <small>(EC)</small></button><button class="rel in" data-go="EXDOSE">EXDOSE</button><button class="rel in" data-go="EXDOSFRM">EXDOSFRM</button></div></div>
 
 </div></details></li><li><details class="row" id="EXCAT">
-<summary><span class="vn">EXCAT</span><span class="lab">Category of Treatment</span>
+<summary><span class="vn">EXCAT</span><span class="lab">Sponsor grouping of treatments</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A grouping you choose, e.g. to separate study drug from a protocol-specified background therapy.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXTRT">EXTRT</button></div></div>
 
 </div></details></li><li><details class="row" id="EXDOSE">
-<summary><span class="vn">EXDOSE</span><span class="lab">Dose</span>
+<summary><span class="vn">EXDOSE</span><span class="lab">Amount given, as a number</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The amount given per administration, in protocol-specified units, e.g. 50 for 50 mg.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXDOSTXT">EXDOSTXT</button><button class="rel in" data-go="EXDOSU">EXDOSU</button><button class="rel in" data-go="ECDOSE">ECDOSE <small>(EC)</small></button><button class="rel in" data-go="ECPSTRG">ECPSTRG <small>(EC)</small></button><button class="rel in" data-go="ADEX-AVAL">AVAL <small>(ADEX)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="EXDOSTXT">
-<summary><span class="vn">EXDOSTXT</span><span class="lab">Dose Description</span>
+<summary><span class="vn">EXDOSTXT</span><span class="lab">Dose when it isn't a single number</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The dose when it can't be a single number, e.g. a range like '200-400'.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXDOSE">EXDOSE</button></div></div>
 
 </div></details></li><li><details class="row" id="EXDOSU">
-<summary><span class="vn">EXDOSU</span><span class="lab">Dose Units</span>
+<summary><span class="vn">EXDOSU</span><span class="lab">Unit for the dose</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit for EXDOSE, in the protocol's terms, e.g. mg or mg/kg.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXDOSE">EXDOSE</button><button class="rel in" data-go="ECDOSU">ECDOSU <small>(EC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="EXDOSFRM">
-<summary><span class="vn">EXDOSFRM</span><span class="lab">Dose Form</span>
+<summary><span class="vn">EXDOSFRM</span><span class="lab">Form, e.g. tablet or injection</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The pharmaceutical form of the treatment: TABLET, CAPSULE, SOLUTION and so on.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXTRT">EXTRT</button><button class="rel in" data-go="EXROUTE">EXROUTE</button></div></div>
 
 </div></details></li><li><details class="row" id="EXDOSFRQ">
-<summary><span class="vn">EXDOSFRQ</span><span class="lab">Dosing Frequency per Interval</span>
+<summary><span class="vn">EXDOSFRQ</span><span class="lab">How often it's given</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How often the dose is given, e.g. QD (once a day), BID (twice a day) or ONCE.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXSTDTC">EXSTDTC</button><button class="rel in" data-go="EXENDTC">EXENDTC</button></div></div>
 
 </div></details></li><li><details class="row" id="EXDOSRGM">
-<summary><span class="vn">EXDOSRGM</span><span class="lab">Intended Dose Regimen</span>
+<summary><span class="vn">EXDOSRGM</span><span class="lab">Planned dosing pattern</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The planned pattern of dosing, described in text, e.g. 'TWO WEEKS ON, ONE WEEK OFF'.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXDOSFRQ">EXDOSFRQ</button></div></div>
 
 </div></details></li><li><details class="row" id="EXROUTE">
-<summary><span class="vn">EXROUTE</span><span class="lab">Route of Administration</span>
+<summary><span class="vn">EXROUTE</span><span class="lab">How it entered the body</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How the treatment was given: ORAL, INTRAVENOUS, SUBCUTANEOUS and so on.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXDOSFRM">EXDOSFRM</button><button class="rel in" data-go="EXLOC">EXLOC</button></div></div>
 
 </div></details></li><li><details class="row" id="EXLOT">
-<summary><span class="vn">EXLOT</span><span class="lab">Lot Number</span>
+<summary><span class="vn">EXLOT</span><span class="lab">Batch the dose came from</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The lot (batch) number of the product given.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXTRT">EXTRT</button></div></div>
 
 </div></details></li><li><details class="row" id="EXLOC">
-<summary><span class="vn">EXLOC</span><span class="lab">Location of Dose Administration</span>
+<summary><span class="vn">EXLOC</span><span class="lab">Body site, e.g. for injections</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where on the body the dose was given, e.g. ABDOMEN or ARM for an injection.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXLAT">EXLAT</button><button class="rel in" data-go="EXROUTE">EXROUTE</button></div></div>
 
 </div></details></li><li><details class="row" id="EXLAT">
-<summary><span class="vn">EXLAT</span><span class="lab">Laterality</span>
+<summary><span class="vn">EXLAT</span><span class="lab">Left, right or both</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Which side of the body EXLOC refers to: LEFT, RIGHT or BILATERAL.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXLOC">EXLOC</button></div></div>
 
 </div></details></li><li><details class="row" id="EXFAST">
-<summary><span class="vn">EXFAST</span><span class="lab">Fasting Status</span>
+<summary><span class="vn">EXFAST</span><span class="lab">Whether given fasted</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether the subject was fasting when the dose was given.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBFAST">LBFAST <small>(LB)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="EXADJ">
-<summary><span class="vn">EXADJ</span><span class="lab">Reason for Dose Adjustment</span>
+<summary><span class="vn">EXADJ</span><span class="lab">Why the dose was changed</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Why the dose differs from the planned one, e.g. ADVERSE EVENT or a lab result.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEACN">AEACN <small>(AE)</small></button><button class="rel in" data-go="ECADJ">ECADJ <small>(EC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="EXSTDTC">
-<summary><span class="vn">EXSTDTC</span><span class="lab">Start Date/Time of Treatment</span>
+<summary><span class="vn">EXSTDTC</span><span class="lab">When this dosing started</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the dosing on this row started, in ISO 8601.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXENDTC">EXENDTC</button><button class="rel in" data-go="EXSTDY">EXSTDY</button><button class="rel in" data-go="LBLOBXFL">LBLOBXFL <small>(LB)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="EXENDTC">
-<summary><span class="vn">EXENDTC</span><span class="lab">End Date/Time of Treatment</span>
+<summary><span class="vn">EXENDTC</span><span class="lab">When this dosing ended</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the dosing on this row ended, in ISO 8601. For a single administration it equals EXSTDTC.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXSTDTC">EXSTDTC</button><button class="rel in" data-go="EXENDY">EXENDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="EXSTDY">
-<summary><span class="vn">EXSTDY</span><span class="lab">Study Day of Start of Treatment</span>
+<summary><span class="vn">EXSTDY</span><span class="lab">Study day dosing started</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day the dosing on this row started, counted from RFSTDTC.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXSTDTC">EXSTDTC</button><button class="rel in" data-go="AESTDY">AESTDY <small>(AE)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="EXENDY">
-<summary><span class="vn">EXENDY</span><span class="lab">Study Day of End of Treatment</span>
+<summary><span class="vn">EXENDY</span><span class="lab">Study day dosing ended</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day the dosing on this row ended.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXENDTC">EXENDTC</button><button class="rel in" data-go="EXSTDY">EXSTDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="EXTPT">
-<summary><span class="vn">EXTPT</span><span class="lab">Planned Time Point Name</span>
+<summary><span class="vn">EXTPT</span><span class="lab">Planned timing, e.g. morning</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A planned timing within the day or visit, e.g. 'MORNING' or 'PRE-MEAL'.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXSTDTC">EXSTDTC</button></div></div>
 
 </div></details></li><li class="grp"><b>SUPPEX</b>Supplemental qualifiers: one row per extra value, linked back to an EX row</li><li><details class="row" id="SUPPEX-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPEX that's always EX.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEX-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPEX-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEX-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the EX variable that identifies the parent row, usually EXSEQ.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEX-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="EXSEQ">EXSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEX-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '12' for EXSEQ = 12.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEX-IDVAR">IDVAR</button><button class="rel in" data-go="EXSEQ">EXSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEX-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if EX had a standard slot for it.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEX-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPEX-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEX-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEX-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEX-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that EX record.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEX-QNAM">QNAM</button><button class="rel in" data-go="SUPPEX-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEX-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEX-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPEX-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEX-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -326,7 +326,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

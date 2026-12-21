@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">13 of 13 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="SV-VISITNUM">
-<summary><span class="vn">VISITNUM</span><span class="lab">Visit Number</span>
+<summary><span class="vn">VISITNUM</span><span class="lab">Visit number for sorting</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The numeric visit identifier, one row per subject per visit. In SV it's the topic variable: each row says 'this visit happened, from this date to this date'.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-VISIT">VISIT</button><button class="rel in" data-go="SV-SVSTDTC">SVSTDTC</button><button class="rel in" data-go="TV-VISITNUM">VISITNUM <small>(TV)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="SV-VISIT">
-<summary><span class="vn">VISIT</span><span class="lab">Visit Name</span>
+<summary><span class="vn">VISIT</span><span class="lab">Visit name, e.g. Week 4</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The visit's name, e.g. 'SCREENING' or 'WEEK 4'. One VISITNUM, one VISIT.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-VISITNUM">VISITNUM</button></div></div>
 
 </div></details></li><li><details class="row" id="SV-VISITDY">
-<summary><span class="vn">VISITDY</span><span class="lab">Planned Study Day of Visit</span>
+<summary><span class="vn">VISITDY</span><span class="lab">Planned study day</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The planned study day for the visit, from the protocol schedule, e.g. 29 for a Week 4 visit.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-SVSTDY">SVSTDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SV-SVPRESP">
-<summary><span class="vn">SVPRESP</span><span class="lab">Pre-specified</span>
+<summary><span class="vn">SVPRESP</span><span class="lab">Visit was in the schedule</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Y for visits in the protocol schedule (those in TV); null for unplanned visits.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-SVOCCUR">SVOCCUR</button><button class="rel in" data-go="SV-SVUPDES">SVUPDES</button></div></div>
 
 </div></details></li><li><details class="row" id="SV-SVOCCUR">
-<summary><span class="vn">SVOCCUR</span><span class="lab">Occurrence</span>
+<summary><span class="vn">SVOCCUR</span><span class="lab">Did the planned visit happen</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether a planned visit actually happened: Y or N. This lets SV record missed visits, not just ones that took place.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-SVPRESP">SVPRESP</button><button class="rel in" data-go="SV-SVREASOC">SVREASOC</button></div></div>
 
 </div></details></li><li><details class="row" id="SV-SVREASOC">
-<summary><span class="vn">SVREASOC</span><span class="lab">Reason for Occur Value</span>
+<summary><span class="vn">SVREASOC</span><span class="lab">Why the visit was missed</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Usually the reason a planned visit didn't happen, e.g. 'SUBJECT ILL'.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-SVOCCUR">SVOCCUR</button></div></div>
 
 </div></details></li><li><details class="row" id="SV-SVCNTMOD">
-<summary><span class="vn">SVCNTMOD</span><span class="lab">Contact Mode</span>
+<summary><span class="vn">SVCNTMOD</span><span class="lab">In person, phone and so on</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How the visit was carried out, e.g. IN PERSON, TELEPHONE CALL or a remote method.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-SVEPCHGI">SVEPCHGI</button></div></div>
 
 </div></details></li><li><details class="row" id="SV-SVEPCHGI">
-<summary><span class="vn">SVEPCHGI</span><span class="lab">Epi/Pandemic Related Change Indicator</span>
+<summary><span class="vn">SVEPCHGI</span><span class="lab">Visit changed due to pandemic</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Y if the visit was changed (e.g. made remote, moved or missed) because of an epidemic or pandemic.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-SVCNTMOD">SVCNTMOD</button><button class="rel in" data-go="SV-SVOCCUR">SVOCCUR</button></div></div>
 
 </div></details></li><li><details class="row" id="SV-SVSTDTC">
-<summary><span class="vn">SVSTDTC</span><span class="lab">Start Date/Time of Observation</span>
+<summary><span class="vn">SVSTDTC</span><span class="lab">When the visit started</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the visit started, in ISO 8601.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-SVENDTC">SVENDTC</button><button class="rel in" data-go="SV-SVSTDY">SVSTDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SV-SVENDTC">
-<summary><span class="vn">SVENDTC</span><span class="lab">End Date/Time of Observation</span>
+<summary><span class="vn">SVENDTC</span><span class="lab">When the visit ended</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the visit ended. For a one-day visit it equals SVSTDTC.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-SVSTDTC">SVSTDTC</button><button class="rel in" data-go="SV-SVENDY">SVENDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SV-SVSTDY">
-<summary><span class="vn">SVSTDY</span><span class="lab">Study Day of Start of Observation</span>
+<summary><span class="vn">SVSTDY</span><span class="lab">Study day the visit started</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Actual study day the visit started, counted from RFSTDTC.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-SVSTDTC">SVSTDTC</button><button class="rel in" data-go="SV-VISITDY">VISITDY</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SV-SVENDY">
-<summary><span class="vn">SVENDY</span><span class="lab">Study Day of End of Observation</span>
+<summary><span class="vn">SVENDY</span><span class="lab">Study day the visit ended</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Actual study day the visit ended.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-SVENDTC">SVENDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SV-SVUPDES">
-<summary><span class="vn">SVUPDES</span><span class="lab">Description of Unplanned Visit</span>
+<summary><span class="vn">SVUPDES</span><span class="lab">Why there was an extra visit</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">What happened at an unplanned visit, or why it took place, e.g. 'Follow-up of elevated ALT'.</p>
@@ -182,7 +182,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

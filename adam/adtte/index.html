@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">14 of 14 variables · ADaMIG v1.3 / OCCDS v1.1 / NCA v1.0</p>
 <ul class="list" id="list"><li class="grp"><b>Identifiers</b></li><li><details class="row" id="ADTTE-ASEQ">
-<summary><span class="vn">ASEQ</span><span class="lab">Analysis Sequence Number</span>
+<summary><span class="vn">ASEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each record unique within a subject. ADTTE usually has one record per subject per time-to-event parameter.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-SRCSEQ">SRCSEQ</button></div></div>
 
 </div></details></li><li class="grp"><b>Treatment</b></li><li><details class="row" id="ADTTE-TRTP">
-<summary><span class="vn">TRTP</span><span class="lab">Planned Treatment</span>
+<summary><span class="vn">TRTP</span><span class="lab">Planned treatment for the analysis</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The planned (randomised) treatment, usually TRT01P. Efficacy time-to-event analyses are normally by randomised treatment.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP <small>(ADSL)</small></button><button class="rel in" data-go="ADSL-ITTFL">ITTFL <small>(ADSL)</small></button></div></div>
 
 </div></details></li><li class="grp"><b>Parameter</b></li><li><details class="row" id="ADTTE-PARAMCD">
-<summary><span class="vn">PARAMCD</span><span class="lab">Parameter Code</span>
+<summary><span class="vn">PARAMCD</span><span class="lab">Short code for the endpoint</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short code for each time-to-event endpoint, e.g. OS, PFS, TTFAE.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-PARAM">PARAM</button></div></div>
 
 </div></details></li><li><details class="row" id="ADTTE-PARAM">
-<summary><span class="vn">PARAM</span><span class="lab">Parameter</span>
+<summary><span class="vn">PARAM</span><span class="lab">Full name of the endpoint</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The full description of the endpoint, including the time unit, e.g. 'Overall Survival (Months)' or 'Time to First Hypoglycaemia (Days)'.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-PARAMCD">PARAMCD</button><button class="rel in" data-go="ADTTE-AVAL">AVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="ADTTE-PARCATy">
-<summary><span class="vn">PARCATy</span><span class="lab">Parameter Category y</span>
+<summary><span class="vn">PARCATy</span><span class="lab">Grouping of endpoints</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Groups endpoints, e.g. 'PRIMARY' vs 'SECONDARY' or 'EFFICACY' vs 'SAFETY'.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-PARAM">PARAM</button></div></div>
 
 </div></details></li><li class="grp"><b>Event and censoring</b></li><li><details class="row" id="ADTTE-STARTDT">
-<summary><span class="vn">STARTDT</span><span class="lab">Time-to-Event Origin Date for Subject</span>
+<summary><span class="vn">STARTDT</span><span class="lab">Start of the at-risk time</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The date the subject starts being at risk, the clock start for the analysis. Usually the randomisation date or first dose date, as the SAP defines.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-ADT">ADT</button><button class="rel in" data-go="ADTTE-AVAL">AVAL</button><button class="rel in" data-go="ADSL-RANDDT">RANDDT <small>(ADSL)</small></button><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT <small>(ADSL)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/pfs-os/" data-go="pfs-os"><small>Code recipe</small>PFS and OS <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADTTE-ADT">
-<summary><span class="vn">ADT</span><span class="lab">Analysis Date</span>
+<summary><span class="vn">ADT</span><span class="lab">Event or censoring date</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The date of the event, or the censoring date if no event happened, e.g. the last tumour assessment for a censored PFS.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-STARTDT">STARTDT</button><button class="rel in" data-go="ADTTE-CNSR">CNSR</button><button class="rel in" data-go="ADTTE-CNSDTDSC">CNSDTDSC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/pfs-os/" data-go="pfs-os"><small>Code recipe</small>PFS and OS <span aria-hidden="true">→</span></a><a class="pglink" href="/tools/date-imputation/" data-go="date-imputation"><small>Tool</small>Date imputation <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADTTE-AVAL">
-<summary><span class="vn">AVAL</span><span class="lab">Analysis Value</span>
+<summary><span class="vn">AVAL</span><span class="lab">Time from origin to event/censor</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The time from STARTDT to ADT, in the unit in PARAM, e.g. ADT - STARTDT + 1 days, or that divided by 30.4375 for months.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-STARTDT">STARTDT</button><button class="rel in" data-go="ADTTE-ADT">ADT</button><button class="rel in" data-go="ADTTE-CNSR">CNSR</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/pfs-os/" data-go="pfs-os"><small>Code recipe</small>PFS and OS <span aria-hidden="true">→</span></a><a class="pglink" href="/figures/kaplan-meier/" data-go="kaplan-meier"><small>Figure</small>Kaplan–Meier plot <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADTTE-CNSR">
-<summary><span class="vn">CNSR</span><span class="lab">Censor</span>
+<summary><span class="vn">CNSR</span><span class="lab">0 = event, 1+ = censored</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Says whether the subject had the event (0) or was censored (a positive number). Required for every time-to-event parameter.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-EVNTDESC">EVNTDESC</button><button class="rel in" data-go="ADTTE-AVAL">AVAL</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/pfs-os/" data-go="pfs-os"><small>Code recipe</small>PFS and OS <span aria-hidden="true">→</span></a><a class="pglink" href="/figures/kaplan-meier/" data-go="kaplan-meier"><small>Figure</small>Kaplan–Meier plot <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADTTE-EVNTDESC">
-<summary><span class="vn">EVNTDESC</span><span class="lab">Event or Censoring Description</span>
+<summary><span class="vn">EVNTDESC</span><span class="lab">What happened, in words</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Describes the event or the censoring reason, e.g. 'DEATH', 'DISEASE PROGRESSION', 'ALIVE AT DATA CUT-OFF'.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-CNSR">CNSR</button><button class="rel in" data-go="ADTTE-CNSDTDSC">CNSDTDSC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/pfs-os/" data-go="pfs-os"><small>Code recipe</small>PFS and OS <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADTTE-CNSDTDSC">
-<summary><span class="vn">CNSDTDSC</span><span class="lab">Censor Date Description</span>
+<summary><span class="vn">CNSDTDSC</span><span class="lab">What the censor date is</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">For censored records, describes what the censoring date represents, e.g. 'LAST TUMOR ASSESSMENT' or 'LAST CONTACT DATE'.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-ADT">ADT</button><button class="rel in" data-go="ADTTE-CNSR">CNSR</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/pfs-os/" data-go="pfs-os"><small>Code recipe</small>PFS and OS <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li class="grp"><b>Traceability</b></li><li><details class="row" id="ADTTE-SRCDOM">
-<summary><span class="vn">SRCDOM</span><span class="lab">Source Data</span>
+<summary><span class="vn">SRCDOM</span><span class="lab">Dataset the date came from</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the event or censoring date came from, e.g. 'ADSL' for death, 'ADRS' for progression, 'ADAE' for a first AE.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-SRCVAR">SRCVAR</button><button class="rel in" data-go="ADTTE-SRCSEQ">SRCSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="ADTTE-SRCVAR">
-<summary><span class="vn">SRCVAR</span><span class="lab">Source Variable</span>
+<summary><span class="vn">SRCVAR</span><span class="lab">Variable the date came from</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The variable in SRCDOM the date came from, e.g. 'DTHDT' or 'ASTDT'.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADTTE-SRCDOM">SRCDOM</button></div></div>
 
 </div></details></li><li><details class="row" id="ADTTE-SRCSEQ">
-<summary><span class="vn">SRCSEQ</span><span class="lab">Source Sequence Number</span>
+<summary><span class="vn">SRCSEQ</span><span class="lab">Source record's sequence number</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The --SEQ or ASEQ of the source record, when it's a single record.</p>
@@ -191,7 +191,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

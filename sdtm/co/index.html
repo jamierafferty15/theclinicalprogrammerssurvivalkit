@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">10 of 10 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="COSEQ">
-<summary><span class="vn">COSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">COSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each comment unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="COVAL">COVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="COVAL">
-<summary><span class="vn">COVAL</span><span class="lab">Comment</span>
+<summary><span class="vn">COVAL</span><span class="lab">The comment text</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The text of the comment, as written on the CRF.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="COSEQ">COSEQ</button><button class="rel in" data-go="CO-RDOMAIN">RDOMAIN</button></div></div>
 
 </div></details></li><li><details class="row" id="CO-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Domain the comment is about</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the comment relates to, e.g. AE for a comment on an adverse event.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CO-IDVAR">IDVAR</button><button class="rel in" data-go="CO-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="CO-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable identifying the record</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The variable that identifies the record the comment is about, e.g. AESEQ, or --GRPID for a group of records.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CO-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="CO-RDOMAIN">RDOMAIN</button></div></div>
 
 </div></details></li><li><details class="row" id="CO-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value identifying the record</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR for the record the comment is about, e.g. '4' for AESEQ = 4.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CO-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="COREF">
-<summary><span class="vn">COREF</span><span class="lab">Comment Reference</span>
+<summary><span class="vn">COREF</span><span class="lab">Where the comment came from</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A sponsor-defined reference for where the comment was written, e.g. the CRF page or module name.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CO-RDOMAIN">RDOMAIN</button></div></div>
 
 </div></details></li><li><details class="row" id="COEVAL">
-<summary><span class="vn">COEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">COEVAL</span><span class="lab">Who wrote the comment</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The role of the person who wrote the comment, e.g. INVESTIGATOR.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="COEVALID">COEVALID</button></div></div>
 
 </div></details></li><li><details class="row" id="COEVALID">
-<summary><span class="vn">COEVALID</span><span class="lab">Evaluator Identifier</span>
+<summary><span class="vn">COEVALID</span><span class="lab">Which evaluator, if several</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Tells apart multiple evaluators with the same role, e.g. two different radiologists.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="COEVAL">COEVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="CODTC">
-<summary><span class="vn">CODTC</span><span class="lab">Date/Time of Comment</span>
+<summary><span class="vn">CODTC</span><span class="lab">When the comment was made</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the comment was made, if that was collected.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CODY">CODY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="CODY">
-<summary><span class="vn">CODY</span><span class="lab">Study Day of Comment</span>
+<summary><span class="vn">CODY</span><span class="lab">Study day of the comment</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of CODTC.</p>
@@ -155,7 +155,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

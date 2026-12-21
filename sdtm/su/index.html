@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">35 of 35 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="SUSEQ">
-<summary><span class="vn">SUSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">SUSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each SU record unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPSU-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="SUTRT">
-<summary><span class="vn">SUTRT</span><span class="lab">Reported Name of Substance</span>
+<summary><span class="vn">SUTRT</span><span class="lab">Substance, e.g. cigarettes</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The substance used, as collected, e.g. 'CIGARETTES', 'ALCOHOL' or 'COFFEE'. Either the verbatim text or the pre-printed name on the CRF.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUDECOD">SUDECOD</button><button class="rel in" data-go="SUPRESP">SUPRESP</button><button class="rel in" data-go="CMTRT">CMTRT <small>(CM)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="SUMODIFY">
-<summary><span class="vn">SUMODIFY</span><span class="lab">Modified Substance Name</span>
+<summary><span class="vn">SUMODIFY</span><span class="lab">Name as changed for coding</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The version of SUTRT used for coding, if it had to be changed.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUTRT">SUTRT</button></div></div>
 
 </div></details></li><li><details class="row" id="SUDECOD">
-<summary><span class="vn">SUDECOD</span><span class="lab">Standardized Substance Name</span>
+<summary><span class="vn">SUDECOD</span><span class="lab">Standardised substance name</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A standardised or dictionary name for the substance.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUTRT">SUTRT</button><button class="rel in" data-go="SUCLAS">SUCLAS</button></div></div>
 
 </div></details></li><li><details class="row" id="SUCAT">
-<summary><span class="vn">SUCAT</span><span class="lab">Category for Substance Use</span>
+<summary><span class="vn">SUCAT</span><span class="lab">Grouping, e.g. tobacco, alcohol</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A grouping you choose, e.g. TOBACCO, ALCOHOL or CAFFEINE.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUSCAT">SUSCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="SUSCAT">
-<summary><span class="vn">SUSCAT</span><span class="lab">Subcategory for Substance Use</span>
+<summary><span class="vn">SUSCAT</span><span class="lab">Finer grouping within SUCAT</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A further grouping, e.g. CIGARETTES vs CIGARS within TOBACCO.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUCAT">SUCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPRESP">
-<summary><span class="vn">SUPRESP</span><span class="lab">SU Pre-Specified</span>
+<summary><span class="vn">SUPRESP</span><span class="lab">Substance was asked about</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Y when the CRF asked about this specific substance, e.g. 'Do you smoke?'.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUOCCUR">SUOCCUR</button></div></div>
 
 </div></details></li><li><details class="row" id="SUOCCUR">
-<summary><span class="vn">SUOCCUR</span><span class="lab">SU Occurrence</span>
+<summary><span class="vn">SUOCCUR</span><span class="lab">Did they use it</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether the subject used a pre-specified substance: Y or N. 'Never smoked' is SUOCCUR = N.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPRESP">SUPRESP</button><button class="rel in" data-go="SUENRTPT">SUENRTPT</button></div></div>
 
 </div></details></li><li><details class="row" id="SUSTAT">
-<summary><span class="vn">SUSTAT</span><span class="lab">Completion Status</span>
+<summary><span class="vn">SUSTAT</span><span class="lab">Question wasn't answered</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">NOT DONE when a pre-specified substance question wasn't asked or answered.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUREASND">SUREASND</button></div></div>
 
 </div></details></li><li><details class="row" id="SUREASND">
-<summary><span class="vn">SUREASND</span><span class="lab">Reason Substance Use Not Collected</span>
+<summary><span class="vn">SUREASND</span><span class="lab">Why it wasn't collected</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Why the substance use question wasn't answered.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUSTAT">SUSTAT</button></div></div>
 
 </div></details></li><li><details class="row" id="SUCLAS">
-<summary><span class="vn">SUCLAS</span><span class="lab">Substance Use Class</span>
+<summary><span class="vn">SUCLAS</span><span class="lab">Class, if coded</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The class of the substance from coding, with its code in SUCLASCD.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUDECOD">SUDECOD</button></div></div>
 
 </div></details></li><li><details class="row" id="SUDOSE">
-<summary><span class="vn">SUDOSE</span><span class="lab">Substance Use Consumption</span>
+<summary><span class="vn">SUDOSE</span><span class="lab">Amount used, as a number</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The amount used, e.g. 20 (cigarettes) or 14 (units of alcohol).</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUDOSU">SUDOSU</button><button class="rel in" data-go="SUDOSFRQ">SUDOSFRQ</button><button class="rel in" data-go="SUDOSTXT">SUDOSTXT</button></div></div>
 
 </div></details></li><li><details class="row" id="SUDOSTXT">
-<summary><span class="vn">SUDOSTXT</span><span class="lab">Substance Use Consumption Text</span>
+<summary><span class="vn">SUDOSTXT</span><span class="lab">Amount when not one number</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The amount when it isn't a single number, e.g. '10-20'.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUDOSE">SUDOSE</button></div></div>
 
 </div></details></li><li><details class="row" id="SUDOSU">
-<summary><span class="vn">SUDOSU</span><span class="lab">Consumption Units</span>
+<summary><span class="vn">SUDOSU</span><span class="lab">Unit, e.g. cigarettes or units</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit for SUDOSE, e.g. CIGARETTE, PACK or a drinks measure.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUDOSE">SUDOSE</button></div></div>
 
 </div></details></li><li><details class="row" id="SUDOSFRQ">
-<summary><span class="vn">SUDOSFRQ</span><span class="lab">Use Frequency Per Interval</span>
+<summary><span class="vn">SUDOSFRQ</span><span class="lab">How often, e.g. per day</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How often, e.g. PER DAY or PER WEEK.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUDOSE">SUDOSE</button></div></div>
 
 </div></details></li><li><details class="row" id="SUDOSTOT">
-<summary><span class="vn">SUDOSTOT</span><span class="lab">Total Daily Consumption</span>
+<summary><span class="vn">SUDOSTOT</span><span class="lab">Total per day</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The total amount per day, when collected that way.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUDOSE">SUDOSE</button></div></div>
 
 </div></details></li><li><details class="row" id="SUSTDTC">
-<summary><span class="vn">SUSTDTC</span><span class="lab">Start Date/Time of Substance Use</span>
+<summary><span class="vn">SUSTDTC</span><span class="lab">When they started</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the subject started using the substance; often only a year.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUENDTC">SUENDTC</button><button class="rel in" data-go="SUSTRTPT">SUSTRTPT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SUENDTC">
-<summary><span class="vn">SUENDTC</span><span class="lab">End Date/Time of Substance Use</span>
+<summary><span class="vn">SUENDTC</span><span class="lab">When they stopped</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the subject stopped, e.g. the quit date for a former smoker.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUSTDTC">SUSTDTC</button><button class="rel in" data-go="SUENRTPT">SUENRTPT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SUSTDY">
-<summary><span class="vn">SUSTDY</span><span class="lab">Study Day of Start of Substance Use</span>
+<summary><span class="vn">SUSTDY</span><span class="lab">Study day they started</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of SUSTDTC.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUSTDTC">SUSTDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SUENDY">
-<summary><span class="vn">SUENDY</span><span class="lab">Study Day of End of Substance Use</span>
+<summary><span class="vn">SUENDY</span><span class="lab">Study day they stopped</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of SUENDTC.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUENDTC">SUENDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SUDUR">
-<summary><span class="vn">SUDUR</span><span class="lab">Duration of Substance Use</span>
+<summary><span class="vn">SUDUR</span><span class="lab">How long, if collected</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How long the subject used the substance, e.g. P20Y, if that's what the CRF asked.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUSTDTC">SUSTDTC</button></div></div>
 
 </div></details></li><li><details class="row" id="SUSTRF">
-<summary><span class="vn">SUSTRF</span><span class="lab">Start Relative to Reference Period</span>
+<summary><span class="vn">SUSTRF</span><span class="lab">Started before or during study</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When use started relative to the study reference period, if no date was collected.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUENRF">SUENRF</button></div></div>
 
 </div></details></li><li><details class="row" id="SUENRF">
-<summary><span class="vn">SUENRF</span><span class="lab">End Relative to Reference Period</span>
+<summary><span class="vn">SUENRF</span><span class="lab">Ended before or during study</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When use ended relative to the study reference period.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUSTRF">SUSTRF</button></div></div>
 
 </div></details></li><li><details class="row" id="SUSTRTPT">
-<summary><span class="vn">SUSTRTPT</span><span class="lab">Start Relative to Reference Time Point</span>
+<summary><span class="vn">SUSTRTPT</span><span class="lab">Started before a reference point</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When use started relative to a named point, e.g. BEFORE screening.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUSTTPT">SUSTTPT</button></div></div>
 
 </div></details></li><li><details class="row" id="SUSTTPT">
-<summary><span class="vn">SUSTTPT</span><span class="lab">Start Reference Time Point</span>
+<summary><span class="vn">SUSTTPT</span><span class="lab">The reference point for start</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The reference point SUSTRTPT is measured against.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUSTRTPT">SUSTRTPT</button></div></div>
 
 </div></details></li><li><details class="row" id="SUENRTPT">
-<summary><span class="vn">SUENRTPT</span><span class="lab">End Relative to Reference Time Point</span>
+<summary><span class="vn">SUENRTPT</span><span class="lab">Current or former use</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether use was still ongoing at a named point, e.g. ONGOING at screening for a current smoker, or BEFORE for a former smoker.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUENTPT">SUENTPT</button><button class="rel in" data-go="SUOCCUR">SUOCCUR</button></div></div>
 
 </div></details></li><li><details class="row" id="SUENTPT">
-<summary><span class="vn">SUENTPT</span><span class="lab">End Reference Time Point</span>
+<summary><span class="vn">SUENTPT</span><span class="lab">The reference point for end</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The reference point SUENRTPT is measured against, e.g. 'SCREENING'.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUENRTPT">SUENRTPT</button></div></div>
 
 </div></details></li><li class="grp"><b>SUPPSU</b>Supplemental qualifiers: one row per extra value, linked back to a SU row</li><li><details class="row" id="SUPPSU-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPSU that's always SU.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPSU-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPSU-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPSU-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the SU variable that identifies the parent row, usually SUSEQ.</p>
@@ -324,7 +324,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPSU-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="SUSEQ">SUSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPSU-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '2' for SUSEQ = 2.</p>
@@ -333,7 +333,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPSU-IDVAR">IDVAR</button><button class="rel in" data-go="SUSEQ">SUSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPSU-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if SU had a standard slot for it.</p>
@@ -342,7 +342,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPSU-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPSU-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPSU-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -351,7 +351,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPSU-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPSU-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that SU record.</p>
@@ -360,7 +360,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPSU-QNAM">QNAM</button><button class="rel in" data-go="SUPPSU-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPSU-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -369,7 +369,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPSU-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPSU-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPSU-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -380,7 +380,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

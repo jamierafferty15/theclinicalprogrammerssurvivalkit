@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">6 of 6 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="RELREC-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Domain of the linked record</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain of the record being linked, e.g. AE, CM or LB. Each RELREC row points at one record (or one dataset).</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RELREC-RELID">RELID</button><button class="rel in" data-go="RELREC-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="RELREC-USUBJID">
-<summary><span class="vn">USUBJID</span><span class="lab">Unique Subject Identifier</span>
+<summary><span class="vn">USUBJID</span><span class="lab">Subject the link belongs to</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The subject the linked records belong to.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="USUBJID">USUBJID <small>(DM)</small></button><button class="rel in" data-go="RELREC-RELTYPE">RELTYPE</button></div></div>
 
 </div></details></li><li><details class="row" id="RELREC-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that identifies the record</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The variable that identifies the record in RDOMAIN, usually --SEQ (e.g. AESEQ) but sometimes --GRPID, --SPID or --LNKID.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RELREC-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="RELREC-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that identifies the record</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR for the linked record, e.g. '5' for AESEQ = 5.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RELREC-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="RELREC-RELTYPE">
-<summary><span class="vn">RELTYPE</span><span class="lab">Relationship Type</span>
+<summary><span class="vn">RELTYPE</span><span class="lab">One or many (dataset links)</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Used only for dataset-level relationships, to say whether each side has ONE or MANY records in the relationship.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RELREC-USUBJID">USUBJID</button></div></div>
 
 </div></details></li><li><details class="row" id="RELREC-RELID">
-<summary><span class="vn">RELID</span><span class="lab">Relationship Identifier</span>
+<summary><span class="vn">RELID</span><span class="lab">Groups linked rows together</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A sponsor-chosen identifier shared by all the rows in one relationship. Rows with the same USUBJID and RELID are linked.</p>
@@ -119,7 +119,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

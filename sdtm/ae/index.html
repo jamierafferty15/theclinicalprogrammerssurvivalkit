@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">39 of 39 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="AESEQ">
-<summary><span class="vn">AESEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">AESEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each AE row unique within a subject. It's the usual hook that SUPPAE and RELREC use to point at a specific event.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPAE-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPAE-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="AESPID">AESPID</button></div></div>
 
 </div></details></li><li><details class="row" id="AESPID">
-<summary><span class="vn">AESPID</span><span class="lab">Sponsor-Defined Identifier</span>
+<summary><span class="vn">AESPID</span><span class="lab">Sponsor's own event ID</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The sponsor's own identifier for the event, often the line number from the AE log page in the CRF.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESEQ">AESEQ</button><button class="rel in" data-go="AECONTRT">AECONTRT</button></div></div>
 
 </div></details></li><li><details class="row" id="AETERM">
-<summary><span class="vn">AETERM</span><span class="lab">Reported Term for the Adverse Event</span>
+<summary><span class="vn">AETERM</span><span class="lab">Event as the site wrote it</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">What the investigator wrote, word for word: 'headache', 'felt sick after lunch', spelling mistakes included. This is the topic variable, and everything else on the row describes it.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEMODIFY">AEMODIFY</button><button class="rel in" data-go="AEDECOD">AEDECOD</button><button class="rel in" data-go="AELLT">AELLT</button><button class="rel in" data-go="CETERM">CETERM <small>(CE)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="AEMODIFY">
-<summary><span class="vn">AEMODIFY</span><span class="lab">Modified Reported Term</span>
+<summary><span class="vn">AEMODIFY</span><span class="lab">Term as changed for coding</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The version of the reported term the coder actually used, if they had to change it to code it (e.g. fixing a typo or splitting a combined term).</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AETERM">AETERM</button><button class="rel in" data-go="AEDECOD">AEDECOD</button></div></div>
 
 </div></details></li><li><details class="row" id="AELLT">
-<summary><span class="vn">AELLT</span><span class="lab">Lowest Level Term</span>
+<summary><span class="vn">AELLT</span><span class="lab">MedDRA lowest-level term</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The MedDRA Lowest Level Term the reported term was coded to: the closest match to the verbatim wording.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEDECOD">AEDECOD</button><button class="rel in" data-go="AETERM">AETERM</button></div></div>
 
 </div></details></li><li><details class="row" id="AEDECOD">
-<summary><span class="vn">AEDECOD</span><span class="lab">Dictionary-Derived Term</span>
+<summary><span class="vn">AEDECOD</span><span class="lab">MedDRA preferred term</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The MedDRA Preferred Term. This is the term almost every AE table is summarised by, so it's the one reviewers care about most.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AELLT">AELLT</button><button class="rel in" data-go="AEBODSYS">AEBODSYS</button><button class="rel in" data-go="AESOC">AESOC</button><button class="rel in" data-go="AETERM">AETERM</button><button class="rel in" data-go="MHDECOD">MHDECOD <small>(MH)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="AEBODSYS">
-<summary><span class="vn">AEBODSYS</span><span class="lab">Body System or Organ Class</span>
+<summary><span class="vn">AEBODSYS</span><span class="lab">Organ class used in tables</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The System Organ Class used for analysis. It's what your tables group events under, such as 'Nervous system disorders'.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESOC">AESOC</button><button class="rel in" data-go="AEDECOD">AEDECOD</button></div></div>
 
 </div></details></li><li><details class="row" id="AESOC">
-<summary><span class="vn">AESOC</span><span class="lab">Primary System Organ Class</span>
+<summary><span class="vn">AESOC</span><span class="lab">MedDRA primary organ class</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The primary SOC for the Preferred Term, as MedDRA defines it.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEBODSYS">AEBODSYS</button><button class="rel in" data-go="AEDECOD">AEDECOD</button></div></div>
 
 </div></details></li><li><details class="row" id="AECAT">
-<summary><span class="vn">AECAT</span><span class="lab">Category for Adverse Event</span>
+<summary><span class="vn">AECAT</span><span class="lab">Sponsor grouping of events</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A grouping you choose, often to separate different AE collection pages (for example general AEs and events of special interest).</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEPRESP">AEPRESP</button></div></div>
 
 </div></details></li><li><details class="row" id="AEPRESP">
-<summary><span class="vn">AEPRESP</span><span class="lab">Pre-Specified Adverse Event</span>
+<summary><span class="vn">AEPRESP</span><span class="lab">Event was specifically asked about</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Y when the event was specifically asked about (solicited) rather than reported spontaneously. Vaccine reactogenicity diaries are the classic case.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AECAT">AECAT</button></div></div>
 
 </div></details></li><li><details class="row" id="AESEV">
-<summary><span class="vn">AESEV</span><span class="lab">Severity/Intensity</span>
+<summary><span class="vn">AESEV</span><span class="lab">Mild, moderate or severe</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How intense the event was: MILD, MODERATE or SEVERE.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AETOXGR">AETOXGR</button><button class="rel in" data-go="AESER">AESER</button><button class="rel in" data-go="ADAE-ASEV">ASEV <small>(ADAE)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="AETOXGR">
-<summary><span class="vn">AETOXGR</span><span class="lab">Standard Toxicity Grade</span>
+<summary><span class="vn">AETOXGR</span><span class="lab">Toxicity grade, e.g. CTCAE</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The toxicity grade on a standard scale, usually NCI CTCAE grades 1 to 5.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESEV">AESEV</button><button class="rel in" data-go="LBTOXGR">LBTOXGR <small>(LB)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="AESER">
-<summary><span class="vn">AESER</span><span class="lab">Serious Event</span>
+<summary><span class="vn">AESER</span><span class="lab">Whether the event was serious</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether the event met the regulatory definition of serious: Y or N.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESDTH">AESDTH</button><button class="rel in" data-go="AESHOSP">AESHOSP</button><button class="rel in" data-go="AESLIFE">AESLIFE</button><button class="rel in" data-go="AESDISAB">AESDISAB</button><button class="rel in" data-go="AESCONG">AESCONG</button><button class="rel in" data-go="AESMIE">AESMIE</button></div></div>
 
 </div></details></li><li><details class="row" id="AESDTH">
-<summary><span class="vn">AESDTH</span><span class="lab">Results in Death</span>
+<summary><span class="vn">AESDTH</span><span class="lab">Serious because of death</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Seriousness criterion: the event resulted in death.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESER">AESER</button><button class="rel in" data-go="AEOUT">AEOUT</button></div></div>
 
 </div></details></li><li><details class="row" id="AESHOSP">
-<summary><span class="vn">AESHOSP</span><span class="lab">Requires or Prolongs Hospitalization</span>
+<summary><span class="vn">AESHOSP</span><span class="lab">Serious because of hospital stay</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Seriousness criterion: the event put the subject in hospital, or kept them there longer.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESER">AESER</button><button class="rel in" data-go="HOSTDTC">HOSTDTC <small>(HO)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="AESLIFE">
-<summary><span class="vn">AESLIFE</span><span class="lab">Is Life Threatening</span>
+<summary><span class="vn">AESLIFE</span><span class="lab">Serious because life-threatening</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Seriousness criterion: the subject was at immediate risk of death at the time of the event.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESER">AESER</button></div></div>
 
 </div></details></li><li><details class="row" id="AESDISAB">
-<summary><span class="vn">AESDISAB</span><span class="lab">Persist or Signif Disability/Incapacity</span>
+<summary><span class="vn">AESDISAB</span><span class="lab">Serious because of lasting disability</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Seriousness criterion: the event caused lasting or significant disability or incapacity.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESER">AESER</button></div></div>
 
 </div></details></li><li><details class="row" id="AESCONG">
-<summary><span class="vn">AESCONG</span><span class="lab">Congenital Anomaly or Birth Defect</span>
+<summary><span class="vn">AESCONG</span><span class="lab">Serious because of a birth defect</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Seriousness criterion: a congenital anomaly or birth defect.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESER">AESER</button></div></div>
 
 </div></details></li><li><details class="row" id="AESMIE">
-<summary><span class="vn">AESMIE</span><span class="lab">Other Medically Important Serious Event</span>
+<summary><span class="vn">AESMIE</span><span class="lab">Serious for other medical reasons</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Seriousness criterion: medically important in the investigator's judgement, even though no other criterion applies.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESER">AESER</button></div></div>
 
 </div></details></li><li><details class="row" id="AEACN">
-<summary><span class="vn">AEACN</span><span class="lab">Action Taken with Study Treatment</span>
+<summary><span class="vn">AEACN</span><span class="lab">What happened to study drug</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">What happened to the study drug because of the event, such as DOSE NOT CHANGED, DOSE REDUCED, DRUG INTERRUPTED or DRUG WITHDRAWN.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEACNOTH">AEACNOTH</button><button class="rel in" data-go="SUPPAE-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="AEACNOTH">
-<summary><span class="vn">AEACNOTH</span><span class="lab">Other Action Taken</span>
+<summary><span class="vn">AEACNOTH</span><span class="lab">Any other action taken</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Any other action taken because of the event that wasn't about the study drug, e.g. a procedure.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEACN">AEACN</button><button class="rel in" data-go="AECONTRT">AECONTRT</button></div></div>
 
 </div></details></li><li><details class="row" id="AEREL">
-<summary><span class="vn">AEREL</span><span class="lab">Causality</span>
+<summary><span class="vn">AEREL</span><span class="lab">Was it caused by study drug</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The investigator's view of whether the study treatment caused the event, such as RELATED / NOT RELATED, or a scale like POSSIBLY / PROBABLY.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEACN">AEACN</button></div></div>
 
 </div></details></li><li><details class="row" id="AEOUT">
-<summary><span class="vn">AEOUT</span><span class="lab">Outcome of Adverse Event</span>
+<summary><span class="vn">AEOUT</span><span class="lab">How the event ended up</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How the event ended up: RECOVERED/RESOLVED, RECOVERING/RESOLVING, NOT RECOVERED/NOT RESOLVED, RECOVERED/RESOLVED WITH SEQUELAE, FATAL or UNKNOWN.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEENDTC">AEENDTC</button><button class="rel in" data-go="AESDTH">AESDTH</button><button class="rel in" data-go="AEENRTPT">AEENRTPT</button></div></div>
 
 </div></details></li><li><details class="row" id="AECONTRT">
-<summary><span class="vn">AECONTRT</span><span class="lab">Concomitant or Additional Trtmnt Given</span>
+<summary><span class="vn">AECONTRT</span><span class="lab">Was treatment given for it</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether a treatment was given for the event: Y or N.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMTRT">CMTRT <small>(CM)</small></button><button class="rel in" data-go="CMINDC">CMINDC <small>(CM)</small></button><button class="rel in" data-go="AEACNOTH">AEACNOTH</button><button class="rel in" data-go="AESPID">AESPID</button><button class="rel in" data-go="RELREC-RELID">RELID <small>(RELREC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="AESTDTC">
-<summary><span class="vn">AESTDTC</span><span class="lab">Start Date/Time of Adverse Event</span>
+<summary><span class="vn">AESTDTC</span><span class="lab">When the event started</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the event started, in ISO 8601, e.g. 2026-04-02 or 2026-04-02T14:00.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESTDY">AESTDY</button><button class="rel in" data-go="AEENDTC">AEENDTC</button><button class="rel in" data-go="SUPPAE-QNAM">QNAM</button><button class="rel in" data-go="ADAE-ASTDT">ASTDT <small>(ADAE)</small></button><button class="rel in" data-go="ADAE-TRTEMFL">TRTEMFL <small>(ADAE)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="AEENDTC">
-<summary><span class="vn">AEENDTC</span><span class="lab">End Date/Time of Adverse Event</span>
+<summary><span class="vn">AEENDTC</span><span class="lab">When the event ended</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the event resolved, in ISO 8601.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESTDTC">AESTDTC</button><button class="rel in" data-go="AEENDY">AEENDY</button><button class="rel in" data-go="AEENRTPT">AEENRTPT</button><button class="rel in" data-go="AEOUT">AEOUT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="AESTDY">
-<summary><span class="vn">AESTDY</span><span class="lab">Study Day of Start of Adverse Event</span>
+<summary><span class="vn">AESTDY</span><span class="lab">Study day the event started</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day the event started, counted from RFSTDTC.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESTDTC">AESTDTC</button><button class="rel in" data-go="AEENDY">AEENDY</button><button class="rel in" data-go="LBDY">LBDY <small>(LB)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="AEENDY">
-<summary><span class="vn">AEENDY</span><span class="lab">Study Day of End of Adverse Event</span>
+<summary><span class="vn">AEENDY</span><span class="lab">Study day the event ended</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day the event ended, using the same no-day-0 rule as AESTDY.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEENDTC">AEENDTC</button><button class="rel in" data-go="AESTDY">AESTDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="AEDUR">
-<summary><span class="vn">AEDUR</span><span class="lab">Duration of Adverse Event</span>
+<summary><span class="vn">AEDUR</span><span class="lab">How long it lasted, if collected</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How long the event lasted, as an ISO 8601 duration such as P3D or PT6H.</p>
@@ -324,7 +324,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AESTDTC">AESTDTC</button><button class="rel in" data-go="AEENDTC">AEENDTC</button></div></div>
 
 </div></details></li><li><details class="row" id="AEENRTPT">
-<summary><span class="vn">AEENRTPT</span><span class="lab">End Relative to Reference Time Point</span>
+<summary><span class="vn">AEENRTPT</span><span class="lab">Ongoing status at a reference point</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Says whether the event had ended, relative to a reference point, for example ONGOING at the end-of-study visit. It's how a CRF 'ongoing' tick box is represented.</p>
@@ -333,7 +333,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEENTPT">AEENTPT</button><button class="rel in" data-go="AEENDTC">AEENDTC</button><button class="rel in" data-go="AEOUT">AEOUT</button></div></div>
 
 </div></details></li><li><details class="row" id="AEENTPT">
-<summary><span class="vn">AEENTPT</span><span class="lab">End Reference Time Point</span>
+<summary><span class="vn">AEENTPT</span><span class="lab">The reference point for ongoing status</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The reference point that AEENRTPT is measured against, e.g. 'END OF STUDY' or a date.</p>
@@ -342,7 +342,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AEENRTPT">AEENRTPT</button></div></div>
 
 </div></details></li><li class="grp"><b>SUPPAE</b>Supplemental qualifiers: one row per extra value, linked back to an AE row</li><li><details class="row" id="SUPPAE-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPAE that's always AE.</p>
@@ -351,7 +351,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPAE-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPAE-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPAE-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the AE variable that identifies the parent record, almost always AESEQ.</p>
@@ -360,7 +360,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPAE-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="AESEQ">AESEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPAE-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '3' for AESEQ = 3.</p>
@@ -369,7 +369,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPAE-IDVAR">IDVAR</button><button class="rel in" data-go="AESEQ">AESEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPAE-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, e.g. AETRTEM for a treatment-emergent flag or a sponsor-specific item from the CRF. Think of it as the column name the data would have had if AE had room for it.</p>
@@ -378,7 +378,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPAE-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPAE-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPAE-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM, e.g. 'Treatment Emergent Flag'.</p>
@@ -387,7 +387,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPAE-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPAE-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The actual value of the extra variable for that AE record.</p>
@@ -396,7 +396,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPAE-QNAM">QNAM</button><button class="rel in" data-go="SUPPAE-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPAE-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected on the CRF, derived, assigned and so on.</p>
@@ -405,7 +405,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPAE-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPAE-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPAE-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -416,7 +416,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

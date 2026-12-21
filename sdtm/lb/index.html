@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">34 of 34 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="LBSEQ">
-<summary><span class="vn">LBSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">LBSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">A number that makes every LB row unique within a subject. On its own it means nothing clinically; it exists so other datasets (SUPPLB, RELREC, CO) can point at one exact row.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="USUBJID">USUBJID <small>(DM)</small></button><span class="rel out" title="Not in this batch yet">LBGRPID</span><span class="rel out" title="Not in this batch yet">LBSPID</span></div></div>
 
 </div></details></li><li><details class="row" id="LBTESTCD">
-<summary><span class="vn">LBTESTCD</span><span class="lab">Lab Test or Examination Short Name</span>
+<summary><span class="vn">LBTESTCD</span><span class="lab">Code for the lab test</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short code for what was measured, such as ALT, HGB or GLUC. This is the topic variable: every LB row answers the question 'what was tested?' through this value.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBTEST">LBTEST</button><button class="rel in" data-go="LBSPEC">LBSPEC</button><button class="rel in" data-go="LBMETHOD">LBMETHOD</button><span class="rel out" title="Not in this batch yet">LBLOINC</span></div></div>
 
 </div></details></li><li><details class="row" id="LBTEST">
-<summary><span class="vn">LBTEST</span><span class="lab">Lab Test or Examination Name</span>
+<summary><span class="vn">LBTEST</span><span class="lab">Full name of the lab test</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable name that goes with LBTESTCD, for example 'Alanine Aminotransferase' for ALT. Think of it as the decode of the code.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBTESTCD">LBTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="LBCAT">
-<summary><span class="vn">LBCAT</span><span class="lab">Category for Lab Test</span>
+<summary><span class="vn">LBCAT</span><span class="lab">Lab panel, e.g. chemistry</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The panel a test belongs to, typically HEMATOLOGY, CHEMISTRY or URINALYSIS. Reviewers use it to filter and to lay out listings.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSCAT">LBSCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="LBSCAT">
-<summary><span class="vn">LBSCAT</span><span class="lab">Subcategory for Lab Test</span>
+<summary><span class="vn">LBSCAT</span><span class="lab">Finer grouping within the panel</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A finer grouping under LBCAT, such as DIFFERENTIAL within haematology or LIVER FUNCTION within chemistry.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBCAT">LBCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="LBORRES">
-<summary><span class="vn">LBORRES</span><span class="lab">Result or Finding in Original Units</span>
+<summary><span class="vn">LBORRES</span><span class="lab">Result exactly as reported</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The result exactly as the lab sent it or the site wrote it down, before any cleaning or unit conversion. It's always character, so '&lt;0.5', '2+', 'NEGATIVE' and '13.2' all fit.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORRESU">LBORRESU</button><button class="rel in" data-go="LBSTRESC">LBSTRESC</button><button class="rel in" data-go="LBSTAT">LBSTAT</button></div></div>
 
 </div></details></li><li><details class="row" id="LBORRESU">
-<summary><span class="vn">LBORRESU</span><span class="lab">Original Units</span>
+<summary><span class="vn">LBORRESU</span><span class="lab">Unit the result came in</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit that LBORRES was reported in, for example g/dL or U/L.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORRES">LBORRES</button><button class="rel in" data-go="LBSTRESU">LBSTRESU</button></div></div>
 
 </div></details></li><li><details class="row" id="LBORNRLO">
-<summary><span class="vn">LBORNRLO</span><span class="lab">Reference Range Lower Limit in Orig Unit</span>
+<summary><span class="vn">LBORNRLO</span><span class="lab">Normal range bottom, as reported</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The bottom of the normal range, as supplied by the lab, in the same units as LBORRES.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORNRHI">LBORNRHI</button><button class="rel in" data-go="LBSTNRLO">LBSTNRLO</button><button class="rel in" data-go="LBNRIND">LBNRIND</button></div></div>
 
 </div></details></li><li><details class="row" id="LBORNRHI">
-<summary><span class="vn">LBORNRHI</span><span class="lab">Reference Range Upper Limit in Orig Unit</span>
+<summary><span class="vn">LBORNRHI</span><span class="lab">Normal range top, as reported</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The top of the normal range, as supplied by the lab, in original units.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORNRLO">LBORNRLO</button><button class="rel in" data-go="LBSTNRHI">LBSTNRHI</button><button class="rel in" data-go="LBNRIND">LBNRIND</button></div></div>
 
 </div></details></li><li><details class="row" id="LBSTRESC">
-<summary><span class="vn">LBSTRESC</span><span class="lab">Character Result/Finding in Std Format</span>
+<summary><span class="vn">LBSTRESC</span><span class="lab">Cleaned result as text</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The cleaned-up result in your standard units and format. Every result has a value here, numeric or not, which makes this the column to use when you want one place for all results.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORRES">LBORRES</button><button class="rel in" data-go="LBSTRESN">LBSTRESN</button><button class="rel in" data-go="LBSTRESU">LBSTRESU</button></div></div>
 
 </div></details></li><li><details class="row" id="LBSTRESN">
-<summary><span class="vn">LBSTRESN</span><span class="lab">Numeric Result/Finding in Standard Units</span>
+<summary><span class="vn">LBSTRESN</span><span class="lab">Cleaned result as a number</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The numeric copy of LBSTRESC, for results that are genuinely numbers. This is what feeds AVAL in ADaM for most lab parameters.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSTRESC">LBSTRESC</button><button class="rel in" data-go="LBSTRESU">LBSTRESU</button><button class="rel in" data-go="ADLB-AVAL">AVAL <small>(ADLB)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="LBSTRESU">
-<summary><span class="vn">LBSTRESU</span><span class="lab">Standard Units</span>
+<summary><span class="vn">LBSTRESU</span><span class="lab">Unit after standardising</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit for LBSTRESC and LBSTRESN after conversion.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSTRESC">LBSTRESC</button><button class="rel in" data-go="LBSTRESN">LBSTRESN</button><button class="rel in" data-go="LBORRESU">LBORRESU</button></div></div>
 
 </div></details></li><li><details class="row" id="LBSTNRLO">
-<summary><span class="vn">LBSTNRLO</span><span class="lab">Reference Range Lower Limit-Std Units</span>
+<summary><span class="vn">LBSTNRLO</span><span class="lab">Normal range bottom, standardised</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The lower normal limit converted to standard units, using the same factor as the result.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSTNRHI">LBSTNRHI</button><button class="rel in" data-go="LBORNRLO">LBORNRLO</button><button class="rel in" data-go="ADLB-ANRLO">ANRLO <small>(ADLB)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="LBSTNRHI">
-<summary><span class="vn">LBSTNRHI</span><span class="lab">Reference Range Upper Limit-Std Units</span>
+<summary><span class="vn">LBSTNRHI</span><span class="lab">Normal range top, standardised</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The upper normal limit in standard units.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSTNRLO">LBSTNRLO</button><button class="rel in" data-go="LBORNRHI">LBORNRHI</button><button class="rel in" data-go="ADLB-ANRHI">ANRHI <small>(ADLB)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="LBNRIND">
-<summary><span class="vn">LBNRIND</span><span class="lab">Reference Range Indicator</span>
+<summary><span class="vn">LBNRIND</span><span class="lab">Low, normal or high flag</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the result sits against its normal range: LOW, NORMAL, HIGH, or ABNORMAL for non-continuous tests.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORNRLO">LBORNRLO</button><button class="rel in" data-go="LBORNRHI">LBORNRHI</button><span class="rel out" title="Not in this batch yet">LBCLSIG</span><button class="rel in" data-go="ADLB-ANRIND">ANRIND <small>(ADLB)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="LBSTAT">
-<summary><span class="vn">LBSTAT</span><span class="lab">Completion Status</span>
+<summary><span class="vn">LBSTAT</span><span class="lab">Marks a test that wasn't done</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Set to NOT DONE when a planned test has no result. It's how you keep a record of a missed test without inventing a value.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBREASND">LBREASND</button><button class="rel in" data-go="LBORRES">LBORRES</button></div></div>
 
 </div></details></li><li><details class="row" id="LBREASND">
-<summary><span class="vn">LBREASND</span><span class="lab">Reason Test Not Done</span>
+<summary><span class="vn">LBREASND</span><span class="lab">Why the test wasn't done</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Why the test didn't happen, e.g. SAMPLE HAEMOLYSED or SUBJECT REFUSED.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSTAT">LBSTAT</button></div></div>
 
 </div></details></li><li><details class="row" id="LBSPEC">
-<summary><span class="vn">LBSPEC</span><span class="lab">Specimen Type</span>
+<summary><span class="vn">LBSPEC</span><span class="lab">Sample type, e.g. serum</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">What the sample was: SERUM, PLASMA, URINE, WHOLE BLOOD and so on.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBTESTCD">LBTESTCD</button><button class="rel in" data-go="LBMETHOD">LBMETHOD</button></div></div>
 
 </div></details></li><li><details class="row" id="LBMETHOD">
-<summary><span class="vn">LBMETHOD</span><span class="lab">Method of Test or Examination</span>
+<summary><span class="vn">LBMETHOD</span><span class="lab">How the test was run</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How the test was run, such as a dipstick or a particular assay.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBTESTCD">LBTESTCD</button><button class="rel in" data-go="LBSPEC">LBSPEC</button></div></div>
 
 </div></details></li><li><details class="row" id="LBLOBXFL">
-<summary><span class="vn">LBLOBXFL</span><span class="lab">Last Observation Before Exposure Flag</span>
+<summary><span class="vn">LBLOBXFL</span><span class="lab">Last result before first dose</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Marks the last non-missing result before the subject's first dose (RFXSTDTC). It's an objective, mechanical flag. It isn't your analysis baseline.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBBLFL">LBBLFL</button><button class="rel in" data-go="RFXSTDTC">RFXSTDTC <small>(DM)</small></button><button class="rel in" data-go="ADLB-ABLFL">ABLFL <small>(ADLB)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="LBBLFL">
-<summary><span class="vn">LBBLFL</span><span class="lab">Baseline Flag</span>
+<summary><span class="vn">LBBLFL</span><span class="lab">Older-style baseline flag</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The older-style baseline flag. In SDTMIG 3.4 it's only kept for backward compatibility; LBLOBXFL is the one to use.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBLOBXFL">LBLOBXFL</button><button class="rel in" data-go="ADLB-ABLFL">ABLFL <small>(ADLB)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="LBFAST">
-<summary><span class="vn">LBFAST</span><span class="lab">Fasting Status</span>
+<summary><span class="vn">LBFAST</span><span class="lab">Whether the subject had fasted</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether the subject had fasted before the sample was taken: Y, N or U.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBTESTCD">LBTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="LBTOXGR">
-<summary><span class="vn">LBTOXGR</span><span class="lab">Standard Toxicity Grade</span>
+<summary><span class="vn">LBTOXGR</span><span class="lab">Toxicity grade, e.g. CTCAE</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The toxicity grade for the result on a standard scale, usually NCI CTCAE, e.g. '3'.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><span class="rel out" title="Not in this batch yet">LBTOX</span><button class="rel in" data-go="ADLB-ATOXGR">ATOXGR <small>(ADLB)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="LBDTC">
-<summary><span class="vn">LBDTC</span><span class="lab">Date/Time of Specimen Collection</span>
+<summary><span class="vn">LBDTC</span><span class="lab">When the sample was taken</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the sample was taken, in ISO 8601 format, e.g. 2026-03-14T08:30.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBDY">LBDY</button><button class="rel in" data-go="VISITNUM">VISITNUM</button><span class="rel out" title="Not in this batch yet">LBENDTC</span></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="LBDY">
-<summary><span class="vn">LBDY</span><span class="lab">Study Day of Specimen Collection</span>
+<summary><span class="vn">LBDY</span><span class="lab">Study day of the sample</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The day of the study the sample was taken, counted from the reference start date RFSTDTC.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBDTC">LBDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button><button class="rel in" data-go="ADLB-ADY">ADY <small>(ADLB)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="VISITNUM">
-<summary><span class="vn">VISITNUM</span><span class="lab">Visit Number</span>
+<summary><span class="vn">VISITNUM</span><span class="lab">Visit number for sorting</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The numeric visit identifier, used for sorting and for linking back to the Trial Visits (TV) dataset.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-VISIT">VISIT <small>(SV)</small></button><button class="rel in" data-go="SV-VISITDY">VISITDY <small>(SV)</small></button><button class="rel in" data-go="ADLB-AVISITN">AVISITN <small>(ADLB)</small></button><button class="rel in" data-go="SV-VISITNUM">VISITNUM <small>(SV)</small></button><button class="rel in" data-go="TV-VISITNUM">VISITNUM <small>(TV)</small></button></div></div>
 
 </div></details></li><li class="grp"><b>SUPPLB</b>Supplemental qualifiers: one row per extra value, linked back to a LB row</li><li><details class="row" id="SUPPLB-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPLB that's always LB.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPLB-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPLB-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the LB variable that identifies the parent row or rows, usually LBSEQ.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="LBSEQ">LBSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPLB-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '1042' for LBSEQ = 1042.</p>
@@ -324,7 +324,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-IDVAR">IDVAR</button><button class="rel in" data-go="LBSEQ">LBSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPLB-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if LB had a standard slot for it. Typical SUPPLB items are sponsor- or vendor-specific details about a sample or result.</p>
@@ -333,7 +333,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPLB-QVAL">QVAL</button><button class="rel in" data-go="LBORRES">LBORRES</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPLB-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -342,7 +342,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPLB-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that LB record.</p>
@@ -351,7 +351,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-QNAM">QNAM</button><button class="rel in" data-go="SUPPLB-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPLB-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on. For SUPPLB, much of it arrives in the lab vendor's data transfer rather than on a CRF.</p>
@@ -360,7 +360,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPLB-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPLB-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR.</p>
@@ -371,7 +371,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

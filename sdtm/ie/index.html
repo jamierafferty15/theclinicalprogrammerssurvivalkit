@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">18 of 18 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="IESEQ">
-<summary><span class="vn">IESEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">IESEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each IE row unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPIE-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="IESPID">
-<summary><span class="vn">IESPID</span><span class="lab">Sponsor-Defined Identifier</span>
+<summary><span class="vn">IESPID</span><span class="lab">Sponsor's own criterion ID</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The sponsor's own identifier, often the criterion number on the CRF.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="IETESTCD">IETESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="IETESTCD">
-<summary><span class="vn">IETESTCD</span><span class="lab">Inclusion/Exclusion Criterion Short Name</span>
+<summary><span class="vn">IETESTCD</span><span class="lab">Code for the criterion</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The code of a criterion the subject didn't meet, e.g. INCL03 or EXCL07.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TI-IETESTCD">IETESTCD <small>(TI)</small></button><button class="rel in" data-go="IETEST">IETEST</button><button class="rel in" data-go="IEORRES">IEORRES</button><button class="rel in" data-go="DVTERM">DVTERM <small>(DV)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="IETEST">
-<summary><span class="vn">IETEST</span><span class="lab">Inclusion/Exclusion Criterion</span>
+<summary><span class="vn">IETEST</span><span class="lab">Text of the criterion</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The text of the criterion, matching IETEST in TI.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="IETESTCD">IETESTCD</button><button class="rel in" data-go="TI-IETEST">IETEST <small>(TI)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="IECAT">
-<summary><span class="vn">IECAT</span><span class="lab">Inclusion/Exclusion Category</span>
+<summary><span class="vn">IECAT</span><span class="lab">Inclusion or exclusion</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether the failed criterion was an INCLUSION or an EXCLUSION criterion.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="IEORRES">IEORRES</button></div></div>
 
 </div></details></li><li><details class="row" id="IESCAT">
-<summary><span class="vn">IESCAT</span><span class="lab">Inclusion/Exclusion Subcategory</span>
+<summary><span class="vn">IESCAT</span><span class="lab">Finer grouping of criteria</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A further grouping, matching IESCAT in TI.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="IECAT">IECAT</button></div></div>
 
 </div></details></li><li><details class="row" id="IEORRES">
-<summary><span class="vn">IEORRES</span><span class="lab">I/E Criterion Original Result</span>
+<summary><span class="vn">IEORRES</span><span class="lab">Answer to the criterion</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The answer to the criterion that made the subject fail it: N for an inclusion criterion they didn't meet, Y for an exclusion criterion that applied.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="IESTRESC">IESTRESC</button><button class="rel in" data-go="IECAT">IECAT</button></div></div>
 
 </div></details></li><li><details class="row" id="IESTRESC">
-<summary><span class="vn">IESTRESC</span><span class="lab">I/E Criterion Result in Std Format</span>
+<summary><span class="vn">IESTRESC</span><span class="lab">Standardised answer</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The standardised version of IEORRES; normally identical.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="IEORRES">IEORRES</button></div></div>
 
 </div></details></li><li><details class="row" id="IEDTC">
-<summary><span class="vn">IEDTC</span><span class="lab">Date/Time of Collection</span>
+<summary><span class="vn">IEDTC</span><span class="lab">When it was assessed</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When eligibility was assessed.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="IEDY">IEDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="IEDY">
-<summary><span class="vn">IEDY</span><span class="lab">Study Day of Collection</span>
+<summary><span class="vn">IEDY</span><span class="lab">Study day it was assessed</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of IEDTC, usually negative.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="IEDTC">IEDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li class="grp"><b>SUPPIE</b>Supplemental qualifiers: one row per extra value, linked back to an IE row</li><li><details class="row" id="SUPPIE-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPIE that's always IE.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPIE-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPIE-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPIE-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the IE variable that identifies the parent row, usually IESEQ.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPIE-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="IESEQ">IESEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPIE-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '2' for IESEQ = 2.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPIE-IDVAR">IDVAR</button><button class="rel in" data-go="IESEQ">IESEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPIE-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if IE had a standard slot for it.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPIE-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPIE-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPIE-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPIE-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPIE-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that IE record.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPIE-QNAM">QNAM</button><button class="rel in" data-go="SUPPIE-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPIE-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPIE-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPIE-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPIE-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -227,7 +227,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

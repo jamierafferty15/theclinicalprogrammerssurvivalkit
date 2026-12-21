@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">19 of 19 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="DVSEQ">
-<summary><span class="vn">DVSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">DVSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each DV record unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDV-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="DVSPID">
-<summary><span class="vn">DVSPID</span><span class="lab">Sponsor-Defined Identifier</span>
+<summary><span class="vn">DVSPID</span><span class="lab">Sponsor's own record ID</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The sponsor's own identifier, e.g. a line number on the CRF page.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DVSEQ">DVSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="DVREFID">
-<summary><span class="vn">DVREFID</span><span class="lab">Reference ID</span>
+<summary><span class="vn">DVREFID</span><span class="lab">ID from a deviation log</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">An internal or external identifier, e.g. the ID from the clinical team's deviation tracking system.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DVSPID">DVSPID</button></div></div>
 
 </div></details></li><li><details class="row" id="DVTERM">
-<summary><span class="vn">DVTERM</span><span class="lab">Protocol Deviation Term</span>
+<summary><span class="vn">DVTERM</span><span class="lab">The deviation, as recorded</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">What the deviation was, as written, e.g. 'Visit 4 done 6 days outside window'.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DVDECOD">DVDECOD</button><button class="rel in" data-go="IETESTCD">IETESTCD <small>(IE)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="DVDECOD">
-<summary><span class="vn">DVDECOD</span><span class="lab">Protocol Deviation Coded Term</span>
+<summary><span class="vn">DVDECOD</span><span class="lab">Standardised deviation type</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A standardised term for the deviation, from the sponsor's own list, e.g. 'VISIT OUT OF WINDOW' or 'PROHIBITED MEDICATION'.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DVTERM">DVTERM</button><button class="rel in" data-go="DVCAT">DVCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="DVCAT">
-<summary><span class="vn">DVCAT</span><span class="lab">Category for Protocol Deviation</span>
+<summary><span class="vn">DVCAT</span><span class="lab">Grouping, e.g. major / minor</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A grouping you choose, e.g. MAJOR vs MINOR, or by area such as ELIGIBILITY or STUDY DRUG.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DVSCAT">DVSCAT</button><button class="rel in" data-go="ADSL-PPROTFL">PPROTFL <small>(ADSL)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="DVSCAT">
-<summary><span class="vn">DVSCAT</span><span class="lab">Subcategory for Protocol Deviation</span>
+<summary><span class="vn">DVSCAT</span><span class="lab">Finer grouping within DVCAT</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A further grouping under DVCAT.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DVCAT">DVCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="DVSTDTC">
-<summary><span class="vn">DVSTDTC</span><span class="lab">Start Date/Time of Deviation</span>
+<summary><span class="vn">DVSTDTC</span><span class="lab">When the deviation happened</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the deviation started or happened, in ISO 8601.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DVENDTC">DVENDTC</button><button class="rel in" data-go="DVSTDY">DVSTDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="DVENDTC">
-<summary><span class="vn">DVENDTC</span><span class="lab">End Date/Time of Deviation</span>
+<summary><span class="vn">DVENDTC</span><span class="lab">When the deviation ended</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the deviation ended, for deviations that lasted a while, e.g. a period on a prohibited medication.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DVSTDTC">DVSTDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="DVSTDY">
-<summary><span class="vn">DVSTDY</span><span class="lab">Study Day of Start of Deviation</span>
+<summary><span class="vn">DVSTDY</span><span class="lab">Study day it happened</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of DVSTDTC.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DVSTDTC">DVSTDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="DVENDY">
-<summary><span class="vn">DVENDY</span><span class="lab">Study Day of End of Deviation</span>
+<summary><span class="vn">DVENDY</span><span class="lab">Study day it ended</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of DVENDTC.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DVENDTC">DVENDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li class="grp"><b>SUPPDV</b>Supplemental qualifiers: one row per extra value, linked back to a DV row</li><li><details class="row" id="SUPPDV-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPDV that's always DV.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDV-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPDV-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDV-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the DV variable that identifies the parent row, usually DVSEQ.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDV-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="DVSEQ">DVSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDV-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '4' for DVSEQ = 4.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDV-IDVAR">IDVAR</button><button class="rel in" data-go="DVSEQ">DVSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDV-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if DV had a standard slot for it.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDV-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPDV-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDV-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDV-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDV-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that DV record.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDV-QNAM">QNAM</button><button class="rel in" data-go="SUPPDV-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDV-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDV-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPDV-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDV-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -236,7 +236,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

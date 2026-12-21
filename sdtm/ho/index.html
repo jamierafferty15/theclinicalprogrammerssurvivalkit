@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">22 of 22 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="HOSEQ">
-<summary><span class="vn">HOSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">HOSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each HO record unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPHO-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="HOSPID">
-<summary><span class="vn">HOSPID</span><span class="lab">Sponsor-Defined Identifier</span>
+<summary><span class="vn">HOSPID</span><span class="lab">Sponsor's own record ID</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The sponsor's own identifier, e.g. a line number on the CRF page.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOSEQ">HOSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="HOTERM">
-<summary><span class="vn">HOTERM</span><span class="lab">Healthcare Encounter Term</span>
+<summary><span class="vn">HOTERM</span><span class="lab">Where the encounter happened</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The type of healthcare encounter, described by where it happened, e.g. 'HOSPITAL', 'INTENSIVE CARE UNIT', 'NURSING HOME'.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HODECOD">HODECOD</button><button class="rel in" data-go="AESHOSP">AESHOSP <small>(AE)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="HODECOD">
-<summary><span class="vn">HODECOD</span><span class="lab">Dictionary-Derived Term</span>
+<summary><span class="vn">HODECOD</span><span class="lab">Standardised encounter type</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The standardised version of HOTERM, from the HODECOD codelist.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOTERM">HOTERM</button></div></div>
 
 </div></details></li><li><details class="row" id="HOCAT">
-<summary><span class="vn">HOCAT</span><span class="lab">Category for Healthcare Encounter</span>
+<summary><span class="vn">HOCAT</span><span class="lab">Sponsor grouping of encounters</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A grouping you choose, e.g. 'HOSPITALISATION' vs 'EMERGENCY VISIT' pages.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOTERM">HOTERM</button></div></div>
 
 </div></details></li><li><details class="row" id="HOPRESP">
-<summary><span class="vn">HOPRESP</span><span class="lab">Pre-Specified Healthcare Encounter</span>
+<summary><span class="vn">HOPRESP</span><span class="lab">Encounter type was asked about</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Y when the CRF asked specifically about this kind of encounter, e.g. 'Was the subject admitted to ICU?'.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOOCCUR">HOOCCUR</button></div></div>
 
 </div></details></li><li><details class="row" id="HOOCCUR">
-<summary><span class="vn">HOOCCUR</span><span class="lab">Healthcare Encounter Occurrence</span>
+<summary><span class="vn">HOOCCUR</span><span class="lab">Did it happen</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether a pre-specified encounter happened: Y or N.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOPRESP">HOPRESP</button></div></div>
 
 </div></details></li><li><details class="row" id="HOSTDTC">
-<summary><span class="vn">HOSTDTC</span><span class="lab">Start Date/Time of Healthcare Encounter</span>
+<summary><span class="vn">HOSTDTC</span><span class="lab">Admission date</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the encounter started: the admission date for a hospital stay.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOENDTC">HOENDTC</button><button class="rel in" data-go="HOSTDY">HOSTDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="HOENDTC">
-<summary><span class="vn">HOENDTC</span><span class="lab">End Date/Time of Healthcare Encounter</span>
+<summary><span class="vn">HOENDTC</span><span class="lab">Discharge date</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the encounter ended: the discharge date.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOSTDTC">HOSTDTC</button><button class="rel in" data-go="HODUR">HODUR</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="HOSTDY">
-<summary><span class="vn">HOSTDY</span><span class="lab">Study Day of Start of Encounter</span>
+<summary><span class="vn">HOSTDY</span><span class="lab">Study day of admission</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of HOSTDTC.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOSTDTC">HOSTDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="HOENDY">
-<summary><span class="vn">HOENDY</span><span class="lab">Study Day of End of Encounter</span>
+<summary><span class="vn">HOENDY</span><span class="lab">Study day of discharge</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of HOENDTC.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOENDTC">HOENDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="HODUR">
-<summary><span class="vn">HODUR</span><span class="lab">Duration of Healthcare Encounter</span>
+<summary><span class="vn">HODUR</span><span class="lab">Length of stay, if collected</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Length of the encounter as an ISO 8601 duration, e.g. P5D.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOSTDTC">HOSTDTC</button><button class="rel in" data-go="HOENDTC">HOENDTC</button></div></div>
 
 </div></details></li><li><details class="row" id="HOSTRTPT">
-<summary><span class="vn">HOSTRTPT</span><span class="lab">Start Relative to Reference Time Point</span>
+<summary><span class="vn">HOSTRTPT</span><span class="lab">Started before a reference point</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the encounter started relative to a named point, if no exact date was collected.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOSTTPT">HOSTTPT</button></div></div>
 
 </div></details></li><li><details class="row" id="HOSTTPT">
-<summary><span class="vn">HOSTTPT</span><span class="lab">Start Reference Time Point</span>
+<summary><span class="vn">HOSTTPT</span><span class="lab">The reference point for start</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The reference point HOSTRTPT is measured against.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="HOSTRTPT">HOSTRTPT</button></div></div>
 
 </div></details></li><li class="grp"><b>SUPPHO</b>Supplemental qualifiers: one row per extra value, linked back to a HO row</li><li><details class="row" id="SUPPHO-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPHO that's always HO.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPHO-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPHO-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPHO-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the HO variable that identifies the parent row, usually HOSEQ.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPHO-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="HOSEQ">HOSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPHO-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '4' for HOSEQ = 4.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPHO-IDVAR">IDVAR</button><button class="rel in" data-go="HOSEQ">HOSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPHO-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if HO had a standard slot for it.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPHO-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPHO-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPHO-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPHO-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPHO-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that HO record.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPHO-QNAM">QNAM</button><button class="rel in" data-go="SUPPHO-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPHO-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPHO-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPHO-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPHO-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -263,7 +263,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

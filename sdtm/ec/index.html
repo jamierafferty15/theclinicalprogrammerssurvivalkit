@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">31 of 31 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="ECSEQ">
-<summary><span class="vn">ECSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">ECSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each EC row unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECLNKID">ECLNKID</button><button class="rel in" data-go="SUPPEC-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="ECLNKID">
-<summary><span class="vn">ECLNKID</span><span class="lab">Link ID</span>
+<summary><span class="vn">ECLNKID</span><span class="lab">ID linking to related records</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">An identifier shared with the EX rows derived from this EC row.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXLNKID">EXLNKID <small>(EX)</small></button><button class="rel in" data-go="ECSEQ">ECSEQ</button><button class="rel in" data-go="RELREC-RELID">RELID <small>(RELREC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ECTRT">
-<summary><span class="vn">ECTRT</span><span class="lab">Name of Treatment</span>
+<summary><span class="vn">ECTRT</span><span class="lab">Treatment as collected</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The treatment as it was recorded on the CRF. Unlike EX, it can stay blinded, e.g. 'STUDY DRUG BOTTLE A'.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXTRT">EXTRT <small>(EX)</small></button><button class="rel in" data-go="ECDOSE">ECDOSE</button></div></div>
 
 </div></details></li><li><details class="row" id="ECMOOD">
-<summary><span class="vn">ECMOOD</span><span class="lab">Mood</span>
+<summary><span class="vn">ECMOOD</span><span class="lab">Planned or actually given</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Says whether a row describes a dose that was SCHEDULED (planned) or PERFORMED (actually given). It lets EC hold both the plan and what happened.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECOCCUR">ECOCCUR</button><button class="rel in" data-go="ECPRESP">ECPRESP</button></div></div>
 
 </div></details></li><li><details class="row" id="ECCAT">
-<summary><span class="vn">ECCAT</span><span class="lab">Category of Treatment</span>
+<summary><span class="vn">ECCAT</span><span class="lab">Sponsor grouping of treatments</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A grouping you choose, e.g. separating study drug from rescue medication collected on the same page.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXCAT">EXCAT <small>(EX)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ECPRESP">
-<summary><span class="vn">ECPRESP</span><span class="lab">Pre-Specified</span>
+<summary><span class="vn">ECPRESP</span><span class="lab">Dose was specifically asked about</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Y when the CRF asked specifically about this administration (e.g. 'Was the dose taken?'), rather than it being written in freely.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECOCCUR">ECOCCUR</button></div></div>
 
 </div></details></li><li><details class="row" id="ECOCCUR">
-<summary><span class="vn">ECOCCUR</span><span class="lab">Occurrence</span>
+<summary><span class="vn">ECOCCUR</span><span class="lab">Was the dose actually taken</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether a pre-specified dose actually happened: Y or N. This is how EC records missed doses.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECPRESP">ECPRESP</button><button class="rel in" data-go="ECREASOC">ECREASOC</button><button class="rel in" data-go="ECMOOD">ECMOOD</button></div></div>
 
 </div></details></li><li><details class="row" id="ECREASOC">
-<summary><span class="vn">ECREASOC</span><span class="lab">Reason for Occur Value</span>
+<summary><span class="vn">ECREASOC</span><span class="lab">Why the dose wasn't taken</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Why ECOCCUR has the value it does, usually why a dose wasn't taken, e.g. 'FORGOT'.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECOCCUR">ECOCCUR</button></div></div>
 
 </div></details></li><li><details class="row" id="ECDOSE">
-<summary><span class="vn">ECDOSE</span><span class="lab">Dose</span>
+<summary><span class="vn">ECDOSE</span><span class="lab">Amount taken, as collected</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The amount given, in the units it was collected in, e.g. 2 for '2 tablets'.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECDOSU">ECDOSU</button><button class="rel in" data-go="ECPSTRG">ECPSTRG</button><button class="rel in" data-go="EXDOSE">EXDOSE <small>(EX)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ECDOSTXT">
-<summary><span class="vn">ECDOSTXT</span><span class="lab">Dose Description</span>
+<summary><span class="vn">ECDOSTXT</span><span class="lab">Dose when it isn't a single number</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The dose when it can't be a single number, e.g. '1-2'.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECDOSE">ECDOSE</button></div></div>
 
 </div></details></li><li><details class="row" id="ECDOSU">
-<summary><span class="vn">ECDOSU</span><span class="lab">Dose Units</span>
+<summary><span class="vn">ECDOSU</span><span class="lab">Unit as collected</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit for ECDOSE as collected, which can be a dosing unit such as TABLET or mL.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECDOSE">ECDOSE</button><button class="rel in" data-go="EXDOSU">EXDOSU <small>(EX)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ECDOSFRM">
-<summary><span class="vn">ECDOSFRM</span><span class="lab">Dose Form</span>
+<summary><span class="vn">ECDOSFRM</span><span class="lab">Form, e.g. tablet or injection</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The pharmaceutical form: TABLET, CAPSULE, SOLUTION and so on.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXDOSFRM">EXDOSFRM <small>(EX)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ECDOSFRQ">
-<summary><span class="vn">ECDOSFRQ</span><span class="lab">Dosing Frequency per Interval</span>
+<summary><span class="vn">ECDOSFRQ</span><span class="lab">How often it's given</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How often the dose is given, e.g. QD or BID.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXDOSFRQ">EXDOSFRQ <small>(EX)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ECDOSTOT">
-<summary><span class="vn">ECDOSTOT</span><span class="lab">Total Daily Dose</span>
+<summary><span class="vn">ECDOSTOT</span><span class="lab">Total per day</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The total amount over a day, in ECDOSU, when that's what was collected.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECDOSE">ECDOSE</button><button class="rel in" data-go="ECDOSU">ECDOSU</button></div></div>
 
 </div></details></li><li><details class="row" id="ECPORTOT">
-<summary><span class="vn">ECPORTOT</span><span class="lab">Portion or Totality</span>
+<summary><span class="vn">ECPORTOT</span><span class="lab">Whole or partial dose</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether the subject got the ENTIRE planned amount or only PARTIAL, e.g. an infusion stopped early.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECDOSE">ECDOSE</button><button class="rel in" data-go="ECADJ">ECADJ</button></div></div>
 
 </div></details></li><li><details class="row" id="ECPSTRG">
-<summary><span class="vn">ECPSTRG</span><span class="lab">Pharmaceutical Strength</span>
+<summary><span class="vn">ECPSTRG</span><span class="lab">Drug amount per unit</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The amount of active drug per dosing unit, e.g. 25 for a 25 mg tablet.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECPSTRGU">ECPSTRGU</button><button class="rel in" data-go="ECDOSE">ECDOSE</button><button class="rel in" data-go="EXDOSE">EXDOSE <small>(EX)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ECPSTRGU">
-<summary><span class="vn">ECPSTRGU</span><span class="lab">Pharmaceutical Strength Units</span>
+<summary><span class="vn">ECPSTRGU</span><span class="lab">Unit for the strength</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit for ECPSTRG, e.g. mg (per tablet).</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECPSTRG">ECPSTRG</button><button class="rel in" data-go="EXDOSU">EXDOSU <small>(EX)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ECROUTE">
-<summary><span class="vn">ECROUTE</span><span class="lab">Route of Administration</span>
+<summary><span class="vn">ECROUTE</span><span class="lab">How it entered the body</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How the treatment was given: ORAL, INTRAVENOUS and so on.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXROUTE">EXROUTE <small>(EX)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ECADJ">
-<summary><span class="vn">ECADJ</span><span class="lab">Reason for Dose Adjustment</span>
+<summary><span class="vn">ECADJ</span><span class="lab">Why the dose was changed</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Why the amount given differs from the planned amount.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXADJ">EXADJ <small>(EX)</small></button><button class="rel in" data-go="ECPORTOT">ECPORTOT</button></div></div>
 
 </div></details></li><li><details class="row" id="ECSTDTC">
-<summary><span class="vn">ECSTDTC</span><span class="lab">Start Date/Time of Treatment</span>
+<summary><span class="vn">ECSTDTC</span><span class="lab">When this dosing started</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the administration on this row started, in ISO 8601.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECENDTC">ECENDTC</button><button class="rel in" data-go="ECSTDY">ECSTDY</button><button class="rel in" data-go="EXSTDTC">EXSTDTC <small>(EX)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ECENDTC">
-<summary><span class="vn">ECENDTC</span><span class="lab">End Date/Time of Treatment</span>
+<summary><span class="vn">ECENDTC</span><span class="lab">When this dosing ended</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the administration on this row ended, in ISO 8601.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECSTDTC">ECSTDTC</button><button class="rel in" data-go="ECENDY">ECENDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ECSTDY">
-<summary><span class="vn">ECSTDY</span><span class="lab">Study Day of Start of Treatment</span>
+<summary><span class="vn">ECSTDY</span><span class="lab">Study day dosing started</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day the administration started, counted from RFSTDTC.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECSTDTC">ECSTDTC</button><button class="rel in" data-go="EXSTDY">EXSTDY <small>(EX)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ECENDY">
-<summary><span class="vn">ECENDY</span><span class="lab">Study Day of End of Treatment</span>
+<summary><span class="vn">ECENDY</span><span class="lab">Study day dosing ended</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day the administration ended.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ECENDTC">ECENDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li class="grp"><b>SUPPEC</b>Supplemental qualifiers: one row per extra value, linked back to an EC row</li><li><details class="row" id="SUPPEC-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPEC that's always EC.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEC-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPEC-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEC-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the EC variable that identifies the parent row, usually ECSEQ.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEC-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="ECSEQ">ECSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEC-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '57' for ECSEQ = 57.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEC-IDVAR">IDVAR</button><button class="rel in" data-go="ECSEQ">ECSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEC-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if EC had a standard slot for it.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEC-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPEC-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEC-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEC-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEC-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that EC record.</p>
@@ -324,7 +324,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEC-QNAM">QNAM</button><button class="rel in" data-go="SUPPEC-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEC-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -333,7 +333,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEC-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPEC-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEC-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -344,7 +344,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

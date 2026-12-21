@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">17 of 17 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="DDSEQ">
-<summary><span class="vn">DDSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">DDSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each DD record unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDD-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="DDTESTCD">
-<summary><span class="vn">DDTESTCD</span><span class="lab">Death Detail Assessment Short Name</span>
+<summary><span class="vn">DDTESTCD</span><span class="lab">Code for the death detail</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A code for the detail recorded, e.g. PRCDTH (primary cause of death) or SECDTH (secondary cause), or details such as where the death happened.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DDTEST">DDTEST</button><button class="rel in" data-go="DDORRES">DDORRES</button><button class="rel in" data-go="DTHFL">DTHFL <small>(DM)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="DDTEST">
-<summary><span class="vn">DDTEST</span><span class="lab">Death Detail Assessment Name</span>
+<summary><span class="vn">DDTEST</span><span class="lab">Name of the death detail</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name that goes with DDTESTCD, e.g. 'Primary Cause of Death'.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DDTESTCD">DDTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="DDORRES">
-<summary><span class="vn">DDORRES</span><span class="lab">Result or Finding as Collected</span>
+<summary><span class="vn">DDORRES</span><span class="lab">Answer as recorded</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The answer as recorded, e.g. the cause of death as written.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DDSTRESC">DDSTRESC</button></div></div>
 
 </div></details></li><li><details class="row" id="DDSTRESC">
-<summary><span class="vn">DDSTRESC</span><span class="lab">Character Result/Finding in Std Format</span>
+<summary><span class="vn">DDSTRESC</span><span class="lab">Standardised answer</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The standardised answer.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DDORRES">DDORRES</button><button class="rel in" data-go="DDRESCAT">DDRESCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="DDRESCAT">
-<summary><span class="vn">DDRESCAT</span><span class="lab">Result Category</span>
+<summary><span class="vn">DDRESCAT</span><span class="lab">Category of the result</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A categorisation of the result, e.g. grouping causes of death.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DDSTRESC">DDSTRESC</button></div></div>
 
 </div></details></li><li><details class="row" id="DDEVAL">
-<summary><span class="vn">DDEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">DDEVAL</span><span class="lab">Who gave the detail</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The role of the person who provided the information, e.g. INVESTIGATOR.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DDTESTCD">DDTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="DDDTC">
-<summary><span class="vn">DDDTC</span><span class="lab">Date/Time of Collection</span>
+<summary><span class="vn">DDDTC</span><span class="lab">When it was recorded</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the death details were collected. Not the date of death, which is DTHDTC in DM.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DTHDTC">DTHDTC <small>(DM)</small></button><button class="rel in" data-go="DDDY">DDDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="DDDY">
-<summary><span class="vn">DDDY</span><span class="lab">Study Day of Collection</span>
+<summary><span class="vn">DDDY</span><span class="lab">Study day it was recorded</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of DDDTC.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DDDTC">DDDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li class="grp"><b>SUPPDD</b>Supplemental qualifiers: one row per extra value, linked back to a DD row</li><li><details class="row" id="SUPPDD-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPDD that's always DD.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDD-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPDD-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDD-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the DD variable that identifies the parent row, usually DDSEQ.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDD-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="DDSEQ">DDSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDD-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '2' for DDSEQ = 2.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDD-IDVAR">IDVAR</button><button class="rel in" data-go="DDSEQ">DDSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDD-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if DD had a standard slot for it.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDD-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPDD-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDD-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDD-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDD-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that DD record.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDD-QNAM">QNAM</button><button class="rel in" data-go="SUPPDD-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDD-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDD-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPDD-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPDD-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -218,7 +218,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

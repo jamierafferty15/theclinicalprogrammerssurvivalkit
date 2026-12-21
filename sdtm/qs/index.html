@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">30 of 30 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="QSSEQ">
-<summary><span class="vn">QSSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">QSSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each questionnaire row unique within a subject. QS gets big, as it's one row per question per time point.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSGRPID">QSGRPID</button></div></div>
 
 </div></details></li><li><details class="row" id="QSGRPID">
-<summary><span class="vn">QSGRPID</span><span class="lab">Group ID</span>
+<summary><span class="vn">QSGRPID</span><span class="lab">Ties related answers together</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Ties together related rows, e.g. all the items from one completion of a questionnaire.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSSEQ">QSSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="QSSPID">
-<summary><span class="vn">QSSPID</span><span class="lab">Sponsor-Defined Identifier</span>
+<summary><span class="vn">QSSPID</span><span class="lab">Sponsor's own item ID</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The sponsor's own identifier, e.g. the item number on the CRF.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSTESTCD">QSTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="QSCAT">
-<summary><span class="vn">QSCAT</span><span class="lab">Category of Question</span>
+<summary><span class="vn">QSCAT</span><span class="lab">Name of the questionnaire</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the questionnaire or instrument, e.g. ADAS-COG or HAMD 17. Required, because question codes only make sense within an instrument.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSTESTCD">QSTESTCD</button><button class="rel in" data-go="QSSCAT">QSSCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="QSSCAT">
-<summary><span class="vn">QSSCAT</span><span class="lab">Subcategory for Question</span>
+<summary><span class="vn">QSSCAT</span><span class="lab">Section within the questionnaire</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A section or subscale within the instrument, e.g. a domain of a quality-of-life questionnaire.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSCAT">QSCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="QSTESTCD">
-<summary><span class="vn">QSTESTCD</span><span class="lab">Question Short Name</span>
+<summary><span class="vn">QSTESTCD</span><span class="lab">Code for the question</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short code for each question, from the instrument-specific codelist, usually the instrument's prefix plus an item number.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSTEST">QSTEST</button><button class="rel in" data-go="QSCAT">QSCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="QSTEST">
-<summary><span class="vn">QSTEST</span><span class="lab">Question Name</span>
+<summary><span class="vn">QSTEST</span><span class="lab">Short label for the question</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A short label for the question that goes with QSTESTCD.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSTESTCD">QSTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="QSORRES">
-<summary><span class="vn">QSORRES</span><span class="lab">Finding in Original Units</span>
+<summary><span class="vn">QSORRES</span><span class="lab">Answer as recorded</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The answer as recorded on the CRF, e.g. 'Moderately' or '3'.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSSTRESC">QSSTRESC</button><button class="rel in" data-go="QSSTAT">QSSTAT</button></div></div>
 
 </div></details></li><li><details class="row" id="QSORRESU">
-<summary><span class="vn">QSORRESU</span><span class="lab">Original Units</span>
+<summary><span class="vn">QSORRESU</span><span class="lab">Unit, rarely needed</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit for QSORRES, for the few items that have one (e.g. hours of sleep).</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSORRES">QSORRES</button></div></div>
 
 </div></details></li><li><details class="row" id="QSSTRESC">
-<summary><span class="vn">QSSTRESC</span><span class="lab">Character Result/Finding in Std Format</span>
+<summary><span class="vn">QSSTRESC</span><span class="lab">Standardised answer, often a score</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The standardised answer, usually the numeric score for the response, e.g. 'Moderately' becomes '2'.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSORRES">QSORRES</button><button class="rel in" data-go="QSSTRESN">QSSTRESN</button></div></div>
 
 </div></details></li><li><details class="row" id="QSSTRESN">
-<summary><span class="vn">QSSTRESN</span><span class="lab">Numeric Finding in Standard Units</span>
+<summary><span class="vn">QSSTRESN</span><span class="lab">Score as a number</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The numeric copy of QSSTRESC when it's a number. This feeds AVAL in ADaM.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSSTRESC">QSSTRESC</button><button class="rel in" data-go="ADQS-AVAL">AVAL <small>(ADQS)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="QSSTAT">
-<summary><span class="vn">QSSTAT</span><span class="lab">Completion Status</span>
+<summary><span class="vn">QSSTAT</span><span class="lab">Question not answered</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">NOT DONE when a question, or the whole questionnaire, wasn't completed.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSREASND">QSREASND</button></div></div>
 
 </div></details></li><li><details class="row" id="QSREASND">
-<summary><span class="vn">QSREASND</span><span class="lab">Reason Not Performed</span>
+<summary><span class="vn">QSREASND</span><span class="lab">Why it wasn't answered</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Why a question or questionnaire wasn't completed, e.g. SUBJECT REFUSED.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSSTAT">QSSTAT</button></div></div>
 
 </div></details></li><li><details class="row" id="QSMETHOD">
-<summary><span class="vn">QSMETHOD</span><span class="lab">Method of Test or Examination</span>
+<summary><span class="vn">QSMETHOD</span><span class="lab">Method, where relevant</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The method of the assessment, from the QRSMTHOD codelist, where it applies.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSCAT">QSCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="QSDRVFL">
-<summary><span class="vn">QSDRVFL</span><span class="lab">Derived Flag</span>
+<summary><span class="vn">QSDRVFL</span><span class="lab">Score was calculated, not collected</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Y on rows the sponsor calculated, e.g. a total score summed from the items.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSTESTCD">QSTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="QSLOBXFL">
-<summary><span class="vn">QSLOBXFL</span><span class="lab">Last Observation Before Exposure Flag</span>
+<summary><span class="vn">QSLOBXFL</span><span class="lab">Last answer before first dose</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Marks the last non-missing answer before first dose (RFXSTDTC), per question.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFXSTDTC">RFXSTDTC <small>(DM)</small></button><button class="rel in" data-go="LBLOBXFL">LBLOBXFL <small>(LB)</small></button><button class="rel in" data-go="QSBLFL">QSBLFL</button></div></div>
 
 </div></details></li><li><details class="row" id="QSBLFL">
-<summary><span class="vn">QSBLFL</span><span class="lab">Baseline Flag</span>
+<summary><span class="vn">QSBLFL</span><span class="lab">Older-style baseline flag</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The older baseline flag, kept for backward compatibility. Use QSLOBXFL.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSLOBXFL">QSLOBXFL</button></div></div>
 
 </div></details></li><li><details class="row" id="QSDTC">
-<summary><span class="vn">QSDTC</span><span class="lab">Date/Time of Finding</span>
+<summary><span class="vn">QSDTC</span><span class="lab">When it was completed</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the questionnaire was completed.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSDY">QSDY</button><button class="rel in" data-go="QSEVLINT">QSEVLINT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="QSDY">
-<summary><span class="vn">QSDY</span><span class="lab">Study Day of Finding</span>
+<summary><span class="vn">QSDY</span><span class="lab">Study day it was completed</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of QSDTC.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSDTC">QSDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="QSTPT">
-<summary><span class="vn">QSTPT</span><span class="lab">Planned Time Point Name</span>
+<summary><span class="vn">QSTPT</span><span class="lab">Planned timing within a visit</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A planned time point within the visit, if a questionnaire is given more than once.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSDTC">QSDTC</button></div></div>
 
 </div></details></li><li><details class="row" id="QSEVLINT">
-<summary><span class="vn">QSEVLINT</span><span class="lab">Evaluation Interval</span>
+<summary><span class="vn">QSEVLINT</span><span class="lab">Recall period, e.g. past week</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The period the questions ask about, as an ISO 8601 duration, e.g. -P1W for 'over the past week'.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSEVINTX">QSEVINTX</button><button class="rel in" data-go="QSDTC">QSDTC</button></div></div>
 
 </div></details></li><li><details class="row" id="QSEVINTX">
-<summary><span class="vn">QSEVINTX</span><span class="lab">Evaluation Interval Text</span>
+<summary><span class="vn">QSEVINTX</span><span class="lab">Recall period in words</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The recall period in words, when it can't be written in ISO 8601, e.g. 'SINCE LAST VISIT'.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="QSEVLINT">QSEVLINT</button></div></div>
 
 </div></details></li><li class="grp"><b>SUPPQS</b>Supplemental qualifiers: one row per extra value, linked back to a QS row</li><li><details class="row" id="SUPPQS-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPQS that's always QS.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPQS-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPQS-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPQS-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the QS variable that identifies the parent row, usually QSSEQ.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPQS-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="QSSEQ">QSSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPQS-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '412' for QSSEQ = 412.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPQS-IDVAR">IDVAR</button><button class="rel in" data-go="QSSEQ">QSSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPQS-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if QS had a standard slot for it.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPQS-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPQS-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPQS-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPQS-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPQS-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that QS record.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPQS-QNAM">QNAM</button><button class="rel in" data-go="SUPPQS-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPQS-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -324,7 +324,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPQS-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPQS-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPQS-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -335,7 +335,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

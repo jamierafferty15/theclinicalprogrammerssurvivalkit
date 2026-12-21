@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">25 of 25 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="TUSEQ">
-<summary><span class="vn">TUSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">TUSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each TU record unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPTU-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="TULNKID">
-<summary><span class="vn">TULNKID</span><span class="lab">Link ID</span>
+<summary><span class="vn">TULNKID</span><span class="lab">Unique ID for each tumour</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A unique code for each identified tumour or lesion, e.g. T01, NT02, NEW01. TR results link to it through TRLNKID.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TRLNKID">TRLNKID <small>(TR)</small></button><button class="rel in" data-go="RELREC-RELID">RELID <small>(RELREC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="TULNKGRP">
-<summary><span class="vn">TULNKGRP</span><span class="lab">Link Group ID</span>
+<summary><span class="vn">TULNKGRP</span><span class="lab">Groups tumours for linking</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Groups records for linking to other domains.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TULNKID">TULNKID</button></div></div>
 
 </div></details></li><li><details class="row" id="TUTESTCD">
-<summary><span class="vn">TUTESTCD</span><span class="lab">Tumor/Lesion ID Short Name</span>
+<summary><span class="vn">TUTESTCD</span><span class="lab">Code for the identification</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The code for the identification activity, typically TUMIDENT (tumour identification).</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TUTEST">TUTEST</button><button class="rel in" data-go="TUSTRESC">TUSTRESC</button></div></div>
 
 </div></details></li><li><details class="row" id="TUTEST">
-<summary><span class="vn">TUTEST</span><span class="lab">Tumor/Lesion ID Test Name</span>
+<summary><span class="vn">TUTEST</span><span class="lab">Name of the identification</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name that goes with TUTESTCD.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TUTESTCD">TUTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="TUORRES">
-<summary><span class="vn">TUORRES</span><span class="lab">Tumor/Lesion ID Result</span>
+<summary><span class="vn">TUORRES</span><span class="lab">Classification as recorded</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The result of the identification as recorded, e.g. 'TARGET'.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TUSTRESC">TUSTRESC</button></div></div>
 
 </div></details></li><li><details class="row" id="TUSTRESC">
-<summary><span class="vn">TUSTRESC</span><span class="lab">Tumor/Lesion ID Result Std. Format</span>
+<summary><span class="vn">TUSTRESC</span><span class="lab">Target, non-target or new</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The standardised classification, e.g. TARGET, NON-TARGET or NEW.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TUORRES">TUORRES</button><button class="rel in" data-go="TULNKID">TULNKID</button></div></div>
 
 </div></details></li><li><details class="row" id="TULOC">
-<summary><span class="vn">TULOC</span><span class="lab">Location of the Tumor/Lesion</span>
+<summary><span class="vn">TULOC</span><span class="lab">Where the tumour is</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The anatomical location of the tumour, e.g. LIVER or LUNG.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TULAT">TULAT</button><button class="rel in" data-go="TUDIR">TUDIR</button></div></div>
 
 </div></details></li><li><details class="row" id="TULAT">
-<summary><span class="vn">TULAT</span><span class="lab">Laterality</span>
+<summary><span class="vn">TULAT</span><span class="lab">Left, right or both</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Which side TULOC refers to.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TULOC">TULOC</button></div></div>
 
 </div></details></li><li><details class="row" id="TUDIR">
-<summary><span class="vn">TUDIR</span><span class="lab">Directionality</span>
+<summary><span class="vn">TUDIR</span><span class="lab">Direction, e.g. upper or lower</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Further describes the location, e.g. UPPER or ANTERIOR.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TULOC">TULOC</button></div></div>
 
 </div></details></li><li><details class="row" id="TUMETHOD">
-<summary><span class="vn">TUMETHOD</span><span class="lab">Method of Identification</span>
+<summary><span class="vn">TUMETHOD</span><span class="lab">Imaging method, e.g. CT</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The method used to identify the tumour, e.g. CT SCAN or MRI.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TRMETHOD">TRMETHOD <small>(TR)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="TULOBXFL">
-<summary><span class="vn">TULOBXFL</span><span class="lab">Last Observation Before Exposure Flag</span>
+<summary><span class="vn">TULOBXFL</span><span class="lab">Identified before first dose</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Marks identification records from the last assessment before first dose.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFXSTDTC">RFXSTDTC <small>(DM)</small></button><button class="rel in" data-go="TRLOBXFL">TRLOBXFL <small>(TR)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="TUEVAL">
-<summary><span class="vn">TUEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">TUEVAL</span><span class="lab">Who identified it</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who identified the tumour, e.g. INVESTIGATOR or INDEPENDENT ASSESSOR.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TUEVALID">TUEVALID</button><button class="rel in" data-go="TUACPTFL">TUACPTFL</button></div></div>
 
 </div></details></li><li><details class="row" id="TUEVALID">
-<summary><span class="vn">TUEVALID</span><span class="lab">Evaluator Identifier</span>
+<summary><span class="vn">TUEVALID</span><span class="lab">Which reader</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Distinguishes multiple evaluators with the same role, e.g. RADIOLOGIST 1 and RADIOLOGIST 2.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TUEVAL">TUEVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="TUACPTFL">
-<summary><span class="vn">TUACPTFL</span><span class="lab">Accepted Record Flag</span>
+<summary><span class="vn">TUACPTFL</span><span class="lab">Reader whose result counts</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">With several independent readers, marks the records accepted for analysis (e.g. after adjudication).</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TUEVALID">TUEVALID</button></div></div>
 
 </div></details></li><li><details class="row" id="TUDTC">
-<summary><span class="vn">TUDTC</span><span class="lab">Date/Time of Tumor/Lesion Identification</span>
+<summary><span class="vn">TUDTC</span><span class="lab">When it was identified</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the tumour was identified, usually the scan date.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TUDY">TUDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="TUDY">
-<summary><span class="vn">TUDY</span><span class="lab">Study Day of Tumor/Lesion Identification</span>
+<summary><span class="vn">TUDY</span><span class="lab">Study day of identification</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of TUDTC.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TUDTC">TUDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li class="grp"><b>SUPPTU</b>Supplemental qualifiers: one row per extra value, linked back to a TU row</li><li><details class="row" id="SUPPTU-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPTU that's always TU.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPTU-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPTU-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPTU-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the TU variable that identifies the parent row, usually TUSEQ.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPTU-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="TUSEQ">TUSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPTU-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '3' for TUSEQ = 3.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPTU-IDVAR">IDVAR</button><button class="rel in" data-go="TUSEQ">TUSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPTU-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if TU had a standard slot for it.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPTU-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPTU-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPTU-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPTU-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPTU-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that TU record.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPTU-QNAM">QNAM</button><button class="rel in" data-go="SUPPTU-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPTU-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPTU-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPTU-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPTU-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -290,7 +290,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

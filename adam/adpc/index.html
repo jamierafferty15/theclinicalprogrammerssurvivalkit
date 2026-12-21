@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">30 of 30 variables · ADaMIG v1.3 / OCCDS v1.1 / NCA v1.0</p>
 <ul class="list" id="list"><li class="grp"><b>Identifiers</b></li><li><details class="row" id="ADPC-PCSEQ">
-<summary><span class="vn">PCSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">PCSEQ</span><span class="lab">Link back to the PC record</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">PC.PCSEQ for the concentration on this record, so it traces back to SDTM.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PCSEQ">PCSEQ <small>(PC)</small></button></div></div>
 
 </div></details></li><li class="grp"><b>Treatment</b></li><li><details class="row" id="ADPC-TRTA">
-<summary><span class="vn">TRTA</span><span class="lab">Actual Treatment</span>
+<summary><span class="vn">TRTA</span><span class="lab">Treatment actually received</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The actual treatment, from ADSL or derived for the period.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTxxA">TRTxxA <small>(ADSL)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-COHORT">
-<summary><span class="vn">COHORT</span><span class="lab">Subject Cohort</span>
+<summary><span class="vn">COHORT</span><span class="lab">Cohort, e.g. dose group</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The cohort, for trials that define them, e.g. dose-escalation groups. Can differ from ARM.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTxxA">TRTxxA <small>(ADSL)</small></button></div></div>
 
 </div></details></li><li class="grp"><b>Parameter</b></li><li><details class="row" id="ADPC-PARAMCD">
-<summary><span class="vn">PARAMCD</span><span class="lab">Parameter Code</span>
+<summary><span class="vn">PARAMCD</span><span class="lab">Analyte code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The analyte (and matrix, if needed), e.g. the drug in plasma vs in urine.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-PARAM">PARAM</button><button class="rel in" data-go="PCTESTCD">PCTESTCD <small>(PC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-PARAM">
-<summary><span class="vn">PARAM</span><span class="lab">Parameter</span>
+<summary><span class="vn">PARAM</span><span class="lab">Analyte description</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The full description of the analyte, e.g. 'Drug X Concentration in Plasma'.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-PARAMCD">PARAMCD</button><button class="rel in" data-go="ADPC-AVALU">AVALU</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-METABFL">
-<summary><span class="vn">METABFL</span><span class="lab">Metabolite Flag</span>
+<summary><span class="vn">METABFL</span><span class="lab">Record is a metabolite</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">'Y' on records for a metabolite rather than the parent drug.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-PARAMCD">PARAMCD</button></div></div>
 
 </div></details></li><li class="grp"><b>Concentration</b></li><li><details class="row" id="ADPC-AVAL">
-<summary><span class="vn">AVAL</span><span class="lab">Analysis Value</span>
+<summary><span class="vn">AVAL</span><span class="lab">Concentration for analysis</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The concentration used in the NCA, usually PC.PCSTRESN, with any BLQ handling applied (e.g. set to 0 before the first measurable value).</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-AVALU">AVALU</button><button class="rel in" data-go="ADPC-PCSTRESC">PCSTRESC</button><button class="rel in" data-go="PCSTRESN">PCSTRESN <small>(PC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-AVALU">
-<summary><span class="vn">AVALU</span><span class="lab">Analysis Value Unit</span>
+<summary><span class="vn">AVALU</span><span class="lab">Unit of the concentration</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit of AVAL, e.g. ng/mL.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-AVAL">AVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-PCSTRESC">
-<summary><span class="vn">PCSTRESC</span><span class="lab">Character Result/Finding in Std Format</span>
+<summary><span class="vn">PCSTRESC</span><span class="lab">Shows which values were BLQ</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A direct copy of PC.PCSTRESC, kept so you can see which AVAL values were below the limit of quantitation.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PCSTRESC">PCSTRESC <small>(PC)</small></button><button class="rel in" data-go="ADPC-PCLLOQ">PCLLOQ</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-PCLLOQ">
-<summary><span class="vn">PCLLOQ</span><span class="lab">Lower Limit of Quantitation</span>
+<summary><span class="vn">PCLLOQ</span><span class="lab">Assay LLOQ, copied from PC</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">A direct copy of PC.PCLLOQ.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PCLLOQ">PCLLOQ <small>(PC)</small></button><button class="rel in" data-go="ADPC-ALLOQ">ALLOQ</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-ALLOQ">
-<summary><span class="vn">ALLOQ</span><span class="lab">Analysis Lower Limit of Quantitation</span>
+<summary><span class="vn">ALLOQ</span><span class="lab">LLOQ used in the analysis</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The LLOQ used for analysis, when PC.PCLLOQ doesn't meet the analysis needs.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-PCLLOQ">PCLLOQ</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-PCSPEC">
-<summary><span class="vn">PCSPEC</span><span class="lab">Specimen Material Type</span>
+<summary><span class="vn">PCSPEC</span><span class="lab">Specimen, e.g. plasma</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A direct copy of PC.PCSPEC.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PCSPEC">PCSPEC <small>(PC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-VOLUME">
-<summary><span class="vn">VOLUME</span><span class="lab">Volume Value</span>
+<summary><span class="vn">VOLUME</span><span class="lab">Sample volume, e.g. urine</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The volume linked to the concentration, from the PC volume record.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-AVAL">AVAL</button></div></div>
 
 </div></details></li><li class="grp"><b>Dosing</b></li><li><details class="row" id="ADPC-DOSEA">
-<summary><span class="vn">DOSEA</span><span class="lab">Actual Treatment Dose</span>
+<summary><span class="vn">DOSEA</span><span class="lab">Dose actually given</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The actual dose for the profile, used in the NCA. May differ from EX.EXDOSE.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-DOSEP">DOSEP</button><button class="rel in" data-go="ADPC-DOSPCTDF">DOSPCTDF</button><button class="rel in" data-go="EXDOSE">EXDOSE <small>(EX)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-DOSEP">
-<summary><span class="vn">DOSEP</span><span class="lab">Planned Treatment Dose</span>
+<summary><span class="vn">DOSEP</span><span class="lab">Planned dose</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The planned dose for the profile.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-DOSEA">DOSEA</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-DOSPCTDF">
-<summary><span class="vn">DOSPCTDF</span><span class="lab">Percent Diff. Nominal vs. Actual Dose</span>
+<summary><span class="vn">DOSPCTDF</span><span class="lab">Actual vs planned dose, %</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">100 × (DOSEA − DOSEP) / DOSEP.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-DOSEA">DOSEA</button><button class="rel in" data-go="ADPC-DOSEP">DOSEP</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-ROUTE">
-<summary><span class="vn">ROUTE</span><span class="lab">Route</span>
+<summary><span class="vn">ROUTE</span><span class="lab">Route of the dose</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How the dose was given, copied or derived from EXROUTE/ECROUTE.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXROUTE">EXROUTE <small>(EX)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-DOSEFRQ">
-<summary><span class="vn">DOSEFRQ</span><span class="lab">Dose Frequency</span>
+<summary><span class="vn">DOSEFRQ</span><span class="lab">Dosing frequency</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How often doses are given, for multiple-dose studies.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-TRTRINT">TRTRINT</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-TRTRINT">
-<summary><span class="vn">TRTRINT</span><span class="lab">Planned Treatment Interval</span>
+<summary><span class="vn">TRTRINT</span><span class="lab">Dosing interval (tau)</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The planned time between doses in a multiple-dose study, often called tau. Units in TRTRINTU.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-DOSEFRQ">DOSEFRQ</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-PCRFTDTM">
-<summary><span class="vn">PCRFTDTM</span><span class="lab">Reference Datetime of Dose for Analyte</span>
+<summary><span class="vn">PCRFTDTM</span><span class="lab">Time of the reference dose</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The date and time of the dose the profile is measured from, based on PC.PCRFTDTC. PCRFTDT and PCRFTTM (date and time parts) are also required.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-ARRLT">ARRLT</button><button class="rel in" data-go="PCRFTDTC">PCRFTDTC <small>(PC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-ADOSEDUR">
-<summary><span class="vn">ADOSEDUR</span><span class="lab">Actual Duration of Treatment Dose</span>
+<summary><span class="vn">ADOSEDUR</span><span class="lab">Infusion length</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">How long the reference dose took, e.g. an infusion, in DOSEDURU units.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-PCRFTDTM">PCRFTDTM</button></div></div>
 
 </div></details></li><li class="grp"><b>Relative time</b></li><li><details class="row" id="ADPC-NRRLT">
-<summary><span class="vn">NRRLT</span><span class="lab">Nominal Rel. Time from Ref. Dose</span>
+<summary><span class="vn">NRRLT</span><span class="lab">Planned time after the dose</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The planned time from the reference dose to the sample, e.g. 2 for '2 hours post-dose'.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-ARRLT">ARRLT</button><button class="rel in" data-go="ADPC-RRLTU">RRLTU</button><button class="rel in" data-go="PCELTM">PCELTM <small>(PC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-ARRLT">
-<summary><span class="vn">ARRLT</span><span class="lab">Actual Rel. Time from Ref. Dose</span>
+<summary><span class="vn">ARRLT</span><span class="lab">Actual time after the dose</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The actual time from the reference dose to the sample, from the sample and dose datetimes.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-NRRLT">NRRLT</button><button class="rel in" data-go="ADPC-TMPCTDF">TMPCTDF</button><button class="rel in" data-go="ADPC-MRRLT">MRRLT</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-RRLTU">
-<summary><span class="vn">RRLTU</span><span class="lab">Rel. Time from Ref. Dose Unit</span>
+<summary><span class="vn">RRLTU</span><span class="lab">Unit for relative times</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit for all times relative to the reference dose, e.g. h.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-NRRLT">NRRLT</button><button class="rel in" data-go="ADPC-ARRLT">ARRLT</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-MRRLT">
-<summary><span class="vn">MRRLT</span><span class="lab">Modified Rel. Time from Ref. Dose</span>
+<summary><span class="vn">MRRLT</span><span class="lab">Adjusted time for analysis</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">ARRLT adjusted for analysis needs, e.g. negative pre-dose times set to 0, or nominal time used where actual is too far off.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-ARRLT">ARRLT</button><button class="rel in" data-go="ADPC-TMPCTDF">TMPCTDF</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-TMPCTDF">
-<summary><span class="vn">TMPCTDF</span><span class="lab">Percent Diff. Nominal vs. Actual Time</span>
+<summary><span class="vn">TMPCTDF</span><span class="lab">Sampling time deviation, %</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">100 × (NRRLT − ARRLT) / NRRLT. Shows how far off schedule each sample was.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-NRRLT">NRRLT</button><button class="rel in" data-go="ADPC-ARRLT">ARRLT</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-AFRLT">
-<summary><span class="vn">AFRLT</span><span class="lab">Act. Rel. Time from Analyte First Dose</span>
+<summary><span class="vn">AFRLT</span><span class="lab">Time since very first dose</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Actual time from the subject's first dose of the drug to the sample. Useful in multiple-dose studies. Nominal version: NFRLT; unit: FRLTU.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-ARRLT">ARRLT</button></div></div>
 
 </div></details></li><li class="grp"><b>Exclusions and flags</b></li><li><details class="row" id="ADPC-NCAXFL">
-<summary><span class="vn">NCAXFL</span><span class="lab">PK NCA Exclusion Flag</span>
+<summary><span class="vn">NCAXFL</span><span class="lab">Excluded from the NCA</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">'Y' if the record is excluded from the NCA calculation; null means included.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-NCAwXRS">NCAwXRS</button><button class="rel in" data-go="ADPC-PKSUMXF">PKSUMXF</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-NCAwXRS">
-<summary><span class="vn">NCAwXRS</span><span class="lab">Reason w for PK NCA Exclusion</span>
+<summary><span class="vn">NCAwXRS</span><span class="lab">Why it was excluded</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Explains why the record isn't in the NCA, e.g. 'Sample taken outside window'. w numbers multiple reasons.</p>
@@ -324,7 +324,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADPC-NCAXFL">NCAXFL</button></div></div>
 
 </div></details></li><li><details class="row" id="ADPC-PKSUMXF">
-<summary><span class="vn">PKSUMXF</span><span class="lab">PK Summary Exclusion Flag</span>
+<summary><span class="vn">PKSUMXF</span><span class="lab">Excluded from PK summaries</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Flags records excluded from PK concentration summaries; separate from NCA exclusion.</p>
@@ -335,7 +335,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

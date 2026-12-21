@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">34 of 34 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="PRSEQ">
-<summary><span class="vn">PRSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">PRSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each procedure row unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRSPID">PRSPID</button><button class="rel in" data-go="SUPPPR-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="PRSPID">
-<summary><span class="vn">PRSPID</span><span class="lab">Sponsor-Defined Identifier</span>
+<summary><span class="vn">PRSPID</span><span class="lab">Sponsor's own procedure ID</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The sponsor's own identifier, e.g. the line number on the procedures page.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRSEQ">PRSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="PRLNKID">
-<summary><span class="vn">PRLNKID</span><span class="lab">Link ID</span>
+<summary><span class="vn">PRLNKID</span><span class="lab">Links procedure to its results</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Links a procedure to records in other domains, typically the findings it produced, e.g. a biopsy and its pathology results.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RELREC-RELID">RELID <small>(RELREC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="PRTRT">
-<summary><span class="vn">PRTRT</span><span class="lab">Reported Name of Procedure</span>
+<summary><span class="vn">PRTRT</span><span class="lab">Procedure as the site wrote it</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The procedure as reported, e.g. 'knee arthroscopy' or 'colonoscopy'. This is the topic variable.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRDECOD">PRDECOD</button><button class="rel in" data-go="CMTRT">CMTRT <small>(CM)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="PRDECOD">
-<summary><span class="vn">PRDECOD</span><span class="lab">Standardized Procedure Name</span>
+<summary><span class="vn">PRDECOD</span><span class="lab">Coded procedure name</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A standardised name for the procedure, from CDISC's PROCEDUR codelist or a dictionary such as MedDRA.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRTRT">PRTRT</button></div></div>
 
 </div></details></li><li><details class="row" id="PRCAT">
-<summary><span class="vn">PRCAT</span><span class="lab">Category</span>
+<summary><span class="vn">PRCAT</span><span class="lab">Sponsor grouping of procedures</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A grouping you choose, e.g. SURGERY vs RADIOTHERAPY, or prior vs on-study procedure pages.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRSCAT">PRSCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="PRSCAT">
-<summary><span class="vn">PRSCAT</span><span class="lab">Subcategory</span>
+<summary><span class="vn">PRSCAT</span><span class="lab">Finer grouping within PRCAT</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A further grouping under PRCAT.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRCAT">PRCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="PRPRESP">
-<summary><span class="vn">PRPRESP</span><span class="lab">Pre-specified</span>
+<summary><span class="vn">PRPRESP</span><span class="lab">Procedure was specifically asked about</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Y when the CRF asked about this specific procedure, e.g. 'Has the subject had a hysterectomy?'.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PROCCUR">PROCCUR</button></div></div>
 
 </div></details></li><li><details class="row" id="PROCCUR">
-<summary><span class="vn">PROCCUR</span><span class="lab">Occurrence</span>
+<summary><span class="vn">PROCCUR</span><span class="lab">Did the procedure happen</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether a pre-specified procedure happened: Y or N.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRPRESP">PRPRESP</button></div></div>
 
 </div></details></li><li><details class="row" id="PRINDC">
-<summary><span class="vn">PRINDC</span><span class="lab">Indication</span>
+<summary><span class="vn">PRINDC</span><span class="lab">Why it was done</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Why the procedure was done, as reported.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AECONTRT">AECONTRT <small>(AE)</small></button><button class="rel in" data-go="MHTERM">MHTERM <small>(MH)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="PRDOSE">
-<summary><span class="vn">PRDOSE</span><span class="lab">Dose</span>
+<summary><span class="vn">PRDOSE</span><span class="lab">Dose, e.g. radiation dose</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">A dose associated with the procedure, most often a radiotherapy dose such as 60 (Gy).</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRDOSU">PRDOSU</button></div></div>
 
 </div></details></li><li><details class="row" id="PRDOSU">
-<summary><span class="vn">PRDOSU</span><span class="lab">Dose Units</span>
+<summary><span class="vn">PRDOSU</span><span class="lab">Unit for the dose</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit for PRDOSE, e.g. Gy.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRDOSE">PRDOSE</button></div></div>
 
 </div></details></li><li><details class="row" id="PRROUTE">
-<summary><span class="vn">PRROUTE</span><span class="lab">Route of Administration</span>
+<summary><span class="vn">PRROUTE</span><span class="lab">Route, where relevant</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The route, for procedures that involve giving something, e.g. a contrast agent.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRTRT">PRTRT</button></div></div>
 
 </div></details></li><li><details class="row" id="PRLOC">
-<summary><span class="vn">PRLOC</span><span class="lab">Location of Procedure</span>
+<summary><span class="vn">PRLOC</span><span class="lab">Body site of the procedure</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where on the body the procedure was done, e.g. KNEE or LIVER.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRLAT">PRLAT</button><button class="rel in" data-go="PRDIR">PRDIR</button></div></div>
 
 </div></details></li><li><details class="row" id="PRLAT">
-<summary><span class="vn">PRLAT</span><span class="lab">Laterality</span>
+<summary><span class="vn">PRLAT</span><span class="lab">Left, right or both</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Which side PRLOC refers to: LEFT, RIGHT or BILATERAL.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRLOC">PRLOC</button></div></div>
 
 </div></details></li><li><details class="row" id="PRDIR">
-<summary><span class="vn">PRDIR</span><span class="lab">Directionality</span>
+<summary><span class="vn">PRDIR</span><span class="lab">Direction, e.g. upper or lower</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Further describes the location, e.g. UPPER, LOWER, ANTERIOR.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRLOC">PRLOC</button></div></div>
 
 </div></details></li><li><details class="row" id="PRPORTOT">
-<summary><span class="vn">PRPORTOT</span><span class="lab">Portion or Totality</span>
+<summary><span class="vn">PRPORTOT</span><span class="lab">Whole or part of the site</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether the procedure covered the ENTIRE location or only PARTIAL, e.g. partial vs total resection.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRLOC">PRLOC</button></div></div>
 
 </div></details></li><li><details class="row" id="PRSTDTC">
-<summary><span class="vn">PRSTDTC</span><span class="lab">Start Date/Time of Procedure</span>
+<summary><span class="vn">PRSTDTC</span><span class="lab">When the procedure was done</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the procedure started, in ISO 8601. Often only a year for historical procedures.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRENDTC">PRENDTC</button><button class="rel in" data-go="PRSTDY">PRSTDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="PRENDTC">
-<summary><span class="vn">PRENDTC</span><span class="lab">End Date/Time of Procedure</span>
+<summary><span class="vn">PRENDTC</span><span class="lab">When the procedure ended</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the procedure ended, for procedures that span time, e.g. a course of radiotherapy.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRSTDTC">PRSTDTC</button><button class="rel in" data-go="PRENRTPT">PRENRTPT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="PRSTDY">
-<summary><span class="vn">PRSTDY</span><span class="lab">Study Day of Start of Procedure</span>
+<summary><span class="vn">PRSTDY</span><span class="lab">Study day it started</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of PRSTDTC.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRSTDTC">PRSTDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="PRENDY">
-<summary><span class="vn">PRENDY</span><span class="lab">Study Day of End of Procedure</span>
+<summary><span class="vn">PRENDY</span><span class="lab">Study day it ended</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of PRENDTC.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRENDTC">PRENDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="PRDUR">
-<summary><span class="vn">PRDUR</span><span class="lab">Duration of Procedure</span>
+<summary><span class="vn">PRDUR</span><span class="lab">How long it took, if collected</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How long the procedure lasted, as an ISO 8601 duration, e.g. PT2H.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRSTDTC">PRSTDTC</button></div></div>
 
 </div></details></li><li><details class="row" id="PRSTRTPT">
-<summary><span class="vn">PRSTRTPT</span><span class="lab">Start Relative to Reference Time Point</span>
+<summary><span class="vn">PRSTRTPT</span><span class="lab">Started before a reference point</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Says when the procedure happened relative to a named point, e.g. BEFORE screening, when there's no exact date.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRSTTPT">PRSTTPT</button></div></div>
 
 </div></details></li><li><details class="row" id="PRSTTPT">
-<summary><span class="vn">PRSTTPT</span><span class="lab">Start Reference Time Point</span>
+<summary><span class="vn">PRSTTPT</span><span class="lab">The reference point for start</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The reference point PRSTRTPT is measured against.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRSTRTPT">PRSTRTPT</button></div></div>
 
 </div></details></li><li><details class="row" id="PRENRTPT">
-<summary><span class="vn">PRENRTPT</span><span class="lab">End Relative to Reference Time Point</span>
+<summary><span class="vn">PRENRTPT</span><span class="lab">Ongoing at a reference point</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Says whether the procedure, e.g. a course of therapy, was still ongoing at a named point.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRENTPT">PRENTPT</button><button class="rel in" data-go="AEENRTPT">AEENRTPT <small>(AE)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="PRENTPT">
-<summary><span class="vn">PRENTPT</span><span class="lab">End Reference Time Point</span>
+<summary><span class="vn">PRENTPT</span><span class="lab">The reference point for ongoing status</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The reference point PRENRTPT is measured against.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="PRENRTPT">PRENRTPT</button></div></div>
 
 </div></details></li><li class="grp"><b>SUPPPR</b>Supplemental qualifiers: one row per extra value, linked back to a PR row</li><li><details class="row" id="SUPPPR-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPPR that's always PR.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPR-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPPR-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPR-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the PR variable that identifies the parent row, usually PRSEQ.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPR-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="PRSEQ">PRSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPR-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '6' for PRSEQ = 6.</p>
@@ -324,7 +324,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPR-IDVAR">IDVAR</button><button class="rel in" data-go="PRSEQ">PRSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPR-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if PR had a standard slot for it.</p>
@@ -333,7 +333,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPR-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPPR-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPR-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -342,7 +342,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPR-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPR-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that PR record.</p>
@@ -351,7 +351,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPR-QNAM">QNAM</button><button class="rel in" data-go="SUPPPR-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPR-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -360,7 +360,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPPR-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPPR-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPPR-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -371,7 +371,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

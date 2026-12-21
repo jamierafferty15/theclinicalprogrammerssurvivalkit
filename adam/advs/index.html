@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">33 of 33 variables · ADaMIG v1.3 / OCCDS v1.1 / NCA v1.0</p>
 <ul class="list" id="list"><li class="grp"><b>Identifiers</b></li><li><details class="row" id="ADVS-ASEQ">
-<summary><span class="vn">ASEQ</span><span class="lab">Analysis Sequence Number</span>
+<summary><span class="vn">ASEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each ADVS record unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-SRCSEQ">SRCSEQ</button></div></div>
 
 </div></details></li><li class="grp"><b>Treatment</b></li><li><details class="row" id="ADVS-TRTP">
-<summary><span class="vn">TRTP</span><span class="lab">Planned Treatment</span>
+<summary><span class="vn">TRTP</span><span class="lab">Planned treatment on this record</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The planned treatment attributed to this record. In a parallel study it's just TRT01P copied from ADSL; in a crossover it changes by period.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-TRTA">TRTA</button><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP <small>(ADSL)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-TRTA">
-<summary><span class="vn">TRTA</span><span class="lab">Actual Treatment</span>
+<summary><span class="vn">TRTA</span><span class="lab">Actual treatment on this record</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The actual treatment attributed to this record, usually TRT01A copied from ADSL.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-TRTP">TRTP</button><button class="rel in" data-go="ADSL-TRTxxA">TRTxxA <small>(ADSL)</small></button></div></div>
 
 </div></details></li><li class="grp"><b>Parameter</b></li><li><details class="row" id="ADVS-PARAMCD">
-<summary><span class="vn">PARAMCD</span><span class="lab">Parameter Code</span>
+<summary><span class="vn">PARAMCD</span><span class="lab">Short code for what's analysed</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short code for each analysis parameter, e.g. SYSBP, DIABP, PULSE or WEIGHT. Every BDS record must have one.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-PARAM">PARAM</button><button class="rel in" data-go="VSTESTCD">VSTESTCD <small>(VS)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/vitals-ecg/" data-go="vitals-ecg"><small>Tool</small>Vitals and ECG <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-PARAM">
-<summary><span class="vn">PARAM</span><span class="lab">Parameter</span>
+<summary><span class="vn">PARAM</span><span class="lab">Full description of what's analysed</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The full description of the analysis parameter, including anything needed to interpret AVAL unambiguously, e.g. 'Supine Systolic Blood Pressure (mmHg)'.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-PARAMCD">PARAMCD</button><button class="rel in" data-go="ADVS-AVAL">AVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-PARAMN">
-<summary><span class="vn">PARAMN</span><span class="lab">Parameter (N)</span>
+<summary><span class="vn">PARAMN</span><span class="lab">Parameter as a number, for sorting</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">A number for each parameter, used to order parameters in tables.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-PARAM">PARAM</button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-PARCATy">
-<summary><span class="vn">PARCATy</span><span class="lab">Parameter Category y</span>
+<summary><span class="vn">PARCATy</span><span class="lab">Grouping of parameters</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Groups parameters for tables, e.g. BLOOD PRESSURE, BODY MEASUREMENTS.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-PARAM">PARAM</button></div></div>
 
 </div></details></li><li class="grp"><b>Analysis value and baseline</b></li><li><details class="row" id="ADVS-AVAL">
-<summary><span class="vn">AVAL</span><span class="lab">Analysis Value</span>
+<summary><span class="vn">AVAL</span><span class="lab">The number being analysed</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The numeric value being analysed for the parameter. Usually VSSTRESN.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-AVALC">AVALC</button><button class="rel in" data-go="ADVS-PARAM">PARAM</button><button class="rel in" data-go="ADVS-BASE">BASE</button><button class="rel in" data-go="VSSTRESN">VSSTRESN <small>(VS)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/figures/box-plot/" data-go="box-plot"><small>Figure</small>Box plot by visit <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-AVALC">
-<summary><span class="vn">AVALC</span><span class="lab">Analysis Value (C)</span>
+<summary><span class="vn">AVALC</span><span class="lab">The text value being analysed</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The character value being analysed, for results that aren't numbers. Rarely needed for vital signs.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-AVAL">AVAL</button><button class="rel in" data-go="ADVS-AVALCATy">AVALCATy</button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-AVALCATy">
-<summary><span class="vn">AVALCATy</span><span class="lab">Analysis Value Category y</span>
+<summary><span class="vn">AVALCATy</span><span class="lab">Category of the value</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A categorisation of AVAL for analysis, e.g. '&lt;90', '90-139', '&gt;=140' for systolic BP.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-AVAL">AVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-ABLFL">
-<summary><span class="vn">ABLFL</span><span class="lab">Baseline Record Flag</span>
+<summary><span class="vn">ABLFL</span><span class="lab">This record is the baseline</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">'Y' on the record that is the subject's baseline for the parameter. With triplicates, the baseline is often a derived average.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-BASE">BASE</button><button class="rel in" data-go="VSLOBXFL">VSLOBXFL <small>(VS)</small></button><button class="rel in" data-go="ADVS-DTYPE">DTYPE</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/baseline-change/" data-go="baseline-change"><small>Code recipe</small>Baseline and change <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-BASE">
-<summary><span class="vn">BASE</span><span class="lab">Baseline Value</span>
+<summary><span class="vn">BASE</span><span class="lab">Baseline value, on every row</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The subject's baseline value for the parameter, copied from AVAL on the ABLFL = 'Y' record onto all of the subject's records for that parameter.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-ABLFL">ABLFL</button><button class="rel in" data-go="ADVS-CHG">CHG</button><button class="rel in" data-go="ADVS-BASETYPE">BASETYPE</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/baseline-change/" data-go="baseline-change"><small>Code recipe</small>Baseline and change <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-BASETYPE">
-<summary><span class="vn">BASETYPE</span><span class="lab">Baseline Type</span>
+<summary><span class="vn">BASETYPE</span><span class="lab">Which baseline definition</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Names the baseline definition used on the record, when there's more than one, e.g. 'LAST' vs 'AVERAGE OF SCREENING'.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-BASE">BASE</button><button class="rel in" data-go="ADVS-ABLFL">ABLFL</button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-CHG">
-<summary><span class="vn">CHG</span><span class="lab">Change from Baseline</span>
+<summary><span class="vn">CHG</span><span class="lab">AVAL minus BASE</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">AVAL - BASE.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-BASE">BASE</button><button class="rel in" data-go="ADVS-PCHG">PCHG</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/baseline-change/" data-go="baseline-change"><small>Code recipe</small>Baseline and change <span aria-hidden="true">→</span></a><a class="pglink" href="/figures/mean-over-time/" data-go="mean-over-time"><small>Figure</small>Mean over time <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-PCHG">
-<summary><span class="vn">PCHG</span><span class="lab">Percent Change from Baseline</span>
+<summary><span class="vn">PCHG</span><span class="lab">Percentage change from baseline</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">((AVAL - BASE) / BASE) × 100.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-CHG">CHG</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/baseline-change/" data-go="baseline-change"><small>Code recipe</small>Baseline and change <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-DTYPE">
-<summary><span class="vn">DTYPE</span><span class="lab">Derivation Type</span>
+<summary><span class="vn">DTYPE</span><span class="lab">How a derived row was made</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Marks records whose value was derived or imputed differently from the rest of the parameter, e.g. AVERAGE for the mean of triplicate readings.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-AVAL">AVAL</button><button class="rel in" data-go="ADVS-ABLFL">ABLFL</button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-BASECATy">
-<summary><span class="vn">BASECATy</span><span class="lab">Baseline Category y</span>
+<summary><span class="vn">BASECATy</span><span class="lab">Category of the baseline value</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The category of BASE using the same scheme as AVALCATy, e.g. a BMI or blood pressure band at baseline.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-AVALCATy">AVALCATy</button><button class="rel in" data-go="ADVS-SHIFTy">SHIFTy</button></div></div>
 
 </div></details></li><li class="grp"><b>Timing</b></li><li><details class="row" id="ADVS-ADT">
-<summary><span class="vn">ADT</span><span class="lab">Analysis Date</span>
+<summary><span class="vn">ADT</span><span class="lab">Date of the value (SAS date)</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The date associated with the value, as a numeric date, usually from the SDTM --DTC.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-ADY">ADY</button><button class="rel in" data-go="ADVS-ADTF">ADTF</button><button class="rel in" data-go="VSDTC">VSDTC <small>(VS)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/date-imputation/" data-go="date-imputation"><small>Tool</small>Date imputation <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-ADTF">
-<summary><span class="vn">ADTF</span><span class="lab">Analysis Date Imputation Flag</span>
+<summary><span class="vn">ADTF</span><span class="lab">Which part of ADT was imputed</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">D, M or Y depending on which part of ADT was imputed.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-ADT">ADT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/date-imputation/" data-go="date-imputation"><small>Tool</small>Date imputation <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-ADY">
-<summary><span class="vn">ADY</span><span class="lab">Analysis Relative Day</span>
+<summary><span class="vn">ADY</span><span class="lab">Study day for analysis</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Days from an anchor date (often TRTSDT) to ADT.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-ADT">ADT</button><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT <small>(ADSL)</small></button><button class="rel in" data-go="VSDY">VSDY <small>(VS)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-AVISIT">
-<summary><span class="vn">AVISIT</span><span class="lab">Analysis Visit</span>
+<summary><span class="vn">AVISIT</span><span class="lab">Visit the record counts towards</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The visit the record is analysed under, e.g. 'Baseline', 'Week 2', 'Week 12'. Can be the SDTM visit name, a derived window, or a concept like 'End of Treatment'.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-AVISITN">AVISITN</button><button class="rel in" data-go="ADVS-ANLzzFL">ANLzzFL</button><button class="rel in" data-go="ADVS-AWTARGET">AWTARGET</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/visit-windows/" data-go="visit-windows"><small>Tool</small>Visit windowing <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-AVISITN">
-<summary><span class="vn">AVISITN</span><span class="lab">Analysis Visit (N)</span>
+<summary><span class="vn">AVISITN</span><span class="lab">Analysis visit as a number</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The numeric version of AVISIT, for sorting and plotting, often the target study day or week.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-AVISIT">AVISIT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/visit-windows/" data-go="visit-windows"><small>Tool</small>Visit windowing <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-AWTARGET">
-<summary><span class="vn">AWTARGET</span><span class="lab">Analysis Window Target</span>
+<summary><span class="vn">AWTARGET</span><span class="lab">Target day of the visit window</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The target day of the analysis window the record fell into, e.g. 29 for Week 4.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-AVISIT">AVISIT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/visit-windows/" data-go="visit-windows"><small>Tool</small>Visit windowing <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-ATPT">
-<summary><span class="vn">ATPT</span><span class="lab">Analysis Timepoint</span>
+<summary><span class="vn">ATPT</span><span class="lab">Timepoint within the visit</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The timepoint within a visit, e.g. 'Pre-dose' or '2 hours post-dose', when vitals are taken more than once per visit.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-AVISIT">AVISIT</button><button class="rel in" data-go="VSTPT">VSTPT <small>(VS)</small></button></div></div>
 
 </div></details></li><li class="grp"><b>Analysis flags</b></li><li><details class="row" id="ADVS-ANLzzFL">
-<summary><span class="vn">ANLzzFL</span><span class="lab">Analysis Flag zz</span>
+<summary><span class="vn">ANLzzFL</span><span class="lab">Record is used in the analysis</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">'Y' on records used in a particular analysis, e.g. ANL01FL. For vitals, e.g. picking one reading per visit when repeats exist.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-AVISIT">AVISIT</button><button class="rel in" data-go="ADVS-ABLFL">ABLFL</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/visit-windows/" data-go="visit-windows"><small>Tool</small>Visit windowing <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="ADVS-ONTRTFL">
-<summary><span class="vn">ONTRTFL</span><span class="lab">On Treatment Record Flag</span>
+<summary><span class="vn">ONTRTFL</span><span class="lab">Value taken on treatment</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">'Y' if the record falls within the on-treatment period as you define it, e.g. TRTSDT to TRTEDT + 30 days.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-LVOTFL">LVOTFL</button><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT <small>(ADSL)</small></button><button class="rel in" data-go="ADSL-TRTEDT">TRTEDT <small>(ADSL)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-LVOTFL">
-<summary><span class="vn">LVOTFL</span><span class="lab">Last Value On Treatment Record Flag</span>
+<summary><span class="vn">LVOTFL</span><span class="lab">Last on-treatment value</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">'Y' on the subject's last non-missing on-treatment value for each parameter.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-ONTRTFL">ONTRTFL</button></div></div>
 
 </div></details></li><li class="grp"><b>Criteria and shifts</b></li><li><details class="row" id="ADVS-CRITy">
-<summary><span class="vn">CRITy</span><span class="lab">Analysis Criterion y</span>
+<summary><span class="vn">CRITy</span><span class="lab">Text of a criterion</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A pre-specified criterion within a parameter, e.g. 'SYSBP &gt;= 160 and increase &gt;= 20 from baseline'.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-CRITyFL">CRITyFL</button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-CRITyFL">
-<summary><span class="vn">CRITyFL</span><span class="lab">Criterion y Evaluation Result Flag</span>
+<summary><span class="vn">CRITyFL</span><span class="lab">Whether the criterion is met</span>
 <span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Says whether the record meets the criterion in CRITy.</p>
@@ -324,7 +324,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-CRITy">CRITy</button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-SHIFTy">
-<summary><span class="vn">SHIFTy</span><span class="lab">Shift y</span>
+<summary><span class="vn">SHIFTy</span><span class="lab">Baseline-to-value shift</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A shift from baseline to this record, for shift tables, e.g. 'NORMAL to HIGH' from BASECATy and AVALCATy.</p>
@@ -333,7 +333,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-BASE">BASE</button></div></div>
 
 </div></details></li><li class="grp"><b>Traceability</b></li><li><details class="row" id="ADVS-SRCDOM">
-<summary><span class="vn">SRCDOM</span><span class="lab">Source Data</span>
+<summary><span class="vn">SRCDOM</span><span class="lab">Dataset the value came from</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The SDTM domain or ADaM dataset the value came from, e.g. 'VS'.</p>
@@ -342,7 +342,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-SRCVAR">SRCVAR</button><button class="rel in" data-go="ADVS-SRCSEQ">SRCSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-SRCVAR">
-<summary><span class="vn">SRCVAR</span><span class="lab">Source Variable</span>
+<summary><span class="vn">SRCVAR</span><span class="lab">Variable the value came from</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The variable in SRCDOM the value came from, e.g. 'VSSTRESN'.</p>
@@ -351,7 +351,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADVS-SRCDOM">SRCDOM</button></div></div>
 
 </div></details></li><li><details class="row" id="ADVS-SRCSEQ">
-<summary><span class="vn">SRCSEQ</span><span class="lab">Source Sequence Number</span>
+<summary><span class="vn">SRCSEQ</span><span class="lab">Source record's --SEQ</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The --SEQ (or ASEQ) of the source record, e.g. the VSSEQ.</p>
@@ -362,7 +362,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

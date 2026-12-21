@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">10 of 10 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="SE-SESEQ">
-<summary><span class="vn">SESEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">SESEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each SE row unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SE-SESTDTC">SESTDTC</button></div></div>
 
 </div></details></li><li><details class="row" id="SE-ETCD">
-<summary><span class="vn">ETCD</span><span class="lab">Element Code</span>
+<summary><span class="vn">ETCD</span><span class="lab">Element the subject was in</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The code of each element the subject actually went through, e.g. SCRN, TRTA, FU. SE is the subject-level version of TA: what happened rather than what was planned.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TE-ETCD">ETCD <small>(TE)</small></button><button class="rel in" data-go="SE-SEUPDES">SEUPDES</button></div></div>
 
 </div></details></li><li><details class="row" id="SE-ELEMENT">
-<summary><span class="vn">ELEMENT</span><span class="lab">Description of Element</span>
+<summary><span class="vn">ELEMENT</span><span class="lab">Name of the element</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the element, matching TE.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SE-ETCD">ETCD</button></div></div>
 
 </div></details></li><li><details class="row" id="SE-TAETORD">
-<summary><span class="vn">TAETORD</span><span class="lab">Planned Order of Element within Arm</span>
+<summary><span class="vn">TAETORD</span><span class="lab">Element's planned position</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The element's planned position in the subject's arm, from TA.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TA-TAETORD">TAETORD <small>(TA)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="SE-EPOCH">
-<summary><span class="vn">EPOCH</span><span class="lab">Epoch</span>
+<summary><span class="vn">EPOCH</span><span class="lab">Study phase of the element</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The epoch the element belongs to, from TA.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TA-EPOCH">EPOCH <small>(TA)</small></button><button class="rel in" data-go="EPOCH">EPOCH <small>(DS)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="SE-SESTDTC">
-<summary><span class="vn">SESTDTC</span><span class="lab">Start Date/Time of Element</span>
+<summary><span class="vn">SESTDTC</span><span class="lab">When the element started</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the subject entered the element, derived from the TE start rule, e.g. the first dose date for a treatment element.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SE-SEENDTC">SEENDTC</button><button class="rel in" data-go="TE-TESTRL">TESTRL <small>(TE)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SE-SEENDTC">
-<summary><span class="vn">SEENDTC</span><span class="lab">End Date/Time of Element</span>
+<summary><span class="vn">SEENDTC</span><span class="lab">When the element ended</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the subject left the element.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SE-SESTDTC">SESTDTC</button><button class="rel in" data-go="TE-TEENRL">TEENRL <small>(TE)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SE-SESTDY">
-<summary><span class="vn">SESTDY</span><span class="lab">Study Day of Start of Element</span>
+<summary><span class="vn">SESTDY</span><span class="lab">Study day the element started</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of SESTDTC.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SE-SESTDTC">SESTDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SE-SEENDY">
-<summary><span class="vn">SEENDY</span><span class="lab">Study Day of End of Element</span>
+<summary><span class="vn">SEENDY</span><span class="lab">Study day the element ended</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of SEENDTC.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SE-SEENDTC">SEENDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="SE-SEUPDES">
-<summary><span class="vn">SEUPDES</span><span class="lab">Description of Unplanned Element</span>
+<summary><span class="vn">SEUPDES</span><span class="lab">What the unplanned period was</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Describes what happened during an unplanned element, e.g. 'Received wrong treatment for 3 days'.</p>
@@ -155,7 +155,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

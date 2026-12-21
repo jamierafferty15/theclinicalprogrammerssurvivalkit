@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">29 of 29 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="FASEQ">
-<summary><span class="vn">FASEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">FASEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each FA record unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPFA-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="FASPID">
-<summary><span class="vn">FASPID</span><span class="lab">Sponsor-Defined Identifier</span>
+<summary><span class="vn">FASPID</span><span class="lab">Sponsor's own record ID</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The sponsor's own identifier, e.g. a line number on the CRF page.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FASEQ">FASEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="FAGRPID">
-<summary><span class="vn">FAGRPID</span><span class="lab">Group ID</span>
+<summary><span class="vn">FAGRPID</span><span class="lab">Links back to the parent event</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Ties FA records together and, often, to the event or intervention they describe (e.g. FAGRPID = AEGRPID).</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CEGRPID">CEGRPID <small>(CE)</small></button><button class="rel in" data-go="RELREC-RELID">RELID <small>(RELREC)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="FATESTCD">
-<summary><span class="vn">FATESTCD</span><span class="lab">Findings About Test Short Name</span>
+<summary><span class="vn">FATESTCD</span><span class="lab">Code for what was assessed</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short code for what was assessed about the event or intervention, e.g. SEV (severity) or OCCUR (occurrence).</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FATEST">FATEST</button><button class="rel in" data-go="FAOBJ">FAOBJ</button></div></div>
 
 </div></details></li><li><details class="row" id="FATEST">
-<summary><span class="vn">FATEST</span><span class="lab">Findings About Test Name</span>
+<summary><span class="vn">FATEST</span><span class="lab">Name of what was assessed</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The full name that goes with FATESTCD, e.g. 'Severity/Intensity'.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FATESTCD">FATESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="FAOBJ">
-<summary><span class="vn">FAOBJ</span><span class="lab">Object of the Observation</span>
+<summary><span class="vn">FAOBJ</span><span class="lab">The event or drug it's about</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Names the event or intervention the finding is about, e.g. 'HYPOTENSION' or 'MIGRAINE'. Together, FATESTCD and FAOBJ say 'what about what'.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FATESTCD">FATESTCD</button><button class="rel in" data-go="FAGRPID">FAGRPID</button></div></div>
 
 </div></details></li><li><details class="row" id="FACAT">
-<summary><span class="vn">FACAT</span><span class="lab">Category for Findings About</span>
+<summary><span class="vn">FACAT</span><span class="lab">Grouping, e.g. by CRF page</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A grouping you choose, e.g. matching the CRF page the findings came from.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FASCAT">FASCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="FASCAT">
-<summary><span class="vn">FASCAT</span><span class="lab">Subcategory for Findings About</span>
+<summary><span class="vn">FASCAT</span><span class="lab">Finer grouping within FACAT</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A further grouping under FACAT.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FACAT">FACAT</button></div></div>
 
 </div></details></li><li><details class="row" id="FAORRES">
-<summary><span class="vn">FAORRES</span><span class="lab">Result or Finding in Original Units</span>
+<summary><span class="vn">FAORRES</span><span class="lab">Result as recorded</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The result as collected, e.g. 'MODERATE' for a severity assessment, or a measurement such as a rash diameter.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FASTRESC">FASTRESC</button><button class="rel in" data-go="FAORRESU">FAORRESU</button></div></div>
 
 </div></details></li><li><details class="row" id="FAORRESU">
-<summary><span class="vn">FAORRESU</span><span class="lab">Original Units</span>
+<summary><span class="vn">FAORRESU</span><span class="lab">Unit as recorded</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit of FAORRES, for measurements such as a reaction size in mm.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FAORRES">FAORRES</button></div></div>
 
 </div></details></li><li><details class="row" id="FASTRESC">
-<summary><span class="vn">FASTRESC</span><span class="lab">Character Result/Finding in Std Format</span>
+<summary><span class="vn">FASTRESC</span><span class="lab">Standardised result as text</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The standardised result.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FAORRES">FAORRES</button><button class="rel in" data-go="FASTRESN">FASTRESN</button></div></div>
 
 </div></details></li><li><details class="row" id="FASTRESN">
-<summary><span class="vn">FASTRESN</span><span class="lab">Numeric Result/Finding in Standard Units</span>
+<summary><span class="vn">FASTRESN</span><span class="lab">Standardised result as a number</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The numeric copy of FASTRESC, for numeric results.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FASTRESC">FASTRESC</button><button class="rel in" data-go="FASTRESU">FASTRESU</button></div></div>
 
 </div></details></li><li><details class="row" id="FASTRESU">
-<summary><span class="vn">FASTRESU</span><span class="lab">Standard Units</span>
+<summary><span class="vn">FASTRESU</span><span class="lab">Unit after standardising</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit for FASTRESC/FASTRESN.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FASTRESN">FASTRESN</button></div></div>
 
 </div></details></li><li><details class="row" id="FASTAT">
-<summary><span class="vn">FASTAT</span><span class="lab">Completion Status</span>
+<summary><span class="vn">FASTAT</span><span class="lab">Assessment not done</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">NOT DONE when the assessment wasn't done.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FAREASND">FAREASND</button></div></div>
 
 </div></details></li><li><details class="row" id="FAREASND">
-<summary><span class="vn">FAREASND</span><span class="lab">Reason Not Performed</span>
+<summary><span class="vn">FAREASND</span><span class="lab">Why it wasn't done</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Why the assessment wasn't done.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FASTAT">FASTAT</button></div></div>
 
 </div></details></li><li><details class="row" id="FALOC">
-<summary><span class="vn">FALOC</span><span class="lab">Location of the Finding About</span>
+<summary><span class="vn">FALOC</span><span class="lab">Body site of the finding</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where on the body the finding applies, e.g. an injection site.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FALAT">FALAT</button></div></div>
 
 </div></details></li><li><details class="row" id="FALAT">
-<summary><span class="vn">FALAT</span><span class="lab">Laterality</span>
+<summary><span class="vn">FALAT</span><span class="lab">Left, right or both</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Which side FALOC refers to.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FALOC">FALOC</button></div></div>
 
 </div></details></li><li><details class="row" id="FALOBXFL">
-<summary><span class="vn">FALOBXFL</span><span class="lab">Last Observation Before Exposure Flag</span>
+<summary><span class="vn">FALOBXFL</span><span class="lab">Last finding before first dose</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Marks the last non-missing finding before first dose, per test and object.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFXSTDTC">RFXSTDTC <small>(DM)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="FAEVAL">
-<summary><span class="vn">FAEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">FAEVAL</span><span class="lab">Who made the assessment</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The role of the person who made the assessment.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FATESTCD">FATESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="FADTC">
-<summary><span class="vn">FADTC</span><span class="lab">Date/Time of Collection</span>
+<summary><span class="vn">FADTC</span><span class="lab">When it was assessed</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the finding was collected, or when an episode of that finding started.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FADY">FADY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="FADY">
-<summary><span class="vn">FADY</span><span class="lab">Study Day of Collection</span>
+<summary><span class="vn">FADY</span><span class="lab">Study day it was assessed</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of FADTC.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="FADTC">FADTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li class="grp"><b>SUPPFA</b>Supplemental qualifiers: one row per extra value, linked back to a FA row</li><li><details class="row" id="SUPPFA-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPFA that's always FA.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPFA-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPFA-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPFA-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the FA variable that identifies the parent row, usually FASEQ.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPFA-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="FASEQ">FASEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPFA-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '4' for FASEQ = 4.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPFA-IDVAR">IDVAR</button><button class="rel in" data-go="FASEQ">FASEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPFA-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if FA had a standard slot for it.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPFA-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPFA-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPFA-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPFA-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPFA-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that FA record.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPFA-QNAM">QNAM</button><button class="rel in" data-go="SUPPFA-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPFA-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPFA-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPFA-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPFA-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -326,7 +326,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

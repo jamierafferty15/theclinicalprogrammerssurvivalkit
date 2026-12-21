@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">27 of 27 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="RSSEQ">
-<summary><span class="vn">RSSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">RSSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each RS record unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="RSLNKGRP">
-<summary><span class="vn">RSLNKGRP</span><span class="lab">Link Group ID</span>
+<summary><span class="vn">RSLNKGRP</span><span class="lab">Links response to measurements</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Links a response assessment to the TR measurements it was based on; matches TRLNKGRP.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TRLNKGRP">TRLNKGRP <small>(TR)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="RSTESTCD">
-<summary><span class="vn">RSTESTCD</span><span class="lab">Assessment Short Name</span>
+<summary><span class="vn">RSTESTCD</span><span class="lab">Code for the response</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The code for the response assessed, e.g. OVRLRESP (overall response), TRGRESP (target response), NTRGRESP (non-target response).</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSTEST">RSTEST</button><button class="rel in" data-go="RSCAT">RSCAT</button></div></div>
 
 </div></details></li><li><details class="row" id="RSTEST">
-<summary><span class="vn">RSTEST</span><span class="lab">Assessment Name</span>
+<summary><span class="vn">RSTEST</span><span class="lab">Name of the response</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name that goes with RSTESTCD, e.g. 'Overall Response'.</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSTESTCD">RSTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="RSCAT">
-<summary><span class="vn">RSCAT</span><span class="lab">Category for Assessment</span>
+<summary><span class="vn">RSCAT</span><span class="lab">Response criteria used</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The criteria used, e.g. 'RECIST 1.1' or 'IRECIST'. For clinical classifications, the instrument.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSTESTCD">RSTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="RSORRES">
-<summary><span class="vn">RSORRES</span><span class="lab">Result or Finding in Original Units</span>
+<summary><span class="vn">RSORRES</span><span class="lab">Response as recorded</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The response as recorded, e.g. 'PARTIAL RESPONSE'.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSSTRESC">RSSTRESC</button></div></div>
 
 </div></details></li><li><details class="row" id="RSSTRESC">
-<summary><span class="vn">RSSTRESC</span><span class="lab">Character Result/Finding in Std Format</span>
+<summary><span class="vn">RSSTRESC</span><span class="lab">Standardised response</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The standardised response, e.g. CR, PR, SD, PD or NE.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSORRES">RSORRES</button><button class="rel in" data-go="ADRS-AVALC">AVALC <small>(ADRS)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="RSSTRESN">
-<summary><span class="vn">RSSTRESN</span><span class="lab">Numeric Result/Finding in Standard Units</span>
+<summary><span class="vn">RSSTRESN</span><span class="lab">Numeric result</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">A numeric result, mainly for clinical classification scores.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSSTRESC">RSSTRESC</button></div></div>
 
 </div></details></li><li><details class="row" id="RSSTAT">
-<summary><span class="vn">RSSTAT</span><span class="lab">Completion Status</span>
+<summary><span class="vn">RSSTAT</span><span class="lab">Not assessed</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">NOT DONE when a planned response assessment wasn't done.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSREASND">RSREASND</button></div></div>
 
 </div></details></li><li><details class="row" id="RSREASND">
-<summary><span class="vn">RSREASND</span><span class="lab">Reason Not Done</span>
+<summary><span class="vn">RSREASND</span><span class="lab">Why it wasn't assessed</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Why the assessment wasn't done.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSSTAT">RSSTAT</button></div></div>
 
 </div></details></li><li><details class="row" id="RSDRVFL">
-<summary><span class="vn">RSDRVFL</span><span class="lab">Derived Flag</span>
+<summary><span class="vn">RSDRVFL</span><span class="lab">Calculated by the sponsor</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Y when the sponsor derived the response rather than collecting it.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVAL">RSEVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="RSEVAL">
-<summary><span class="vn">RSEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">RSEVAL</span><span class="lab">Who assessed response</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the assessment, e.g. INVESTIGATOR or INDEPENDENT ASSESSOR.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVALID">RSEVALID</button><button class="rel in" data-go="RSACPTFL">RSACPTFL</button></div></div>
 
 </div></details></li><li><details class="row" id="RSEVALID">
-<summary><span class="vn">RSEVALID</span><span class="lab">Evaluator Identifier</span>
+<summary><span class="vn">RSEVALID</span><span class="lab">Which reader</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Distinguishes multiple evaluators with the same role.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVAL">RSEVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="RSACPTFL">
-<summary><span class="vn">RSACPTFL</span><span class="lab">Accepted Record Flag</span>
+<summary><span class="vn">RSACPTFL</span><span class="lab">Reader whose result counts</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">With several readers, marks the accepted (e.g. adjudicated) response.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVALID">RSEVALID</button></div></div>
 
 </div></details></li><li><details class="row" id="RSLOBXFL">
-<summary><span class="vn">RSLOBXFL</span><span class="lab">Last Observation Before Exposure Flag</span>
+<summary><span class="vn">RSLOBXFL</span><span class="lab">Last assessment before dose</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Marks the last assessment before first dose.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFXSTDTC">RFXSTDTC <small>(DM)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="RSDTC">
-<summary><span class="vn">RSDTC</span><span class="lab">Date/Time of Assessment</span>
+<summary><span class="vn">RSDTC</span><span class="lab">Date of the assessment</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the response was assessed.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSDY">RSDY</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="RSDY">
-<summary><span class="vn">RSDY</span><span class="lab">Study Day of Assessment</span>
+<summary><span class="vn">RSDY</span><span class="lab">Study day of the assessment</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of RSDTC.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSDTC">RSDTC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="RSEVLINT">
-<summary><span class="vn">RSEVLINT</span><span class="lab">Evaluation Interval</span>
+<summary><span class="vn">RSEVLINT</span><span class="lab">Period the assessment covers</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The period the assessment covers, as an ISO 8601 duration, mainly for clinical classifications.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVINTX">RSEVINTX</button></div></div>
 
 </div></details></li><li><details class="row" id="RSEVINTX">
-<summary><span class="vn">RSEVINTX</span><span class="lab">Evaluation Interval Text</span>
+<summary><span class="vn">RSEVINTX</span><span class="lab">Period in words</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The evaluation period in words, when it can't be written in ISO 8601.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVLINT">RSEVLINT</button></div></div>
 
 </div></details></li><li class="grp"><b>SUPPRS</b>Supplemental qualifiers: one row per extra value, linked back to a RS row</li><li><details class="row" id="SUPPRS-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPRS that's always RS.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPRS-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPRS-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the RS variable that identifies the parent row, usually RSSEQ.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="RSSEQ">RSSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPRS-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '3' for RSSEQ = 3.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-IDVAR">IDVAR</button><button class="rel in" data-go="RSSEQ">RSSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPRS-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if RS had a standard slot for it.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPRS-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPRS-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPRS-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that RS record.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-QNAM">QNAM</button><button class="rel in" data-go="SUPPRS-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPRS-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPRS-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPRS-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -308,7 +308,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>

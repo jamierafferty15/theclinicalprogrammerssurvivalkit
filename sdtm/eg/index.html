@@ -63,7 +63,7 @@
 </div>
 <p class="count" id="count">36 of 36 variables · SDTMIG v3.4</p>
 <ul class="list" id="list"><li><details class="row" id="EGSEQ">
-<summary><span class="vn">EGSEQ</span><span class="lab">Sequence Number</span>
+<summary><span class="vn">EGSEQ</span><span class="lab">Row number unique per subject</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Makes each ECG row unique within a subject.</p>
@@ -72,7 +72,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGREFID">EGREFID</button><button class="rel in" data-go="SUPPEG-IDVAR">IDVAR</button></div></div>
 
 </div></details></li><li><details class="row" id="EGREFID">
-<summary><span class="vn">EGREFID</span><span class="lab">ECG Reference ID</span>
+<summary><span class="vn">EGREFID</span><span class="lab">ID of the ECG tracing</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The identifier of the ECG tracing a result came from, often the central reader's ID. All the measurements from one tracing share it.</p>
@@ -81,7 +81,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGGRPID">EGGRPID</button><button class="rel in" data-go="EGXFN">EGXFN</button></div></div>
 
 </div></details></li><li><details class="row" id="EGGRPID">
-<summary><span class="vn">EGGRPID</span><span class="lab">Group ID</span>
+<summary><span class="vn">EGGRPID</span><span class="lab">Ties related readings together</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Ties related rows together, e.g. the three ECGs of a triplicate, or the readings an average was built from.</p>
@@ -90,7 +90,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGREPNUM">EGREPNUM</button><button class="rel in" data-go="EGDRVFL">EGDRVFL</button></div></div>
 
 </div></details></li><li><details class="row" id="EGTESTCD">
-<summary><span class="vn">EGTESTCD</span><span class="lab">ECG Test or Examination Short Name</span>
+<summary><span class="vn">EGTESTCD</span><span class="lab">Code for the ECG measurement</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The code for what was measured or assessed, e.g. EGHRMN (mean heart rate), PRAG, QRSAG, QTAG, QTCFAG (QTcF) or INTP (overall interpretation).</p>
@@ -99,7 +99,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGTEST">EGTEST</button><button class="rel in" data-go="EGSTRESC">EGSTRESC</button><button class="rel in" data-go="VSTESTCD">VSTESTCD <small>(VS)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/vitals-ecg/" data-go="vitals-ecg"><small>Tool</small>Vitals and ECG <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="EGTEST">
-<summary><span class="vn">EGTEST</span><span class="lab">ECG Test or Examination Name</span>
+<summary><span class="vn">EGTEST</span><span class="lab">Full name of the ECG measurement</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable name that goes with EGTESTCD, e.g. 'QTcF Interval, Aggregate'.</p>
@@ -108,7 +108,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGTESTCD">EGTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="EGCAT">
-<summary><span class="vn">EGCAT</span><span class="lab">Category for ECG</span>
+<summary><span class="vn">EGCAT</span><span class="lab">Grouping, e.g. interval or finding</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A grouping you choose, e.g. MEASUREMENT or INTERVAL vs FINDING.</p>
@@ -117,7 +117,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGTESTCD">EGTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="EGPOS">
-<summary><span class="vn">EGPOS</span><span class="lab">ECG Position of Subject</span>
+<summary><span class="vn">EGPOS</span><span class="lab">Position, usually supine</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The subject's position during the ECG, usually SUPINE.</p>
@@ -126,7 +126,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="VSPOS">VSPOS <small>(VS)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="EGORRES">
-<summary><span class="vn">EGORRES</span><span class="lab">Result or Finding in Original Units</span>
+<summary><span class="vn">EGORRES</span><span class="lab">Result exactly as reported</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The result as reported by the machine, reader or site, e.g. '412' for a QT interval or 'SINUS RHYTHM' for a finding.</p>
@@ -135,7 +135,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGORRESU">EGORRESU</button><button class="rel in" data-go="EGSTRESC">EGSTRESC</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/vitals-ecg/" data-go="vitals-ecg"><small>Tool</small>Vitals and ECG <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="EGORRESU">
-<summary><span class="vn">EGORRESU</span><span class="lab">Original Units</span>
+<summary><span class="vn">EGORRESU</span><span class="lab">Unit as reported</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit EGORRES came in, e.g. msec or beats/min.</p>
@@ -144,7 +144,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGORRES">EGORRES</button><button class="rel in" data-go="EGSTRESU">EGSTRESU</button></div></div>
 
 </div></details></li><li><details class="row" id="EGSTRESC">
-<summary><span class="vn">EGSTRESC</span><span class="lab">Character Result/Finding in Std Format</span>
+<summary><span class="vn">EGSTRESC</span><span class="lab">Standardised result as text</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The standardised result. For measurements, the number in standard units; for findings, a controlled term; for INTP, NORMAL or ABNORMAL.</p>
@@ -153,7 +153,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGORRES">EGORRES</button><button class="rel in" data-go="EGSTRESN">EGSTRESN</button><button class="rel in" data-go="EGTESTCD">EGTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="EGSTRESN">
-<summary><span class="vn">EGSTRESN</span><span class="lab">Numeric Result/Finding in Standard Units</span>
+<summary><span class="vn">EGSTRESN</span><span class="lab">Standardised result as a number</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">The numeric copy of EGSTRESC for measurements like intervals and heart rate.</p>
@@ -162,7 +162,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGSTRESC">EGSTRESC</button><button class="rel in" data-go="ADEG-AVAL">AVAL <small>(ADEG)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="EGSTRESU">
-<summary><span class="vn">EGSTRESU</span><span class="lab">Standard Units</span>
+<summary><span class="vn">EGSTRESU</span><span class="lab">Unit after standardising</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The unit for EGSTRESC/EGSTRESN, e.g. msec.</p>
@@ -171,7 +171,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGSTRESN">EGSTRESN</button></div></div>
 
 </div></details></li><li><details class="row" id="EGSTAT">
-<summary><span class="vn">EGSTAT</span><span class="lab">Completion Status</span>
+<summary><span class="vn">EGSTAT</span><span class="lab">Marks an ECG not done</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">NOT DONE when a planned ECG or measurement wasn't done.</p>
@@ -180,7 +180,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGREASND">EGREASND</button></div></div>
 
 </div></details></li><li><details class="row" id="EGREASND">
-<summary><span class="vn">EGREASND</span><span class="lab">Reason ECG Not Done</span>
+<summary><span class="vn">EGREASND</span><span class="lab">Why it wasn't done</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Why the ECG or measurement wasn't done, e.g. EQUIPMENT FAILURE.</p>
@@ -189,7 +189,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGSTAT">EGSTAT</button></div></div>
 
 </div></details></li><li><details class="row" id="EGMETHOD">
-<summary><span class="vn">EGMETHOD</span><span class="lab">Method of Test or Examination</span>
+<summary><span class="vn">EGMETHOD</span><span class="lab">Type of ECG, e.g. 12-lead</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">How the ECG was recorded, e.g. a standard 12-lead ECG.</p>
@@ -198,7 +198,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGLEAD">EGLEAD</button></div></div>
 
 </div></details></li><li><details class="row" id="EGLEAD">
-<summary><span class="vn">EGLEAD</span><span class="lab">Lead Location Used for Measurement</span>
+<summary><span class="vn">EGLEAD</span><span class="lab">Lead used, e.g. lead II</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The lead a measurement was taken from, e.g. LEAD II, when that was recorded.</p>
@@ -207,7 +207,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGMETHOD">EGMETHOD</button></div></div>
 
 </div></details></li><li><details class="row" id="EGEVAL">
-<summary><span class="vn">EGEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">EGEVAL</span><span class="lab">Who read the ECG</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who interpreted the ECG, e.g. the INVESTIGATOR or an independent central reader.</p>
@@ -216,7 +216,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGCLSIG">EGCLSIG</button><button class="rel in" data-go="EGNAM">EGNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="EGNAM">
-<summary><span class="vn">EGNAM</span><span class="lab">Vendor Name</span>
+<summary><span class="vn">EGNAM</span><span class="lab">Central ECG vendor</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the vendor or lab that read the ECG, typically the central ECG provider.</p>
@@ -225,7 +225,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGEVAL">EGEVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="EGCLSIG">
-<summary><span class="vn">EGCLSIG</span><span class="lab">Clinically Significant, Collected</span>
+<summary><span class="vn">EGCLSIG</span><span class="lab">Investigator's significance call</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Whether an abnormal result was judged clinically significant, as collected.</p>
@@ -234,7 +234,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGEVAL">EGEVAL</button><button class="rel in" data-go="VSCLSIG">VSCLSIG <small>(VS)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="EGREPNUM">
-<summary><span class="vn">EGREPNUM</span><span class="lab">Repetition Number</span>
+<summary><span class="vn">EGREPNUM</span><span class="lab">Which repeat, e.g. 1 of 3</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Numbers repeated ECGs at the same time point, e.g. 1, 2 and 3 for a triplicate.</p>
@@ -243,7 +243,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGGRPID">EGGRPID</button><button class="rel in" data-go="EGTPT">EGTPT</button></div></div>
 
 </div></details></li><li><details class="row" id="EGBEATNO">
-<summary><span class="vn">EGBEATNO</span><span class="lab">ECG Beat Number</span>
+<summary><span class="vn">EGBEATNO</span><span class="lab">Beat a value came from</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Identifies the individual beat a measurement came from, when beat-level data is submitted.</p>
@@ -252,7 +252,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGTESTCD">EGTESTCD</button></div></div>
 
 </div></details></li><li><details class="row" id="EGXFN">
-<summary><span class="vn">EGXFN</span><span class="lab">ECG External File Path</span>
+<summary><span class="vn">EGXFN</span><span class="lab">Path to the waveform file</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The file name or path of the ECG waveform file, if waveforms are provided separately.</p>
@@ -261,7 +261,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGREFID">EGREFID</button></div></div>
 
 </div></details></li><li><details class="row" id="EGLOBXFL">
-<summary><span class="vn">EGLOBXFL</span><span class="lab">Last Observation Before Exposure Flag</span>
+<summary><span class="vn">EGLOBXFL</span><span class="lab">Last ECG before first dose</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Marks the last non-missing result before the first dose (RFXSTDTC), per test.</p>
@@ -270,7 +270,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFXSTDTC">RFXSTDTC <small>(DM)</small></button><button class="rel in" data-go="EGBLFL">EGBLFL</button><button class="rel in" data-go="LBLOBXFL">LBLOBXFL <small>(LB)</small></button></div></div>
 
 </div></details></li><li><details class="row" id="EGBLFL">
-<summary><span class="vn">EGBLFL</span><span class="lab">Baseline Flag</span>
+<summary><span class="vn">EGBLFL</span><span class="lab">Older-style baseline flag</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The older baseline flag, kept in v3.4 for backward compatibility. EGLOBXFL is the one to use.</p>
@@ -279,7 +279,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGLOBXFL">EGLOBXFL</button></div></div>
 
 </div></details></li><li><details class="row" id="EGDRVFL">
-<summary><span class="vn">EGDRVFL</span><span class="lab">Derived Flag</span>
+<summary><span class="vn">EGDRVFL</span><span class="lab">Row was calculated, not reported</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Y on rows the sponsor calculated, e.g. a QTc you corrected yourself or the average of a triplicate.</p>
@@ -288,7 +288,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGGRPID">EGGRPID</button></div></div>
 
 </div></details></li><li><details class="row" id="EGDTC">
-<summary><span class="vn">EGDTC</span><span class="lab">Date/Time of ECG</span>
+<summary><span class="vn">EGDTC</span><span class="lab">When the ECG was taken</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">When the ECG was recorded, in ISO 8601, ideally with the time.</p>
@@ -297,7 +297,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGDY">EGDY</button><button class="rel in" data-go="EGTPT">EGTPT</button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="EGDY">
-<summary><span class="vn">EGDY</span><span class="lab">Study Day of ECG</span>
+<summary><span class="vn">EGDY</span><span class="lab">Study day of the ECG</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
 <div class="body">
 <p class="what">Study day of the ECG, counted from RFSTDTC.</p>
@@ -306,7 +306,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGDTC">EGDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button></div></div>
 <div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
 </div></details></li><li><details class="row" id="EGTPT">
-<summary><span class="vn">EGTPT</span><span class="lab">Planned Time Point Name</span>
+<summary><span class="vn">EGTPT</span><span class="lab">Planned timing, e.g. pre-dose</span>
 <span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">A planned time point, e.g. 'PRE-DOSE' or '2 HOURS POST-DOSE'.</p>
@@ -315,7 +315,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EGDTC">EGDTC</button><button class="rel in" data-go="EGREPNUM">EGREPNUM</button></div></div>
 
 </div></details></li><li class="grp"><b>SUPPEG</b>Supplemental qualifiers: one row per extra value, linked back to an EG row</li><li><details class="row" id="SUPPEG-RDOMAIN">
-<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<summary><span class="vn">RDOMAIN</span><span class="lab">Parent domain code</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The domain the extra information belongs to. In SUPPEG that's always EG.</p>
@@ -324,7 +324,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEG-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPEG-IDVARVAL">IDVARVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEG-IDVAR">
-<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<summary><span class="vn">IDVAR</span><span class="lab">Variable that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The name of the EG variable that identifies the parent row, usually EGSEQ.</p>
@@ -333,7 +333,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEG-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="EGSEQ">EGSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEG-IDVARVAL">
-<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<summary><span class="vn">IDVARVAL</span><span class="lab">Value that links to the parent</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of IDVAR on the parent row, e.g. '38' for EGSEQ = 38.</p>
@@ -342,7 +342,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEG-IDVAR">IDVAR</button><button class="rel in" data-go="EGSEQ">EGSEQ</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEG-QNAM">
-<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<summary><span class="vn">QNAM</span><span class="lab">Short name of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The short name of the extra variable, i.e. the column name it would have had if EG had a standard slot for it.</p>
@@ -351,7 +351,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEG-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPEG-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEG-QLABEL">
-<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<summary><span class="vn">QLABEL</span><span class="lab">Label of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The readable label for QNAM.</p>
@@ -360,7 +360,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEG-QNAM">QNAM</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEG-QVAL">
-<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<summary><span class="vn">QVAL</span><span class="lab">Value of the extra variable</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">The value of the extra variable for that EG record.</p>
@@ -369,7 +369,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEG-QNAM">QNAM</button><button class="rel in" data-go="SUPPEG-QORIG">QORIG</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEG-QORIG">
-<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<summary><span class="vn">QORIG</span><span class="lab">Where the value came from</span>
 <span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Where the value came from: collected, derived, assigned and so on.</p>
@@ -378,7 +378,7 @@
 <div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPEG-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPEG-QVAL">QVAL</button></div></div>
 
 </div></details></li><li><details class="row" id="SUPPEG-QEVAL">
-<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<summary><span class="vn">QEVAL</span><span class="lab">Who made the judgement</span>
 <span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
 <div class="body">
 <p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
@@ -389,7 +389,7 @@
 </div></details></li></ul>
 <div id="toolview"></div>
 <footer>
- <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
  <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
 </footer>
 </main>
