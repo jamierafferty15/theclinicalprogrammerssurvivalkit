@@ -16,7 +16,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const key=x=>x.k||(x.g&&x.g.startsWith('SUPP')?x.g+'-'+x.v:x.v);
 const where={},gof={};DOMS.forEach(d=>d.vars.forEach(v=>{where[key(v)]=d.id;gof[key(v)]=v.g&&!v.g.startsWith('SUPP')&&d.id==='TD'?v.g:d.id}));
 const stdOf=id=>(DOMS.find(d=>d.id===id)||{}).std;
-let core='all',cur=DOMS[0].id,tools=false,about=false,grp='TOOLS';
+let core='all',cur=DOMS[0].id,tools=false,about=false,home=false,grp='TOOLS';
 const res=(r,x)=>{if(r[0]==='@')return where[r.slice(1)]?r.slice(1):null;if(r.includes('-'))return where[r]?r:null;const s=x.g?x.g+'-'+r:null;if(s&&where[s])return s;if(where[r])return r;const t='SUPP'+cur+'-'+r;if(where[t])return t;const ad={LB:'ADLB',VS:'ADVS',EG:'ADEG',AE:'ADAE',EX:'ADEX',EC:'ADEX',CM:'ADCM',MH:'ADMH',QS:'ADQS',PC:'ADPC',PP:'ADPP',RS:'ADRS',TU:'ADRS',TR:'ADRS'}[cur];if(ad&&where[ad+'-'+r])return ad+'-'+r;return Object.keys(where).find(k=>!k.startsWith('SUPP')&&!k.startsWith('ADSL-')&&k.endsWith('-'+r))||null};
 const nm=r=>r.replace(/^@/,'').replace(/^[A-Z]+-/,'');
 // ADaM names use placeholders: xx = two-digit period, y/w = an index. Let searches like TRT01P find TRTxxP.
@@ -617,6 +617,13 @@ advs <- advs %>%
   select(-target, -distance, -lo, -hi)`};
 const setLang=l=>{lang=l;try{localStorage.setItem('sdx-lang',l)}catch(e){}document.querySelectorAll('[data-glang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.glang===l))};
 const codeBlock=()=>'';   // tools show their code on the SAS code / R code tabs
+const HOME_CHIPS=[['ADAE-TRTEMFL','TRTEMFL'],['kaplan-meier','Kaplan–Meier plot'],['study-day','Study day calculator'],['baseline-change','Baseline and change'],['ADSL','ADSL'],['date-imputation','Date imputation']];
+const homeHtml=()=>{const n=DOMS.reduce((a,d)=>a+d.vars.length,0);
+ return `<section class="home"><h2 class="home-h">What are you working on?</h2>
+<p class="home-sub">SDTM and ADaM explained in plain English, with derivation tools, code recipes and figures in SAS and R.</p>
+<div id="home-search"></div>
+<nav class="home-chips" aria-label="Popular pages">${HOME_CHIPS.map(([id,t])=>`<a href="#${id}" data-go="${id}">${esc(t)}</a>`).join('')}</nav>
+<p class="home-stats">${n.toLocaleString('en-GB')} variables · ${TOOLTABS.length} tools · ${RECTABS.length} recipes · ${FIGTABS.length} figures · SAS and R</p></section>`};
 const aboutHtml=()=>{const sd=DOMS.filter(d=>d.std==='SDTM'),ad=DOMS.filter(d=>d.std==='ADaM');const n=DOMS.reduce((a,d)=>a+d.vars.length,0);
  const list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a.join('');
  return `<section class="calc about" id="about-page">
@@ -1823,7 +1830,7 @@ const buildSide=()=>{const side=$('side');
  side.addEventListener('click',e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();const id=a.dataset.id;if(location.hash==='#'+id)open(id);else location.hash=id;closeMenu()})};
 // Website address of each page (static site only)
 const pageOf=id=>{if(!id)return null;const l=id.toLowerCase();
- if(l==='sdtm')return '/';if(l==='adam')return '/adam/adsl/';if(l==='about')return '/about/';
+ if(l==='home')return '/';if(l==='sdtm')return '/sdtm/dm/';if(l==='adam')return '/adam/adsl/';if(l==='about')return '/about/';
  if(l==='tools')return `/tools/${TOOLTABS[0].id}/`;if(l==='figs')return `/figures/${FIGTABS[0].id}/`;if(l==='recipes')return `/recipes/${RECTABS[0].id}/`;
  if(TOOLTABS.some(x=>x.id===l))return `/tools/${l}/`;if(FIGTABS.some(x=>x.id===l))return `/figures/${l}/`;if(RECTABS.some(x=>x.id===l))return `/recipes/${l}/`;
  const dp=d=>`/${d.std.toLowerCase()}/${d.id.toLowerCase()}/`;
@@ -1833,20 +1840,20 @@ const pageOf=id=>{if(!id)return null;const l=id.toLowerCase();
 // On the website, a link to another page loads that page; links within the page stay as #links
 if(STATIC)window.SK_pageOf=pageOf;   // used by the site builder
 const goStatic=v=>{if(!STATIC)return false;const p=pageOf(v);if(!p)return false;const path=p.split('#')[0];if(path===location.pathname)return false;location.replace(p);return true};
-const curId=()=>about?'about':tools?(grp==='FIGS'?fig:grp==='RECIPES'?rec:tool):cur;
+const curId=()=>home?'home':about?'about':tools?(grp==='FIGS'?fig:grp==='RECIPES'?rec:tool):cur;
 const navSync=()=>{const id=curId(),side=$('side');
  side.querySelectorAll('a[data-id]').forEach(a=>{if(a.dataset.id===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  side.querySelectorAll('details').forEach(d=>{const has=!!d.querySelector(`a[data-id="${CSS.escape(id)}"]`);
   if(has&&!d.open&&navAuto){d.dataset.auto='1';d.dataset.was='auto';d.open=true}
   else if(!has&&d.open&&d.dataset.was==='auto'){d.dataset.auto='1';delete d.dataset.was;d.open=false}});
  const c=$('crumb');
- c.textContent=about?'About':tools?(grp==='FIGS'?`Figures / ${FIGCAT[fig]||''}`:grp==='RECIPES'?'Programming / Code recipes':'Programming / Derivation tools'):`Reference / ${stdOf(cur)}`};
+ c.textContent=home?'':about?'About':tools?(grp==='FIGS'?`Figures / ${FIGCAT[fig]||''}`:grp==='RECIPES'?'Programming / Code recipes':'Programming / Derivation tools'):`Reference / ${stdOf(cur)}`};
 const menuBtn=$('menu'),scrim=$('scrim');
 const closeMenu=()=>{$('side').classList.remove('open');scrim.hidden=true;menuBtn.setAttribute('aria-expanded','false')};
 menuBtn.addEventListener('click',()=>{const o=!$('side').classList.contains('open');$('side').classList.toggle('open',o);scrim.hidden=!o;menuBtn.setAttribute('aria-expanded',String(o));if(o){const a=$('side').querySelector('[aria-current="page"]')||$('side').querySelector('summary');a&&a.focus()}});
 scrim.addEventListener('click',closeMenu);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('side').classList.contains('open')){closeMenu();menuBtn.focus()}});
-$('home').addEventListener('click',e=>{e.preventDefault();location.hash='sdtm'});
+$('home').addEventListener('click',e=>{e.preventDefault();if(location.hash==='#home')open('home');else location.hash='home'});
 // Page tabs for figures and recipes
 let ptab='overview';
 const PTABS=[['overview','Overview'],['input','Input data'],['sas','SAS code'],['r','R code']];
@@ -1884,6 +1891,11 @@ const searchSite=q=>{if(!IDX)buildIdx();const t=q.trim().toLowerCase();if(t.leng
  document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&!e.metaKey&&!e.ctrlKey){e.preventDefault();gq.focus()}});
 }
 const render0=()=>{
+ {const gs=document.querySelector('.gsearch'),m=$('main');if(gs.parentNode!==m)m.insertBefore(gs,m.firstChild)}   // search back to its usual place
+ document.body.classList.toggle('is-home',home);
+ {const g=$('gq');g.dataset.ph=g.dataset.ph||g.placeholder;g.placeholder=home&&window.matchMedia&&matchMedia('(max-width:600px)').matches?'Search variables, tools, figures…':g.dataset.ph}
+ if(home){$('about-link').removeAttribute('aria-current');$('filters').hidden=true;count.textContent='';list.innerHTML='';dom.innerHTML='';
+  $('toolview').innerHTML=homeHtml();$('home-search').appendChild(document.querySelector('.gsearch'));return}
  const std=tools?grp:stdOf(cur);
  stds.querySelectorAll('.std').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===std));
  if(about)$('about-link').setAttribute('aria-current','page');else $('about-link').removeAttribute('aria-current');
@@ -1908,11 +1920,12 @@ const render0=()=>{
  document.querySelectorAll('#core .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===core));
 };
 const render=()=>{render0();navSync()};
-const setDom=id=>{tools=false;about=false;cur=id;try{localStorage.setItem('sdx-dom',id)}catch(e){}render()};
-const setTool=t=>{about=false;if(RECTABS.some(x=>x.id===t)){grp='RECIPES';rec=t;try{localStorage.setItem('sdx-rec',t)}catch(e){}}else if(FIGTABS.some(x=>x.id===t)){grp='FIGS';fig=t;try{localStorage.setItem('sdx-fig',t)}catch(e){}}else{grp='TOOLS';tool=t;try{localStorage.setItem('sdx-tool',t)}catch(e){}}tools=true;render()};
-const setStd=s=>{about=false;if(s==='TOOLS'||s==='FIGS'||s==='RECIPES'){grp=s;tools=true;render();return}let id=null;try{id=localStorage.getItem('sdx-last-'+s)}catch(e){}if(!id||stdOf(id)!==s)id=DOMS.find(d=>d.std===s).id;setDom(id)};
+const setDom=id=>{tools=false;about=false;home=false;cur=id;try{localStorage.setItem('sdx-dom',id)}catch(e){}render()};
+const setTool=t=>{about=false;home=false;if(RECTABS.some(x=>x.id===t)){grp='RECIPES';rec=t;try{localStorage.setItem('sdx-rec',t)}catch(e){}}else if(FIGTABS.some(x=>x.id===t)){grp='FIGS';fig=t;try{localStorage.setItem('sdx-fig',t)}catch(e){}}else{grp='TOOLS';tool=t;try{localStorage.setItem('sdx-tool',t)}catch(e){}}tools=true;render()};
+const setStd=s=>{about=false;home=false;if(s==='TOOLS'||s==='FIGS'||s==='RECIPES'){grp=s;tools=true;render();return}let id=null;try{id=localStorage.getItem('sdx-last-'+s)}catch(e){}if(!id||stdOf(id)!==s)id=DOMS.find(d=>d.std===s).id;setDom(id)};
 const open=v=>{
- if(v==='about'){try{localStorage.setItem('sdx-about-seen','1')}catch(e){}$('about-link').classList.remove('shimmer');about=true;render();window.scrollTo(0,0);return}
+ if(v==='home'){about=false;home=true;render();window.scrollTo(0,0);if(window.matchMedia&&matchMedia('(pointer:fine)').matches)$('gq').focus({preventScroll:true});return}
+ if(v==='about'){home=false;try{localStorage.setItem('sdx-about-seen','1')}catch(e){}$('about-link').classList.remove('shimmer');about=true;render();window.scrollTo(0,0);return}
  const l=v.toLowerCase();if(TOOLTABS.some(x=>x.id===l)||FIGTABS.some(x=>x.id===l)||RECTABS.some(x=>x.id===l)){setTool(l);window.scrollTo(0,0);return}const s=STDS.find(x=>x.id.toLowerCase()===l);if(s){setStd(s.id);window.scrollTo(0,0);return}
  if(DOMS.some(d=>d.id===v)){q.value='';setDom(v);window.scrollTo(0,0);return}
  if(!where[v])return;
@@ -1984,6 +1997,7 @@ buildSide();
 render();
 {const h=location.hash.slice(1);
  if(STATIC&&window.SK_ROUTE)open(window.SK_ROUTE);
+ else if(!h)open('home');
  if(h&&!goStatic(h))open(h)}
 navAuto=true;
 }
