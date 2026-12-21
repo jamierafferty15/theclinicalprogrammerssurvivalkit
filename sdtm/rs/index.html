@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>SDTM Disease Response and Clin Classification (RS) and SUPPRS: variables explained | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="Response assessments such as RECIST target, non-target and overall response, plus clinical classifications, per visit and evaluator.">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/sdtm/rs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="SDTM Disease Response and Clin Classification (RS) and SUPPRS: variables explained | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="Response assessments such as RECIST target, non-target and overall response, plus clinical classifications, per visit and evaluator.">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/sdtm/rs/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS" aria-current="page">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Reference / SDTM</p>
+<div class="dom" id="dom"><h2>Disease Response and Clin Classification (RS) and SUPPRS</h2><p>Response assessments such as RECIST target, non-target and overall response, plus clinical classifications, per visit and evaluator.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="true">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="false">Tools</button><button class="std" data-s="FIGS" aria-pressed="false">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-d="DM" aria-selected="false">DM / SUPPDM</button><button class="tab" role="tab" data-d="DS" aria-selected="false">DS / SUPPDS</button><button class="tab" role="tab" data-d="EX" aria-selected="false">EX / SUPPEX</button><button class="tab" role="tab" data-d="EC" aria-selected="false">EC / SUPPEC</button><button class="tab" role="tab" data-d="AE" aria-selected="false">AE / SUPPAE</button><button class="tab" role="tab" data-d="LB" aria-selected="false">LB / SUPPLB</button><button class="tab" role="tab" data-d="VS" aria-selected="false">VS / SUPPVS</button><button class="tab" role="tab" data-d="IE" aria-selected="false">IE / SUPPIE</button><button class="tab" role="tab" data-d="SV" aria-selected="false">SV</button><button class="tab" role="tab" data-d="SE" aria-selected="false">SE</button><button class="tab" role="tab" data-d="EG" aria-selected="false">EG / SUPPEG</button><button class="tab" role="tab" data-d="QS" aria-selected="false">QS / SUPPQS</button><button class="tab" role="tab" data-d="MH" aria-selected="false">MH / SUPPMH</button><button class="tab" role="tab" data-d="CM" aria-selected="false">CM / SUPPCM</button><button class="tab" role="tab" data-d="PR" aria-selected="false">PR / SUPPPR</button><button class="tab" role="tab" data-d="CO" aria-selected="false">CO</button><button class="tab" role="tab" data-d="DV" aria-selected="false">DV / SUPPDV</button><button class="tab" role="tab" data-d="CE" aria-selected="false">CE / SUPPCE</button><button class="tab" role="tab" data-d="HO" aria-selected="false">HO / SUPPHO</button><button class="tab" role="tab" data-d="PE" aria-selected="false">PE / SUPPPE</button><button class="tab" role="tab" data-d="FA" aria-selected="false">FA / SUPPFA</button><button class="tab" role="tab" data-d="PC" aria-selected="false">PC / SUPPPC</button><button class="tab" role="tab" data-d="PP" aria-selected="false">PP / SUPPPP</button><button class="tab" role="tab" data-d="TU" aria-selected="false">TU / SUPPTU</button><button class="tab" role="tab" data-d="TR" aria-selected="false">TR / SUPPTR</button><button class="tab" role="tab" data-d="RS" aria-selected="true">RS / SUPPRS</button><button class="tab" role="tab" data-d="SU" aria-selected="false">SU / SUPPSU</button><button class="tab" role="tab" data-d="SC" aria-selected="false">SC / SUPPSC</button><button class="tab" role="tab" data-d="DA" aria-selected="false">DA / SUPPDA</button><button class="tab" role="tab" data-d="DD" aria-selected="false">DD / SUPPDD</button><button class="tab" role="tab" data-d="RELREC" aria-selected="false">RELREC</button><button class="tab" role="tab" data-d="TD" aria-selected="false">Trial design</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count">27 of 27 variables · SDTMIG v3.4</p>
+<ul class="list" id="list"><li><details class="row" id="RSSEQ">
+<summary><span class="vn">RSSEQ</span><span class="lab">Sequence Number</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">Makes each RS record unique within a subject.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Keep it stable if SUPPRS or RELREC point at it.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-IDVAR">IDVAR</button></div></div>
+
+</div></details></li><li><details class="row" id="RSLNKGRP">
+<summary><span class="vn">RSLNKGRP</span><span class="lab">Link Group ID</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Links a response assessment to the TR measurements it was based on; matches TRLNKGRP.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="TRLNKGRP">TRLNKGRP <small>(TR)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="RSTESTCD">
+<summary><span class="vn">RSTESTCD</span><span class="lab">Assessment Short Name</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The code for the response assessed, e.g. OVRLRESP (overall response), TRGRESP (target response), NTRGRESP (non-target response).</p>
+<dl class="meta"><div><dt>Role</dt><dd>Topic</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>ONCRTSCD</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>RS also holds clinical classifications such as performance status scores, using other codelists.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSTEST">RSTEST</button><button class="rel in" data-go="RSCAT">RSCAT</button></div></div>
+
+</div></details></li><li><details class="row" id="RSTEST">
+<summary><span class="vn">RSTEST</span><span class="lab">Assessment Name</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The name that goes with RSTESTCD, e.g. 'Overall Response'.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Synonym Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>ONCRTS</code></dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSTESTCD">RSTESTCD</button></div></div>
+
+</div></details></li><li><details class="row" id="RSCAT">
+<summary><span class="vn">RSCAT</span><span class="lab">Category for Assessment</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The criteria used, e.g. 'RECIST 1.1' or 'IRECIST'. For clinical classifications, the instrument.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Grouping Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ONCRSCAT</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Expected, and essential: the same response value means different things under different criteria.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSTESTCD">RSTESTCD</button></div></div>
+
+</div></details></li><li><details class="row" id="RSORRES">
+<summary><span class="vn">RSORRES</span><span class="lab">Result or Finding in Original Units</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The response as recorded, e.g. 'PARTIAL RESPONSE'.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Result Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSSTRESC">RSSTRESC</button></div></div>
+
+</div></details></li><li><details class="row" id="RSSTRESC">
+<summary><span class="vn">RSSTRESC</span><span class="lab">Character Result/Finding in Std Format</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The standardised response, e.g. CR, PR, SD, PD or NE.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Result Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ONCRSR</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Best overall response is usually derived in ADaM (e.g. ADRS), not in RS.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSORRES">RSORRES</button><button class="rel in" data-go="ADRS-AVALC">AVALC <small>(ADRS)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="RSSTRESN">
+<summary><span class="vn">RSSTRESN</span><span class="lab">Numeric Result/Finding in Standard Units</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">A numeric result, mainly for clinical classification scores.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Result Qualifier</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSSTRESC">RSSTRESC</button></div></div>
+
+</div></details></li><li><details class="row" id="RSSTAT">
+<summary><span class="vn">RSSTAT</span><span class="lab">Completion Status</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">NOT DONE when a planned response assessment wasn't done.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>ND</code></dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSREASND">RSREASND</button></div></div>
+
+</div></details></li><li><details class="row" id="RSREASND">
+<summary><span class="vn">RSREASND</span><span class="lab">Reason Not Done</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Why the assessment wasn't done.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSSTAT">RSSTAT</button></div></div>
+
+</div></details></li><li><details class="row" id="RSDRVFL">
+<summary><span class="vn">RSDRVFL</span><span class="lab">Derived Flag</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Y when the sponsor derived the response rather than collecting it.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>NY</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Collected responses (e.g. investigator-reported) leave it null.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVAL">RSEVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="RSEVAL">
+<summary><span class="vn">RSEVAL</span><span class="lab">Evaluator</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Who made the assessment, e.g. INVESTIGATOR or INDEPENDENT ASSESSOR.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>EVAL</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Investigator and central assessments are separate records.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVALID">RSEVALID</button><button class="rel in" data-go="RSACPTFL">RSACPTFL</button></div></div>
+
+</div></details></li><li><details class="row" id="RSEVALID">
+<summary><span class="vn">RSEVALID</span><span class="lab">Evaluator Identifier</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Distinguishes multiple evaluators with the same role.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>MEDEVAL</code></dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVAL">RSEVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="RSACPTFL">
+<summary><span class="vn">RSACPTFL</span><span class="lab">Accepted Record Flag</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">With several readers, marks the accepted (e.g. adjudicated) response.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>NY</code></dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVALID">RSEVALID</button></div></div>
+
+</div></details></li><li><details class="row" id="RSLOBXFL">
+<summary><span class="vn">RSLOBXFL</span><span class="lab">Last Observation Before Exposure Flag</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Marks the last assessment before first dose.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>NY</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Mainly relevant for clinical classifications such as performance status.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFXSTDTC">RFXSTDTC <small>(DM)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="RSDTC">
+<summary><span class="vn">RSDTC</span><span class="lab">Date/Time of Assessment</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">When the response was assessed.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>For imaging-based response, often the date of the last scan in the assessment.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSDY">RSDY</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="RSDY">
+<summary><span class="vn">RSDY</span><span class="lab">Study Day of Assessment</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">Study day of RSDTC.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>No day 0.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSDTC">RSDTC</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="RSEVLINT">
+<summary><span class="vn">RSEVLINT</span><span class="lab">Evaluation Interval</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The period the assessment covers, as an ISO 8601 duration, mainly for clinical classifications.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVINTX">RSEVINTX</button></div></div>
+
+</div></details></li><li><details class="row" id="RSEVINTX">
+<summary><span class="vn">RSEVINTX</span><span class="lab">Evaluation Interval Text</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The evaluation period in words, when it can't be written in ISO 8601.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RSEVLINT">RSEVLINT</button></div></div>
+
+</div></details></li><li class="grp"><b>SUPPRS</b>Supplemental qualifiers: one row per extra value, linked back to a RS row</li><li><details class="row" id="SUPPRS-RDOMAIN">
+<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The domain the extra information belongs to. In SUPPRS that's always RS.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>DOMAIN</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>SUPPRS also carries STUDYID and USUBJID, both Required, matching the parent RS row.</li><li>There's no DOMAIN variable in a SUPP dataset; RDOMAIN does that job.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPRS-IDVARVAL">IDVARVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPRS-IDVAR">
+<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The name of the RS variable that identifies the parent row, usually RSSEQ.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Holds the variable name as text, e.g. 'RSSEQ', not its value.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="RSSEQ">RSSEQ</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPRS-IDVARVAL">
+<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The value of IDVAR on the parent row, e.g. '3' for RSSEQ = 3.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Character, even when it holds a number. In SAS, use strip(put(rsseq,best.)) to avoid leading spaces that break the merge back.</li><li>Every value must match a real RS row. Re-sequencing RS after building SUPPRS is the usual cause of orphan records.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-IDVAR">IDVAR</button><button class="rel in" data-go="RSSEQ">RSSEQ</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPRS-QNAM">
+<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The short name of the extra variable, i.e. the column name it would have had if RS had a standard slot for it.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Topic</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Maximum 8 characters, can't start with a number, letters, digits and underscores only.</li><li>Only for genuinely non-standard information. Check the RS variables in SDTMIG v3.4 first; many items have a standard home now.</li><li>Text over 200 characters keeps the first 200 in the parent variable; the rest goes here with QNAMs formed by adding 1, 2 and so on to the parent variable name.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPRS-QVAL">QVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPRS-QLABEL">
+<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The readable label for QNAM.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Synonym Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Maximum 40 characters.</li><li>One QNAM, one QLABEL, consistently across the whole dataset.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-QNAM">QNAM</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPRS-QVAL">
+<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The value of the extra variable for that RS record.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Result Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Always character, up to 200 characters.</li><li>No row without a value. If QVAL would be blank, leave the record out.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-QNAM">QNAM</button><button class="rel in" data-go="SUPPRS-QORIG">QORIG</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPRS-QORIG">
+<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Where the value came from: collected, derived, assigned and so on.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Should agree with the origin you give for that QNAM in define.xml.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPRS-QVAL">QVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPRS-QEVAL">
+<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>EVAL</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Null for objective values such as data copied straight from the CRF.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPRS-QORIG">QORIG</button></div></div>
+
+</div></details></li></ul>
+<div id="toolview"></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="RS";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

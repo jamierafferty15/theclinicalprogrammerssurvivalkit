@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>Kaplan–Meier plot in SAS and R | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="The standard picture of time-to-event data: the probability of not yet having the event over time, by treatment, with the number still at risk underneath.">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/figures/kaplan-meier/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="Kaplan–Meier plot in SAS and R | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="The standard picture of time-to-event data: the probability of not yet having the event over time, by treatment, with the number still at risk underneath.">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/figures/kaplan-meier/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier" aria-current="page">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Figures / Efficacy</p>
+<div class="dom" id="dom"><h2>Kaplan–Meier plot</h2><p>The standard picture of time-to-event data: the probability of not yet having the event over time, by treatment, with the number still at risk underneath.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="false">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="false">Tools</button><button class="std" data-s="FIGS" aria-pressed="true">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-tool="kaplan-meier" aria-selected="true">Kaplan–Meier plot</button><button class="tab" role="tab" data-tool="mean-over-time" aria-selected="false">Mean over time</button><button class="tab" role="tab" data-tool="waterfall" aria-selected="false">Waterfall plot</button><button class="tab" role="tab" data-tool="spider-plot" aria-selected="false">Spider plot</button><button class="tab" role="tab" data-tool="forest-plot" aria-selected="false">Forest plot</button><button class="tab" role="tab" data-tool="edish" aria-selected="false">eDISH plot</button><button class="tab" role="tab" data-tool="ae-dot-plot" aria-selected="false">AE dot plot</button><button class="tab" role="tab" data-tool="swimmer-plot" aria-selected="false">Swimmer plot</button><button class="tab" role="tab" data-tool="box-plot" aria-selected="false">Box plot by visit</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core" hidden="">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count"></p>
+<ul class="list" id="list"></ul>
+<div id="toolview"><div class="ptabs" role="tablist" aria-label="Page sections"><button class="ptab" role="tab" type="button" data-ptab="overview" aria-selected="true">Overview</button><button class="ptab" role="tab" type="button" data-ptab="input" aria-selected="false">Input data</button><button class="ptab" role="tab" type="button" data-ptab="sas" aria-selected="false">SAS code</button><button class="ptab" role="tab" type="button" data-ptab="r" aria-selected="false">R code</button></div><section class="calc figpage" id="pg-kaplan-meier"><div class="figwrap"><svg class="fig" viewBox="0 0 660 382" role="img" aria-label="Kaplan-Meier plot of overall survival for two treatment arms, with hazard ratio, log-rank p-value and a number at risk table"><line x1="124" x2="640" y1="264" y2="264" stroke="var(--line)"></line><text x="116" y="268" text-anchor="end" class="ax">0.0</text><line x1="124" x2="640" y1="214" y2="214" stroke="var(--line)"></line><text x="116" y="218" text-anchor="end" class="ax">0.2</text><line x1="124" x2="640" y1="164" y2="164" stroke="var(--line)"></line><text x="116" y="168" text-anchor="end" class="ax">0.4</text><line x1="124" x2="640" y1="114" y2="114" stroke="var(--line)"></line><text x="116" y="118" text-anchor="end" class="ax">0.6</text><line x1="124" x2="640" y1="63.999999999999986" y2="63.999999999999986" stroke="var(--line)"></line><text x="116" y="67.99999999999999" text-anchor="end" class="ax">0.8</text><line x1="124" x2="640" y1="14" y2="14" stroke="var(--line)"></line><text x="116" y="18" text-anchor="end" class="ax">1.0</text><text x="124" y="282" text-anchor="middle" class="ax">0</text><text x="188.5" y="282" text-anchor="middle" class="ax">3</text><text x="253" y="282" text-anchor="middle" class="ax">6</text><text x="317.5" y="282" text-anchor="middle" class="ax">9</text><text x="382" y="282" text-anchor="middle" class="ax">12</text><text x="446.5" y="282" text-anchor="middle" class="ax">15</text><text x="511" y="282" text-anchor="middle" class="ax">18</text><text x="575.5" y="282" text-anchor="middle" class="ax">21</text><text x="640" y="282" text-anchor="middle" class="ax">24</text><text x="382" y="302" text-anchor="middle" class="ax">Time (months)</text><text transform="translate(78,139) rotate(-90)" text-anchor="middle" class="ax">Probability of survival</text><line x1="382" x2="382" y1="14" y2="264" stroke="var(--soft)" stroke-dasharray="3 4"></line><path d="M124,14H128.2381930184805V18.16666666666668H128.94455852156057V22.333333333333332H140.95277207392198V26.648809523809533H142.36550308008214V30.964285714285737H146.60369609856264V35.27976190476191H148.0164271047228V39.595238095238116H160.02464065708418V43.91071428571432H160.73100616016427V48.226190476190524H164.96919917864477V52.6297376093295H172.73921971252565V57.03328474246848H186.16016427104722V61.43683187560746H186.86652977412732V65.84037900874641H187.57289527720738V74.64747327502434H189.69199178644766V79.05102040816332H203.8193018480493V83.45456754130231H217.24024640657086V87.85811467444128H220.06570841889118V92.26166180758027H224.30390143737165V96.66520894071924H230.6611909650924V101.0687560738582H231.3675564681725V105.47230320699714H236.31211498973306V109.87585034013613H249.73305954825463V114.27939747327511H257.5030800821355V118.68294460641408H270.217659137577V123.08649173955304H273.0431211498973V127.49003887269201H275.1622176591376V131.89358600583097H291.40862422997947V136.29713313896997H294.2340862422998V140.7006802721089H297.0595482546201V145.10422740524788H299.17864476386035V149.50777453838685H299.8850102669404V153.91132167152583H304.1232032854209V158.31486880466477H333.7905544147844V162.71841593780374H338.02874743326487V167.1219630709427H354.2751540041068V171.73520292470732H367.6960985626283V176.348442778472H370.5215605749487V180.9616826322366H388.1806981519507V185.57492248600127H393.83162217659134V190.18816233976585H410.0780287474333V195.86599600593772H456.6981519507187V201.54382967210958H461.64271047227925V207.22166333828145H483.54004106776176V214.31895542099625H495.5482546201232V222.59912951749686H588.0821355236139V243.29956475874843H633.9958932238194V264H633.9958932238194" fill="none" stroke="var(--pbo)" stroke-width="2"></path><path d="M129.65092402464066,18.333333333333332v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M133.88911704312116,18.333333333333332v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M163.55646817248459,44.226190476190524v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M344.3860369609856,163.1219630709427v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M393.83162217659134,186.18816233976585v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M395.95071868583165,186.18816233976585v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M401.6016427104723,186.18816233976585v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M476.476386036961,203.22166333828145v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M480.0082135523614,203.22166333828145v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M493.42915811088295,210.31895542099625v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M509.6755646817249,218.59912951749686v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M561.2402464065708,218.59912951749686v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M566.8911704312115,218.59912951749686v8" stroke="var(--pbo)" stroke-width="1.5"></path><path d="M124,14H126.11909650924025V18.16666666666668H129.65092402464066V22.333333333333332H160.02464065708418V26.648809523809533H161.43737166324436V30.964285714285737H167.08829568788502V35.27976190476191H167.7946611909651V43.91071428571429H189.69199178644766V48.31249999999999H198.87474332648873V52.71428571428573H199.5811088295688V57.11607142857146H220.06570841889118V61.517857142857196H225.71663244353184V65.9196428571429H239.1375770020534V70.32142857142864H256.0903490759754V74.72321428571433H266.6858316221766V79.12500000000007H318.95687885010267V83.63414634146348H325.3141683778234V88.14329268292688H366.2833675564682V92.65243902439029H368.4024640657084V97.1615853658537H369.10882956878845V101.67073170731709H373.347022587269V106.1798780487805H403.0143737166324V111.2708497246263H441.864476386037V117.63456431943352H446.1026694045175V123.99827891424074H460.9363449691992V130.36199350904798H487.0718685831622V136.72570810385523H488.48459958932233V143.08942269866247H506.85010266940446V149.4531372934697H534.3983572895277V156.1911880409127H548.5256673511294V163.89181746656178H580.3121149897331V172.99256133323797H640V195.74442099992848H640" fill="none" stroke="var(--drug)" stroke-width="2"></path><path d="M142.36550308008214,18.333333333333332v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M152.96098562628336,18.333333333333332v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M181.21560574948666,39.91071428571429v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M269.51129363449695,75.12500000000007v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M393.83162217659134,102.1798780487805v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M395.2443531827515,102.1798780487805v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M398.0698151950719,102.1798780487805v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M400.18891170431215,102.1798780487805v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M423.49897330595485,107.2708497246263v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M424.911704312115,107.2708497246263v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M427.73716632443535,107.2708497246263v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M429.85626283367554,107.2708497246263v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M433.388090349076,107.2708497246263v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M439.7453798767967,107.2708497246263v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M530.1601642710473,145.4531372934697v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M542.1683778234086,152.1911880409127v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M543.5811088295688,152.1911880409127v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M549.2320328542095,159.89181746656178v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M572.5420944558522,159.89181746656178v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M612.0985626283368,168.99256133323797v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M614.2176591375769,168.99256133323797v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M619.8685831622176,168.99256133323797v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M624.1067761806981,168.99256133323797v8" stroke="var(--drug)" stroke-width="1.5"></path><path d="M631.8767967145791,168.99256133323797v8" stroke="var(--drug)" stroke-width="1.5"></path><line x1="490" x2="510" y1="28" y2="28" stroke="var(--pbo)" stroke-width="2.5"></line><text x="516" y="32" class="lg">Placebo</text><line x1="490" x2="510" y1="48" y2="48" stroke="var(--drug)" stroke-width="2.5"></line><text x="516" y="52" class="lg">Drug A 10 mg</text><rect x="134" y="206" width="230" height="48" rx="6" fill="var(--bg)" stroke="var(--line)"></rect><text x="144" y="225" class="lg">HR 0.42 (95% CI 0.27, 0.67)</text><text x="144" y="244" class="lg">Log-rank p = 0.0002</text><text x="8" y="330" class="lg b">Number at risk</text><text x="8" y="350" class="lg" style="fill:var(--pbo)">Placebo</text><text x="124" y="350" text-anchor="middle" class="lg">60</text><text x="188.5" y="350" text-anchor="middle" class="lg">43</text><text x="253" y="350" text-anchor="middle" class="lg">34</text><text x="317.5" y="350" text-anchor="middle" class="lg">24</text><text x="382" y="350" text-anchor="middle" class="lg">18</text><text x="446.5" y="350" text-anchor="middle" class="lg">12</text><text x="511" y="350" text-anchor="middle" class="lg">4</text><text x="575.5" y="350" text-anchor="middle" class="lg">2</text><text x="640" y="350" text-anchor="middle" class="lg">0</text><text x="8" y="368" class="lg" style="fill:var(--drug)">Drug A 10 mg</text><text x="124" y="368" text-anchor="middle" class="lg">60</text><text x="188.5" y="368" text-anchor="middle" class="lg">50</text><text x="253" y="368" text-anchor="middle" class="lg">44</text><text x="317.5" y="368" text-anchor="middle" class="lg">41</text><text x="382" y="368" text-anchor="middle" class="lg">35</text><text x="446.5" y="368" text-anchor="middle" class="lg">22</text><text x="511" y="368" text-anchor="middle" class="lg">18</text><text x="575.5" y="368" text-anchor="middle" class="lg">11</text><text x="640" y="368" text-anchor="middle" class="lg">5</text></svg></div>
+<p class="sample">Made-up data, drawn in your browser. Your output will look similar but follow your own style guide.</p>
+<label class="chk"><input type="checkbox" id="km-ci"> Show 95% confidence bands</label>
+<h4 class="sas-h">Summary under the plot</h4><div class="tscroll"><table class="sdy mini"><thead><tr><th></th><th>n</th><th>Events</th><th>Median, months (95% CI)</th><th>12-month rate (95% CI)</th></tr></thead><tbody><tr><td>Placebo</td><td>60</td><td>47</td><td>7.9 (5.0, 10.7)</td><td>33% (21%, 45%)</td></tr><tr><td>Drug A 10 mg</td><td>60</td><td>32</td><td>17.0 (11.6, 24.8)</td><td>63% (49%, 74%)</td></tr></tbody></table></div><p class="sample">Hazard ratio Drug A vs placebo from a Cox model (Efron ties): 0.42 (95% CI 0.27, 0.67). Log-rank chi-square 14.15, p = 0.0002. NE = not estimable.</p>
+<h4 class="sas-h">Watch out for</h4><ul class="tips"><li>CNSR is 0 for an event, which is the opposite of what survival functions expect. In SAS, list the censoring values in <code>cnsr(1)</code>. In R, use <code>CNSR == 0</code> as the event.</li><li>AVAL is usually in days. Convert it before plotting (÷ 30.4375 for months, ÷ 7 for weeks) and label the axis to match.</li><li>The number at risk should use the same time points as the axis ticks, so the columns line up.</li><li>ADTTE holds several endpoints, so always filter on PARAMCD and the analysis population.</li><li>Plot the treatment arms in the same order and colours as your other outputs. Ordering by TRTPN keeps them consistent.</li><li>SAS and R use different defaults. LIFETEST gives log-log confidence limits and PHREG uses Breslow ties, while R uses log limits and Efron ties. Set <code>conf.type = "log-log"</code> in R and <code>ties=efron</code> in SAS so the two match.</li><li>For PFS, the same code works with a different PARAMCD. What counts as an event (progression or death) and how missed scans or new anti-cancer therapy are censored come from the SAP, and are set in ADTTE, not in the plot program.</li><li>Keep the HR direction clear. Here it’s Drug A vs placebo, so below 1 favours Drug A. Check which arm the model uses as the reference.</li></ul></section><section class="calc pagevars"><h4 class="sas-h">Related variables</h4><p class="vgh">ADaM</p><div class="vchips"><a class="vchip" href="/adam/adtte/#ADTTE-AVAL" data-go="ADTTE-AVAL" title="ADTTE">AVAL<small>ADTTE</small></a><a class="vchip" href="/adam/adtte/#ADTTE-CNSR" data-go="ADTTE-CNSR" title="ADTTE">CNSR<small>ADTTE</small></a></div></section><div data-prerendered-tab="input" hidden=""><section class="calc figpage" id="pg-kaplan-meier"><h4 class="sas-h">The ADaM input</h4><p>One record per subject for the chosen parameter in <a href="/adam/adtte/#ADTTE-PARAMCD" data-go="ADTTE-PARAMCD"><code>ADTTE</code></a>: <a href="/adam/adtte/#ADTTE-AVAL" data-go="ADTTE-AVAL"><code>AVAL</code></a> (time to event or censoring, usually in days), <a href="/adam/adtte/#ADTTE-CNSR" data-go="ADTTE-CNSR"><code>CNSR</code></a> (0 = event, 1 or more = censored) and <a href="/adam/adtte/#ADTTE-TRTP" data-go="ADTTE-TRTP"><code>TRTP</code></a>, with a population flag such as <a href="/adam/adsl/#ADSL-ITTFL" data-go="ADSL-ITTFL"><code>ITTFL</code></a>.</p><div class="tscroll"><table class="sdy mini"><thead><tr><th>USUBJID</th><th>TRTP</th><th>PARAMCD</th><th>AVAL</th><th>CNSR</th></tr></thead><tbody><tr><td>STUDY01-001</td><td>Placebo</td><td>OS</td><td>93</td><td>0</td></tr><tr><td>STUDY01-014</td><td>Placebo</td><td>OS</td><td>24</td><td>0</td></tr><tr><td>STUDY01-027</td><td>Placebo</td><td>OS</td><td>136</td><td>0</td></tr><tr><td>STUDY01-040</td><td>Placebo</td><td>OS</td><td>8</td><td>1</td></tr><tr><td>STUDY01-053</td><td>Placebo</td><td>OS</td><td>159</td><td>0</td></tr><tr><td>STUDY01-066</td><td>Drug A 10 mg</td><td>OS</td><td>276</td><td>0</td></tr></tbody></table></div></section></div><div data-prerendered-tab="sas" hidden=""><section class="calc figpage" id="pg-kaplan-meier"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code>/* Kaplan-Meier plot with HR, log-rank p-value and number at risk */
+data adtte_os;
+  set adtte;
+  where paramcd = 'OS' and ittfl = 'Y';
+  avalm = aval / 30.4375;   /* days to months */
+  drug = (trtpn = 2);       /* 1 = Drug A, 0 = placebo, for the Cox model */
+run;
+
+/* Arm labels, in the order you want them plotted */
+proc format;
+  value trt 1 = 'Placebo'
+            2 = 'Drug A 10 mg';
+run;
+
+/* 1. KM estimates, medians, log-rank test and 12-month rates */
+ods graphics on;
+ods output survivalplot = kmdata quartiles = medians homtests = tests;
+proc lifetest data=adtte_os plots=survival(atrisk=0 to 24 by 3 cl)
+              timelist=12 reduceout outsurv=landmark;   /* log-log CIs by default */
+  time avalm * cnsr(1);     /* list every CNSR value that means censored */
+  strata trtpn;
+  format trtpn trt.;
+  label avalm = 'Time (months)' trtpn = 'Treatment';
+run;
+
+/* 2. Hazard ratio from a Cox model (Efron ties, to match R) */
+ods output parameterestimates = hr;
+proc phreg data=adtte_os;
+  model avalm * cnsr(1) = drug / ties=efron risklimits;
+run;
+
+/* 3. Text for the statistics box */
+data _null_;
+  set hr;
+  call symputx('hrtext', 'HR ' || strip(put(hazardratio, 5.2)) || ' (95% CI '
+               || strip(put(hrlowercl, 5.2)) || ', ' || strip(put(hruppercl, 5.2)) || ')');
+run;
+
+data _null_;
+  set tests;
+  where test = 'Log-Rank';
+  call symputx('ptext', 'Log-rank p = ' || strip(put(probchisq, pvalue6.4)));
+run;
+
+/* 4. The plot */
+/* Fixed arm colours, the same in every figure: placebo blue, Drug A red */
+data attrmap;
+  length id $3 value $20 linecolor markercolor fillcolor textcolor $8;
+  id = 'trt';
+  value = 'Placebo';
+  linecolor = 'cx3b5bdb'; markercolor = linecolor; fillcolor = linecolor; textcolor = linecolor;
+  output;
+  value = 'Drug A 10 mg';
+  linecolor = 'cxc92a2a'; markercolor = linecolor; fillcolor = linecolor; textcolor = linecolor;
+  output;
+run;
+
+proc sgplot data=kmdata dattrmap=attrmap noborder;
+  band x=time lower=sdf_lcl upper=sdf_ucl / group=stratum attrid=trt type=step transparency=0.85;  /* optional */
+  step x=time y=survival / group=stratum attrid=trt name='km';
+  scatter x=time y=censored / group=stratum attrid=trt markerattrs=(symbol=plus);
+  refline 12 / axis=x lineattrs=(pattern=shortdash);    /* 12-month landmark */
+  inset "&amp;hrtext" "&amp;ptext" / position=bottomleft border;
+  xaxistable atrisk / x=tatrisk class=stratum colorgroup=stratum attrid=trt
+                      location=outside valueattrs=(size=8) title='Number at risk';
+  xaxis values=(0 to 24 by 3) label='Time (months)';
+  yaxis values=(0 to 1 by 0.2) label='Probability of survival';
+  keylegend 'km' / location=inside position=topright across=1 title='';
+run;
+
+/* 5. Median (95% CI) and 12-month rate (95% CI) for the summary table */
+proc print data=medians noobs;
+  where percent = 50;
+  var trtpn estimate lowerlimit upperlimit;
+run;
+
+proc print data=landmark noobs;   /* SURVIVAL, SDF_LCL and SDF_UCL at 12 months */
+run;</code></pre></div></div></section></div><div data-prerendered-tab="r" hidden=""><section class="calc figpage" id="pg-kaplan-meier"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code># Kaplan-Meier plot with HR, log-rank p-value and number at risk
+library(dplyr)
+library(survival)
+library(ggsurvfit)
+
+adtte_os &lt;- adtte %&gt;%
+  filter(PARAMCD == "OS", ITTFL == "Y") %&gt;%
+  mutate(
+    AVALM = AVAL / 30.4375,                 # days to months
+    TRTP = reorder(factor(TRTP), TRTPN)     # placebo first = reference arm
+  )
+
+arm_colours &lt;- c("Placebo" = "#3b5bdb", "Drug A 10 mg" = "#c92a2a")   # same in every figure
+
+# log-log confidence limits, to match SAS PROC LIFETEST
+fit &lt;- survfit2(Surv(AVALM, CNSR == 0) ~ TRTP, data = adtte_os, conf.type = "log-log")
+
+# Hazard ratio (Efron ties by default) and log-rank test
+cox &lt;- summary(coxph(Surv(AVALM, CNSR == 0) ~ TRTP, data = adtte_os))$conf.int
+lr &lt;- survdiff(Surv(AVALM, CNSR == 0) ~ TRTP, data = adtte_os)
+p &lt;- pchisq(lr$chisq, df = length(lr$n) - 1, lower.tail = FALSE)
+
+stats_text &lt;- sprintf(
+  "HR %.2f (95%% CI %.2f, %.2f)\nLog-rank p = %s",
+  cox[1, "exp(coef)"], cox[1, "lower .95"], cox[1, "upper .95"],
+  if (p &lt; 0.0001) "&lt; 0.0001" else sprintf("%.4f", p)
+)
+
+fit %&gt;%
+  ggsurvfit() +
+  add_confidence_interval() +                      # optional bands
+  add_censor_mark() +
+  add_risktable(risktable_stats = "n.risk") +
+  geom_vline(xintercept = 12, linetype = "dashed", colour = "grey50") +   # 12-month landmark
+  annotate("label", x = 0.5, y = 0.08, label = stats_text, hjust = 0, size = 3.5) +
+  scale_x_continuous(breaks = seq(0, 24, by = 3)) +
+  scale_y_continuous(limits = c(0, 1)) +
+  scale_colour_manual(values = arm_colours) +
+  scale_fill_manual(values = arm_colours) +
+  labs(x = "Time (months)", y = "Probability of survival")
+
+# Median (95% CI) and 12-month rate (95% CI) for the summary table
+summary(fit)$table[, c("records", "events", "median", "0.95LCL", "0.95UCL")]
+summary(fit, times = 12)[c("strata", "surv", "lower", "upper")]</code></pre></div></div></section></div></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="kaplan-meier";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>Date imputation, with SAS and R code | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="How a partial date becomes a full analysis date in ADaM, such as ASTDT or AENDT, along with its imputation flag.">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/tools/date-imputation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="Date imputation, with SAS and R code | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="How a partial date becomes a full analysis date in ADaM, such as ASTDT or AENDT, along with its imputation flag.">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/tools/date-imputation/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation" aria-current="page">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Programming / Derivation tools</p>
+<div class="dom" id="dom"><h2>Date imputation</h2><p>How a partial date becomes a full analysis date in ADaM, such as ASTDT or AENDT, along with its imputation flag.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="false">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="true">Tools</button><button class="std" data-s="FIGS" aria-pressed="false">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-tool="study-day" aria-selected="false">Study day calculator</button><button class="tab" role="tab" data-tool="iso-8601" aria-selected="false">ISO 8601 converter</button><button class="tab" role="tab" data-tool="date-imputation" aria-selected="true">Date imputation</button><button class="tab" role="tab" data-tool="visit-windows" aria-selected="false">Visit windowing</button><button class="tab" role="tab" data-tool="age" aria-selected="false">Age calculator</button><button class="tab" role="tab" data-tool="vitals-ecg" aria-selected="false">Vitals and ECG</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core" hidden="">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count"></p>
+<ul class="list" id="list"></ul>
+<div id="toolview"><div class="ptabs" role="tablist" aria-label="Page sections"><button class="ptab" role="tab" type="button" data-ptab="overview" aria-selected="true">Calculator</button><button class="ptab" role="tab" type="button" data-ptab="sas" aria-selected="false">SAS code</button><button class="ptab" role="tab" type="button" data-ptab="r" aria-selected="false">R code</button></div><section class="calc" id="pg-date-imputation">
+<div class="chips" role="group" aria-label="Which date"><button class="chip" type="button" data-impkind="start" aria-pressed="true">Start date (ASTDT)</button><button class="chip" type="button" data-impkind="end" aria-pressed="false">End date (AENDT)</button></div>
+<label class="fld"><span>Date as collected (AESTDTC)</span><input data-imp="dtc" value="2026-03" autocomplete="off" spellcheck="false" placeholder="e.g. 2026-03 or 2026"></label>
+<label class="fld"><span>First dose date (TRTSDT)</span><input data-imp="ref" value="2026-03-10" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 2026-03-10"></label>
+<label class="chk"><input type="checkbox" data-impchk="useRef" checked=""> If the date could be the same month (or year) as first dose, don’t impute it to before first dose</label>
+<div class="result" aria-live="polite"><div class="rbody"><span class="rlab">ASTDT (imputed date)</span><code class="big" id="imp-out">2026-03-10</code><span class="read" id="imp-read">= 10 Mar 2026</span></div><button class="copy inline" type="button" data-copy="imp-out">Copy</button></div>
+<div class="result" aria-live="polite"><div class="rbody"><span class="rlab">ASTDTF (imputation flag)</span><code class="big" id="imp-flag">D</code></div></div>
+<p class="msg" id="imp-why">The date could be on or after first dose (10 Mar 2026), which is in the same month. The 1st would put it before treatment started, so the first dose date is used instead. ASTDTF = D because only the day was imputed.</p>
+<div class="chips ex"><button class="chip" type="button" data-impex="0">Month before first dose</button><button class="chip" type="button" data-impex="1">Same month as first dose</button><button class="chip" type="button" data-impex="2">Month after first dose</button><button class="chip" type="button" data-impex="3">Year only</button><button class="chip" type="button" data-impex="4">Same year as first dose</button><button class="chip" type="button" data-impex="5">End: month and year</button><button class="chip" type="button" data-impex="6">End: year only</button><button class="chip" type="button" data-impex="7">Unknown month, known day</button><button class="chip" type="button" data-impex="8">Unknown year</button><button class="chip" type="button" data-impex="9">Complete date</button></div>
+<p class="sample">These are common conventions, not CDISC rules. Your SAP sets the imputation rules for each study. In SDTM, AESTDTC always stays as collected. Imputed dates only go in ADaM, with the flag showing what was imputed: D for day, M for month and day, Y for year, month and day.</p>
+
+</section><section class="calc pagevars"><h4 class="sas-h">Related variables</h4><p class="vgh">ADaM</p><div class="vchips"><a class="vchip" href="/adam/adex/#ADEX-ADT" data-go="ADEX-ADT" title="ADEX">ADT<small>ADEX</small></a><a class="vchip" href="/adam/adex/#ADEX-ADTF" data-go="ADEX-ADTF" title="ADEX">ADTF<small>ADEX</small></a><a class="vchip" href="/adam/adex/#ADEX-ASTDT" data-go="ADEX-ASTDT" title="ADEX">ASTDT<small>ADEX</small></a><a class="vchip" href="/adam/adex/#ADEX-AENDT" data-go="ADEX-AENDT" title="ADEX">AENDT<small>ADEX</small></a><a class="vchip" href="/adam/adae/#ADAE-ASTDT" data-go="ADAE-ASTDT" title="ADAE">ASTDT<small>ADAE</small></a><a class="vchip" href="/adam/adae/#ADAE-ASTDTF" data-go="ADAE-ASTDTF" title="ADAE">ASTDTF<small>ADAE</small></a><a class="vchip" href="/adam/adae/#ADAE-AENDT" data-go="ADAE-AENDT" title="ADAE">AENDT<small>ADAE</small></a><a class="vchip" href="/adam/adcm/#ADCM-ASTDT" data-go="ADCM-ASTDT" title="ADCM">ASTDT<small>ADCM</small></a><a class="vchip" href="/adam/adcm/#ADCM-ASTDTF" data-go="ADCM-ASTDTF" title="ADCM">ASTDTF<small>ADCM</small></a><a class="vchip" href="/adam/adcm/#ADCM-AENDT" data-go="ADCM-AENDT" title="ADCM">AENDT<small>ADCM</small></a><a class="vchip" href="/adam/adcm/#ADCM-AENDTF" data-go="ADCM-AENDTF" title="ADCM">AENDTF<small>ADCM</small></a><a class="vchip" href="/adam/admh/#ADMH-ASTDT" data-go="ADMH-ASTDT" title="ADMH">ASTDT<small>ADMH</small></a><a class="vchip" href="/adam/admh/#ADMH-ASTDTF" data-go="ADMH-ASTDTF" title="ADMH">ASTDTF<small>ADMH</small></a><a class="vchip" href="/adam/admh/#ADMH-AENDT" data-go="ADMH-AENDT" title="ADMH">AENDT<small>ADMH</small></a><a class="vchip" href="/adam/adlb/#ADLB-ADT" data-go="ADLB-ADT" title="ADLB">ADT<small>ADLB</small></a><a class="vchip" href="/adam/adlb/#ADLB-ADTF" data-go="ADLB-ADTF" title="ADLB">ADTF<small>ADLB</small></a><a class="vchip" href="/adam/advs/#ADVS-ADT" data-go="ADVS-ADT" title="ADVS">ADT<small>ADVS</small></a><a class="vchip" href="/adam/advs/#ADVS-ADTF" data-go="ADVS-ADTF" title="ADVS">ADTF<small>ADVS</small></a><a class="vchip" href="/adam/adeg/#ADEG-ADT" data-go="ADEG-ADT" title="ADEG">ADT<small>ADEG</small></a><a class="vchip" href="/adam/adeg/#ADEG-ADTF" data-go="ADEG-ADTF" title="ADEG">ADTF<small>ADEG</small></a><a class="vchip" href="/adam/adqs/#ADQS-ADT" data-go="ADQS-ADT" title="ADQS">ADT<small>ADQS</small></a><a class="vchip" href="/adam/adqs/#ADQS-ADTF" data-go="ADQS-ADTF" title="ADQS">ADTF<small>ADQS</small></a><a class="vchip" href="/adam/adpp/#ADPP-ADT" data-go="ADPP-ADT" title="ADPP">ADT<small>ADPP</small></a><a class="vchip" href="/adam/adpp/#ADPP-ADTF" data-go="ADPP-ADTF" title="ADPP">ADTF<small>ADPP</small></a><a class="vchip" href="/adam/adrs/#ADRS-ADTF" data-go="ADRS-ADTF" title="ADRS">ADTF<small>ADRS</small></a><a class="vchip" href="/adam/adrs/#ADRS-ADT" data-go="ADRS-ADT" title="ADRS">ADT<small>ADRS</small></a><a class="vchip" href="/adam/adtte/#ADTTE-ADT" data-go="ADTTE-ADT" title="ADTTE">ADT<small>ADTTE</small></a></div></section><div data-prerendered-tab="sas" hidden=""><section class="calc" id="pg-date-imputation-code"><h4 class="sas-h">Start date (ASTDT)</h4><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code>/* ASTDT from a partial AESTDTC                          */
+/* Missing day -&gt; 1st, missing month and day -&gt; 1 January */
+data adae1 (drop=startdtc);
+  length startdtc $10;
+  set adae;
+  startdtc = substr(aestdtc, 1, 10);
+  if substr(startdtc, 1, 1) eq '-' then startdtc = '';  /* year unknown */
+  if index(startdtc, '--') then startdtc = substr(startdtc, 1, 4);  /* month unknown */
+  if length(startdtc) eq 10 then astdt = input(startdtc, yymmdd10.);
+  else if length(startdtc) eq 7 then do;
+    astdt = input(cats(startdtc, '-01'), yymmdd10.);
+    astdtf = 'D';
+  end;
+  else if length(startdtc) eq 4 then do;
+    astdt = mdy(1, 1, input(startdtc, 4.));
+    astdtf = 'M';
+  end;
+  /* Same month (or year) as first dose: use the first dose date */
+  if astdtf eq 'D' and put(astdt, yymmn6.) eq put(trtsdt, yymmn6.)
+     and astdt lt trtsdt then astdt = trtsdt;
+  if astdtf eq 'M' and year(astdt) eq year(trtsdt)
+     and astdt lt trtsdt then astdt = trtsdt;
+  format astdt date9.;
+run;</code></pre></div></div><h4 class="sas-h">End date (AENDT)</h4><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code>/* AENDT from a partial AEENDTC (follows the ASTDT step)                 */
+/* Missing day -&gt; last day of the month, missing month and day -&gt; 31 Dec */
+data adae2 (drop=enddtc);
+  length enddtc $10;
+  set adae1;
+  enddtc = substr(aeendtc, 1, 10);
+  if substr(enddtc, 1, 1) eq '-' then enddtc = '';  /* year unknown */
+  if index(enddtc, '--') then enddtc = substr(enddtc, 1, 4);  /* month unknown */
+  if length(enddtc) eq 10 then aendt = input(enddtc, yymmdd10.);
+  else if length(enddtc) eq 7 then do;
+    aendt = intnx('month', input(cats(enddtc, '-01'), yymmdd10.), 0, 'end');
+    aendtf = 'D';
+  end;
+  else if length(enddtc) eq 4 then do;
+    aendt = mdy(12, 31, input(enddtc, 4.));
+    aendtf = 'M';
+  end;
+  /* Never later than death or the data cut-off.                  */
+  /* A cap before the known month or year points to a data issue. */
+  if aendtf ne '' and not missing(dthdt) and dthdt lt aendt then aendt = dthdt;
+  format aendt date9.;
+run;</code></pre></div></div></section></div><div data-prerendered-tab="r" hidden=""><section class="calc" id="pg-date-imputation-code"><h4 class="sas-h">Start date (ASTDT)</h4><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code># ASTDT from a partial AESTDTC
+# Missing day -&gt; 1st, missing month and day -&gt; 1 January
+library(dplyr)
+
+adae &lt;- adae %&gt;%
+  mutate(
+    startdtc = substr(AESTDTC, 1, 10),
+    startdtc = if_else(startsWith(startdtc, "-"), NA_character_, startdtc),  # year unknown
+    startdtc = if_else(grepl("--", startdtc), substr(startdtc, 1, 4), startdtc),  # month unknown
+    ASTDTF = case_when(
+      nchar(startdtc) == 7 ~ "D",
+      nchar(startdtc) == 4 ~ "M"
+    ),
+    ASTDT = case_when(
+      nchar(startdtc) == 10 ~ as.Date(startdtc, format = "%Y-%m-%d"),
+      nchar(startdtc) == 7 ~ as.Date(paste0(startdtc, "-01"), format = "%Y-%m-%d"),
+      nchar(startdtc) == 4 ~ as.Date(paste0(startdtc, "-01-01"), format = "%Y-%m-%d")
+    ),
+    # Same month (or year) as first dose: use the first dose date
+    ASTDT = case_when(
+      ASTDTF == "D" &amp; format(ASTDT, "%Y-%m") == format(TRTSDT, "%Y-%m") &amp; ASTDT &lt; TRTSDT ~ TRTSDT,
+      ASTDTF == "M" &amp; format(ASTDT, "%Y") == format(TRTSDT, "%Y") &amp; ASTDT &lt; TRTSDT ~ TRTSDT,
+      .default = ASTDT
+    )
+  ) %&gt;%
+  select(-startdtc)
+
+# admiral alternative:
+# derive_vars_dt(new_vars_prefix = "AST", dtc = AESTDTC,
+#                highest_imputation = "M", date_imputation = "first",
+#                min_dates = exprs(TRTSDT))</code></pre></div></div><h4 class="sas-h">End date (AENDT)</h4><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code># AENDT from a partial AEENDTC
+# Missing day -&gt; last day of the month, missing month and day -&gt; 31 Dec
+library(dplyr)
+
+adae &lt;- adae %&gt;%
+  mutate(
+    enddtc = substr(AEENDTC, 1, 10),
+    enddtc = if_else(startsWith(enddtc, "-"), NA_character_, enddtc),  # year unknown
+    enddtc = if_else(grepl("--", enddtc), substr(enddtc, 1, 4), enddtc),  # month unknown
+    AENDTF = case_when(
+      nchar(enddtc) == 7 ~ "D",
+      nchar(enddtc) == 4 ~ "M"
+    ),
+    AENDT = case_when(
+      nchar(enddtc) == 10 ~ as.Date(enddtc, format = "%Y-%m-%d"),
+      nchar(enddtc) == 7 ~ lubridate::rollforward(as.Date(paste0(enddtc, "-01"), format = "%Y-%m-%d")),
+      nchar(enddtc) == 4 ~ as.Date(paste0(enddtc, "-12-31"), format = "%Y-%m-%d")
+    ),
+    # Never later than death or the data cut-off
+    # (a cap before the known month or year points to a data issue)
+    AENDT = if_else(!is.na(AENDTF) &amp; !is.na(DTHDT) &amp; DTHDT &lt; AENDT, DTHDT, AENDT)
+  ) %&gt;%
+  select(-enddtc)
+
+# admiral alternative:
+# derive_vars_dt(new_vars_prefix = "AEN", dtc = AEENDTC,
+#                highest_imputation = "M", date_imputation = "last",
+#                max_dates = exprs(DTHDT))</code></pre></div></div></section></div></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="date-imputation";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>Forest plot in SAS and R | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="Treatment effect, such as a hazard ratio or odds ratio with its confidence interval, for all subjects and for each subgroup, one line per row. Mostly used…">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/figures/forest-plot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="Forest plot in SAS and R | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="Treatment effect, such as a hazard ratio or odds ratio with its confidence interval, for all subjects and for each subgroup, one line per row. Mostly used…">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/figures/forest-plot/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot" aria-current="page">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Figures / Efficacy</p>
+<div class="dom" id="dom"><h2>Forest plot</h2><p>Treatment effect, such as a hazard ratio or odds ratio with its confidence interval, for all subjects and for each subgroup, one line per row. Mostly used for subgroup analyses of the primary endpoint.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="false">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="false">Tools</button><button class="std" data-s="FIGS" aria-pressed="true">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-tool="kaplan-meier" aria-selected="false">Kaplan–Meier plot</button><button class="tab" role="tab" data-tool="mean-over-time" aria-selected="false">Mean over time</button><button class="tab" role="tab" data-tool="waterfall" aria-selected="false">Waterfall plot</button><button class="tab" role="tab" data-tool="spider-plot" aria-selected="false">Spider plot</button><button class="tab" role="tab" data-tool="forest-plot" aria-selected="true">Forest plot</button><button class="tab" role="tab" data-tool="edish" aria-selected="false">eDISH plot</button><button class="tab" role="tab" data-tool="ae-dot-plot" aria-selected="false">AE dot plot</button><button class="tab" role="tab" data-tool="swimmer-plot" aria-selected="false">Swimmer plot</button><button class="tab" role="tab" data-tool="box-plot" aria-selected="false">Box plot by visit</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core" hidden="">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count"></p>
+<ul class="list" id="list"></ul>
+<div id="toolview"><div class="ptabs" role="tablist" aria-label="Page sections"><button class="ptab" role="tab" type="button" data-ptab="overview" aria-selected="true">Overview</button><button class="ptab" role="tab" type="button" data-ptab="input" aria-selected="false">Input data</button><button class="ptab" role="tab" type="button" data-ptab="sas" aria-selected="false">SAS code</button><button class="ptab" role="tab" type="button" data-ptab="r" aria-selected="false">R code</button></div><section class="calc figpage" id="pg-forest-plot"><div class="figwrap"><svg class="fig" viewBox="0 0 660 382" role="img" aria-label="Forest plot of hazard ratios with 95% confidence intervals for all subjects and for subgroups by age, sex and region"><text x="8" y="20" class="lg b">Subgroup</text><text x="226" y="20" text-anchor="end" class="lg b">n</text><text x="652" y="20" text-anchor="end" class="lg b">HR (95% CI)</text><rect x="0" y="34" width="660" height="26" fill="var(--tint)"></rect><text x="8" y="51" class="lg b">All subjects</text><text x="226" y="51" text-anchor="end" class="lg">120</text><text x="652" y="51" text-anchor="end" class="lg">0.58 (0.38, 0.88)</text><line x1="321.2937071670098" x2="373.5492757040408" y1="47" y2="47" stroke="var(--ink)" stroke-width="1.5"></line><rect x="342.42149143552524" y="42" width="10" height="10" fill="var(--blue)"></rect><text x="8" y="77" class="lg b">Age group</text><rect x="0" y="86" width="660" height="26" fill="var(--tint)"></rect><text x="24" y="103" class="lg">&lt;65</text><text x="226" y="103" text-anchor="end" class="lg">72</text><text x="652" y="103" text-anchor="end" class="lg">0.52 (0.30, 0.90)</text><line x1="305.6526295567662" x2="375.32672093947417" y1="99" y2="99" stroke="var(--ink)" stroke-width="1.5"></line><rect x="335.4896752481202" y="94" width="10" height="10" fill="var(--blue)"></rect><text x="24" y="129" class="lg">&gt;=65</text><text x="226" y="129" text-anchor="end" class="lg">48</text><text x="652" y="129" text-anchor="end" class="lg">0.68 (0.35, 1.32)</text><line x1="315.2165657539972" x2="399.8208195758569" y1="125" y2="125" stroke="var(--ink)" stroke-width="1.5"></line><rect x="352.5186926649271" y="120" width="10" height="10" fill="var(--blue)"></rect><rect x="0" y="138" width="660" height="26" fill="var(--tint)"></rect><text x="8" y="155" class="lg b">Sex</text><text x="24" y="181" class="lg">Female</text><text x="226" y="181" text-anchor="end" class="lg">54</text><text x="652" y="181" text-anchor="end" class="lg">0.61 (0.32, 1.16)</text><line x1="309.56482379501193" x2="391.6807172103463" y1="177" y2="177" stroke="var(--ink)" stroke-width="1.5"></line><rect x="345.62277050267915" y="172" width="10" height="10" fill="var(--blue)"></rect><rect x="0" y="190" width="660" height="26" fill="var(--tint)"></rect><text x="24" y="207" class="lg">Male</text><text x="226" y="207" text-anchor="end" class="lg">66</text><text x="652" y="207" text-anchor="end" class="lg">0.56 (0.32, 0.99)</text><line x1="309.1127183258301" x2="381.2751701150633" y1="203" y2="203" stroke="var(--ink)" stroke-width="1.5"></line><rect x="340.1939442204467" y="198" width="10" height="10" fill="var(--blue)"></rect><text x="8" y="233" class="lg b">Region</text><rect x="0" y="242" width="660" height="26" fill="var(--tint)"></rect><text x="24" y="259" class="lg">Europe</text><text x="226" y="259" text-anchor="end" class="lg">50</text><text x="652" y="259" text-anchor="end" class="lg">0.49 (0.25, 0.95)</text><line x1="294.4154338800514" x2="379.0196877019111" y1="255" y2="255" stroke="var(--ink)" stroke-width="1.5"></line><rect x="331.7175607909813" y="250" width="10" height="10" fill="var(--blue)"></rect><text x="24" y="285" class="lg">North America</text><text x="226" y="285" text-anchor="end" class="lg">40</text><text x="652" y="285" text-anchor="end" class="lg">0.66 (0.32, 1.36)</text><line x1="309.5890013809663" x2="401.6583364224018" y1="281" y2="281" stroke="var(--ink)" stroke-width="1.5"></line><rect x="350.6236689016841" y="276" width="10" height="10" fill="var(--blue)"></rect><rect x="0" y="294" width="660" height="26" fill="var(--tint)"></rect><text x="24" y="311" class="lg">Rest of world</text><text x="226" y="311" text-anchor="end" class="lg">30</text><text x="652" y="311" text-anchor="end" class="lg">0.71 (0.29, 1.75)</text><line x1="303.0269115580366" x2="417.49149025819963" y1="307" y2="307" stroke="var(--ink)" stroke-width="1.5"></line><rect x="355.25920090811815" y="302" width="10" height="10" fill="var(--blue)"></rect><line x1="382" x2="382" y1="34" y2="320" stroke="var(--soft)" stroke-dasharray="5 4"></line><line x1="250" x2="470" y1="320" y2="320" stroke="var(--soft)"></line><line x1="250" x2="250" y1="320" y2="325" stroke="var(--soft)"></line><text x="250" y="338" text-anchor="middle" class="ax">0.125</text><line x1="294" x2="294" y1="320" y2="325" stroke="var(--soft)"></line><text x="294" y="338" text-anchor="middle" class="ax">0.25</text><line x1="338" x2="338" y1="320" y2="325" stroke="var(--soft)"></line><text x="338" y="338" text-anchor="middle" class="ax">0.5</text><line x1="382" x2="382" y1="320" y2="325" stroke="var(--soft)"></line><text x="382" y="338" text-anchor="middle" class="ax">1</text><line x1="426" x2="426" y1="320" y2="325" stroke="var(--soft)"></line><text x="426" y="338" text-anchor="middle" class="ax">2</text><line x1="470" x2="470" y1="320" y2="325" stroke="var(--soft)"></line><text x="470" y="338" text-anchor="middle" class="ax">4</text><text x="376" y="356" text-anchor="end" class="ax">← Favours Drug A</text><text x="388" y="356" class="ax">Favours placebo →</text><text x="360" y="374" text-anchor="middle" class="ax">Hazard ratio (log scale)</text></svg></div>
+<p class="sample">Made-up data, drawn in your browser. Your output will look similar but follow your own style guide.</p>
+
+<h4 class="sas-h">Watch out for</h4><ul class="tips"><li>Plot hazard ratios and odds ratios on a log scale, so that 0.5 and 2 sit the same distance from 1.</li><li>Check which arm the model compares against. Make the “favours” labels match, and keep the direction the same as the main analysis.</li><li>Small subgroups give very wide intervals. Cut the axis at sensible limits and say so in a footnote, rather than letting one line squash the rest.</li><li>Keep the subgroup order and labels from the SAP, not alphabetical order. A row number in the data makes this easy.</li><li>Subgroup results are usually exploratory. The SAP may ask for an interaction p-value per subgroup rather than a p-value for each level.</li></ul></section><section class="calc pagevars"><h4 class="sas-h">Related variables</h4><p class="vgh">ADaM</p><div class="vchips"><a class="vchip" href="/adam/adsl/#ADSL-REGIONy" data-go="ADSL-REGIONy" title="ADSL">REGIONy<small>ADSL</small></a><a class="vchip" href="/adam/adsl/#ADSL-AGEGRy" data-go="ADSL-AGEGRy" title="ADSL">AGEGRy<small>ADSL</small></a><a class="vchip" href="/adam/adsl/#ADSL-SEX" data-go="ADSL-SEX" title="ADSL">SEX<small>ADSL</small></a></div></section><div data-prerendered-tab="input" hidden=""><section class="calc figpage" id="pg-forest-plot"><h4 class="sas-h">The ADaM input</h4><p>Model results rather than a dataset: one row per line of the plot, made by fitting the model (here a Cox model on <a href="/adam/adtte/#ADTTE-AVAL" data-go="ADTTE-AVAL"><code>AVAL</code></a> and <a href="/adam/adtte/#ADTTE-CNSR" data-go="ADTTE-CNSR"><code>CNSR</code></a>) for all subjects and then within each subgroup level. The subgroups usually come from ADSL, such as <a href="/adam/adsl/#ADSL-AGEGRy" data-go="ADSL-AGEGRy"><code>AGEGR1</code></a>, <a href="/adam/adsl/#ADSL-SEX" data-go="ADSL-SEX"><code>SEX</code></a> and <a href="/adam/adsl/#ADSL-REGIONy" data-go="ADSL-REGIONy"><code>REGION1</code></a>.</p><div class="tscroll"><table class="sdy mini"><thead><tr><th>row</th><th>label</th><th>indent</th><th>n</th><th>HR</th><th>LCL</th><th>UCL</th></tr></thead><tbody><tr><td>1</td><td>All subjects</td><td>0</td><td>120</td><td>0.58</td><td>0.38</td><td>0.88</td></tr><tr><td>2</td><td>Age group</td><td>0</td><td></td><td></td><td></td><td></td></tr><tr><td>3</td><td>&lt;65</td><td>1</td><td>72</td><td>0.52</td><td>0.30</td><td>0.90</td></tr><tr><td>4</td><td>&gt;=65</td><td>1</td><td>48</td><td>0.68</td><td>0.35</td><td>1.32</td></tr><tr><td>5</td><td>Sex</td><td>0</td><td></td><td></td><td></td><td></td></tr></tbody></table></div></section></div><div data-prerendered-tab="sas" hidden=""><section class="calc figpage" id="pg-forest-plot"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code>/* Forest plot of hazard ratios (Drug A vs placebo) by subgroup */
+/* AGEGR1, SEX and REGION1 copied onto ADTTE from ADSL          */
+data adtte_os;
+  set adtte;
+  where paramcd = 'OS' and ittfl = 'Y';
+  drug = (trtpn = 2);   /* 1 = Drug A, 0 = placebo */
+run;
+
+/* 1. All subjects */
+ods output parameterestimates = est;
+proc phreg data=adtte_os;
+  model aval * cnsr(1) = drug / ties=efron risklimits;   /* Efron ties, to match R */
+run;
+
+proc sql noprint;
+  select count(*) into :nall trimmed from adtte_os;
+quit;
+
+data hr_all;
+  length rowtext $40;
+  set est;
+  rowtext = 'All subjects';
+  indent = 0;
+  n = &amp;nall;
+run;
+
+/* 2. One heading row, then one row per level of a subgroup */
+%macro subgroup_hr(var, heading);
+  proc sort data=adtte_os out=sorted;
+    by &amp;var;
+  run;
+
+  ods output parameterestimates = est;
+  proc phreg data=sorted;
+    by &amp;var;
+    model aval * cnsr(1) = drug / ties=efron risklimits;
+  run;
+
+  proc freq data=sorted noprint;
+    tables &amp;var / out=counts (keep=&amp;var count rename=(count=n));
+  run;
+
+  data levels;
+    length rowtext $40;
+    merge est counts;
+    by &amp;var;
+    rowtext = vvalue(&amp;var);
+    indent = 1;
+  run;
+
+  data heading;
+    length rowtext $40;
+    rowtext = "&amp;heading";
+    indent = 0;
+  run;
+
+  data hr_&amp;var;
+    set heading levels;
+  run;
+%mend subgroup_hr;
+
+%subgroup_hr(agegr1, Age group)
+%subgroup_hr(sex, Sex)
+%subgroup_hr(region1, Region)
+
+/* 3. One row per line of the plot, in display order */
+data forest (keep=row rowtext indent n ntext hazardratio hrlowercl hruppercl hrci);
+  length hrci $20 ntext $5;
+  set hr_all hr_agegr1 hr_sex hr_region1;
+  row = _n_;
+  if not missing(n) then ntext = strip(put(n, best.));   /* blank, not '.', on heading rows */
+  if not missing(hazardratio) then
+    hrci = strip(put(hazardratio, 5.2)) || ' (' || strip(put(hrlowercl, 5.2))
+           || ', ' || strip(put(hruppercl, 5.2)) || ')';
+run;
+
+/* 4. The plot, with text columns either side */
+proc sgplot data=forest noautolegend noborder;
+  scatter y=row x=hazardratio / xerrorlower=hrlowercl xerrorupper=hruppercl
+                                markerattrs=(symbol=squarefilled);
+  refline 1 / axis=x lineattrs=(pattern=dash);
+  yaxistable rowtext / y=row location=inside position=left indentweight=indent
+                     label='Subgroup';
+  yaxistable ntext / y=row location=inside position=left label='n';
+  yaxistable hrci / y=row location=inside position=right label='HR (95% CI)';
+  yaxis reverse display=none colorbands=odd;
+  xaxis type=log logbase=2 logstyle=linear values=(0.125 0.25 0.5 1 2 4)
+        label='Hazard ratio: &lt; 1 favours Drug A';
+run;</code></pre></div></div></section></div><div data-prerendered-tab="r" hidden=""><section class="calc figpage" id="pg-forest-plot"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code># Forest plot of hazard ratios (Drug A vs placebo) by subgroup
+# AGEGR1, SEX and REGION1 copied onto ADTTE from ADSL
+library(dplyr)
+library(survival)
+library(ggplot2)
+
+adtte_os &lt;- adtte %&gt;%
+  filter(PARAMCD == "OS", ITTFL == "Y") %&gt;%
+  mutate(DRUG = as.integer(TRTPN == 2))   # 1 = Drug A, 0 = placebo
+
+# Hazard ratio and 95% CI for one set of subjects
+hr &lt;- function(data, label, indent) {
+  ci &lt;- summary(coxph(Surv(AVAL, CNSR == 0) ~ DRUG, data = data))$conf.int
+  tibble(label = label, indent = indent, n = nrow(data),
+         hr = ci[1, "exp(coef)"], lcl = ci[1, "lower .95"], ucl = ci[1, "upper .95"])
+}
+
+# A heading row, then one row per level of a subgroup
+by_subgroup &lt;- function(var, heading) {
+  levels &lt;- split(adtte_os, adtte_os[[var]])
+  bind_rows(
+    tibble(label = heading, indent = 0),
+    bind_rows(lapply(names(levels), function(l) hr(levels[[l]], l, 1)))
+  )
+}
+
+forest &lt;- bind_rows(
+  hr(adtte_os, "All subjects", 0),
+  by_subgroup("AGEGR1", "Age group"),
+  by_subgroup("SEX", "Sex"),
+  by_subgroup("REGION1", "Region")
+) %&gt;%
+  mutate(
+    row = row_number(),
+    label = if_else(is.na(n), label, paste0(label, " (n = ", n, ")")),
+    label = if_else(indent == 1, paste0("    ", label), label),
+    hrci = if_else(is.na(hr), "", sprintf("%.2f (%.2f, %.2f)", hr, lcl, ucl))
+  )
+
+ggplot(forest, aes(x = hr, y = row)) +
+  geom_vline(xintercept = 1, linetype = "dashed", colour = "grey50") +
+  geom_errorbar(aes(xmin = lcl, xmax = ucl), width = 0, orientation = "y", na.rm = TRUE) +
+  geom_point(shape = 15, size = 3, na.rm = TRUE) +
+  scale_x_log10(breaks = c(0.125, 0.25, 0.5, 1, 2, 4),
+                labels = c("0.125", "0.25", "0.5", "1", "2", "4")) +
+  scale_y_reverse(
+    breaks = forest$row, labels = forest$label,
+    sec.axis = sec_axis(~ ., breaks = forest$row, labels = forest$hrci)
+  ) +
+  coord_cartesian(xlim = c(0.125, 4)) +
+  labs(x = "Hazard ratio: &lt; 1 favours Drug A", y = NULL) +
+  theme_minimal() +
+  theme(axis.text.y.left = element_text(hjust = 0), panel.grid.minor = element_blank())</code></pre></div></div></section></div></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="forest-plot";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

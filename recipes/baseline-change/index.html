@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>Baseline and change: SAS and R code | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="Pick each subject’s baseline value for each parameter, flag it, and work out change and percent change from baseline on later records.">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/recipes/baseline-change/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="Baseline and change: SAS and R code | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="Pick each subject’s baseline value for each parameter, flag it, and work out change and percent change from baseline on later records.">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/recipes/baseline-change/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change" aria-current="page">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Programming / Code recipes</p>
+<div class="dom" id="dom"><h2>Baseline and change</h2><p>Pick each subject’s baseline value for each parameter, flag it, and work out change and percent change from baseline on later records.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="false">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="false">Tools</button><button class="std" data-s="FIGS" aria-pressed="false">Figures</button><button class="std" data-s="RECIPES" aria-pressed="true">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-tool="teae-flag" aria-selected="false">Treatment-emergent AEs</button><button class="tab" role="tab" data-tool="first-occurrence" aria-selected="false">First occurrence flags</button><button class="tab" role="tab" data-tool="baseline-change" aria-selected="true">Baseline and change</button><button class="tab" role="tab" data-tool="pfs-os" aria-selected="false">PFS and OS</button><button class="tab" role="tab" data-tool="eair" aria-selected="false">Exposure-adjusted rates</button><button class="tab" role="tab" data-tool="ecg-triplicates" aria-selected="false">ECG triplicates</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core" hidden="">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count"></p>
+<ul class="list" id="list"></ul>
+<div id="toolview"><div class="ptabs" role="tablist" aria-label="Page sections"><button class="ptab" role="tab" type="button" data-ptab="overview" aria-selected="true">Overview</button><button class="ptab" role="tab" type="button" data-ptab="input" aria-selected="false">Input data</button><button class="ptab" role="tab" type="button" data-ptab="sas" aria-selected="false">SAS code</button><button class="ptab" role="tab" type="button" data-ptab="r" aria-selected="false">R code</button></div><section class="calc recipe" id="pg-baseline-change"><h4 class="sas-h">The problem</h4><p>Almost every BDS dataset (ADVS, ADLB, ADEG, ADQS) needs ABLFL, BASE, CHG and PCHG. Getting baseline wrong changes every change-from-baseline result in the study.</p>
+<h4 class="sas-h">The usual rules</h4><ul class="tips"><li>Baseline is usually the last non-missing value on or before the date of first dose, including unscheduled visits.</li><li>Flag that one record with ABLFL = "Y", per subject and parameter.</li><li>Copy its value into BASE on every record for that subject and parameter.</li><li>CHG = AVAL − BASE and PCHG = 100 × CHG ÷ BASE, on post-baseline records only. Leave PCHG empty when BASE is 0.</li></ul>
+<p class="sample">Your SAP has the final say on every one of these.</p>
+<h4 class="sas-h">Watch out for</h4><ul class="tips"><li>On the day of first dose, a date-only rule assumes the measurement was before dosing. If times are collected, compare date-times (ADTM ≤ TRTSDTM).</li><li>The unscheduled visit here has no value, so it can’t be baseline. Always require a non-missing AVAL.</li><li>Two values on the same date? Decide which wins (often the last, or their average) and make the tie-break explicit, here with VSSEQ.</li><li>Some SAPs define baseline differently, for example the average of screening and day 1, or a value from a specific visit. Then you create a derived record rather than flagging an existing one.</li></ul>
+<h4 class="sas-h">Related variables</h4><p class="relvars"><a href="/adam/advs/#ADVS-ABLFL" data-go="ADVS-ABLFL"><code>ABLFL</code></a> <a href="/adam/advs/#ADVS-BASE" data-go="ADVS-BASE"><code>BASE</code></a> <a href="/adam/advs/#ADVS-CHG" data-go="ADVS-CHG"><code>CHG</code></a> <a href="/adam/advs/#ADVS-PCHG" data-go="ADVS-PCHG"><code>PCHG</code></a> <a href="/adam/advs/#ADVS-ADT" data-go="ADVS-ADT"><code>ADT</code></a> <a href="/adam/adsl/#ADSL-TRTSDT" data-go="ADSL-TRTSDT"><code>TRTSDT</code></a></p></section><div data-prerendered-tab="input" hidden=""><section class="calc recipe" id="pg-baseline-change"><h4 class="sas-h">Worked example</h4><p class="sample">Systolic BP for one subject. First dose was 2026-03-10.</p>
+<p class="exlab">Input</p><div class="tscroll"><table class="sdy mini"><thead><tr><th>AVISIT</th><th>ADT</th><th>AVAL</th></tr></thead><tbody><tr><td>Screening</td><td>2026-02-24</td><td>142</td></tr><tr><td>Unscheduled</td><td>2026-03-09</td><td></td></tr><tr><td>Day 1</td><td>2026-03-10</td><td>136</td></tr><tr><td>Week 2</td><td>2026-03-24</td><td>130</td></tr><tr><td>Week 4</td><td>2026-04-07</td><td>128</td></tr><tr><td>Week 8</td><td>2026-05-05</td><td>138</td></tr></tbody></table></div>
+<p class="exlab">Result</p><div class="tscroll"><table class="sdy mini"><thead><tr><th>AVISIT</th><th>AVAL</th><th>ABLFL</th><th>BASE</th><th>CHG</th><th>PCHG</th></tr></thead><tbody><tr><td>Screening</td><td>142</td><td></td><td>136</td><td></td><td></td></tr><tr><td>Unscheduled</td><td></td><td></td><td>136</td><td></td><td></td></tr><tr><td>Day 1</td><td>136</td><td>Y</td><td>136</td><td></td><td></td></tr><tr><td>Week 2</td><td>130</td><td></td><td>136</td><td>-6</td><td>-4.4</td></tr><tr><td>Week 4</td><td>128</td><td></td><td>136</td><td>-8</td><td>-5.9</td></tr><tr><td>Week 8</td><td>138</td><td></td><td>136</td><td>2</td><td>1.5</td></tr></tbody></table></div></section></div><div data-prerendered-tab="sas" hidden=""><section class="calc recipe" id="pg-baseline-change"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code>/* Baseline: last non-missing value on or before first dose, then CHG and PCHG */
+/* TRTSDT copied from ADSL; VSSEQ breaks ties on the same date                 */
+proc sort data=advs;
+  by usubjid paramcd adt vsseq;
+run;
+
+data base (keep=usubjid paramcd vsseq aval);
+  set advs;
+  where not missing(aval) and . lt adt le trtsdt;
+  by usubjid paramcd adt vsseq;
+  if last.paramcd;   /* the last one */
+run;
+
+proc sql noprint;
+  create table advs1 as
+  select a.*,
+         case when a.vsseq = b.vsseq then 'Y' else '' end as ablfl length=1,
+         b.aval as base                    /* BASE on every record */
+  from advs as a
+       left join base as b
+       on a.usubjid = b.usubjid and a.paramcd = b.paramcd
+  order by usubjid, paramcd, adt, vsseq;
+quit;
+
+data advs2;
+  set advs1;
+  if adt gt trtsdt and not missing(aval) and not missing(base) then do;   /* post-baseline only */
+    chg = aval - base;
+    if base ne 0 then pchg = 100 * chg / base;
+  end;
+run;</code></pre></div></div></section></div><div data-prerendered-tab="r" hidden=""><section class="calc recipe" id="pg-baseline-change"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code># Baseline: last non-missing value on or before first dose, then CHG and PCHG
+library(dplyr)
+
+base &lt;- advs %&gt;%
+  filter(!is.na(AVAL), !is.na(ADT), ADT &lt;= TRTSDT) %&gt;%
+  arrange(USUBJID, PARAMCD, ADT, VSSEQ) %&gt;%
+  group_by(USUBJID, PARAMCD) %&gt;%
+  slice_tail(n = 1) %&gt;%                                  # the last one
+  ungroup() %&gt;%
+  transmute(USUBJID, PARAMCD, VSSEQ, ABLFL = "Y", BASE = AVAL)
+
+advs &lt;- advs %&gt;%
+  left_join(select(base, USUBJID, PARAMCD, VSSEQ, ABLFL), by = c("USUBJID", "PARAMCD", "VSSEQ")) %&gt;%
+  left_join(select(base, USUBJID, PARAMCD, BASE), by = c("USUBJID", "PARAMCD")) %&gt;%   # BASE on every record
+  mutate(
+    CHG = if_else(ADT &gt; TRTSDT, AVAL - BASE, NA_real_),                 # post-baseline only
+    PCHG = if_else(ADT &gt; TRTSDT &amp; BASE != 0, 100 * CHG / BASE, NA_real_)
+  )
+
+# admiral alternative:
+# derive_var_extreme_flag(by_vars = exprs(USUBJID, PARAMCD), order = exprs(ADT, VSSEQ),
+#                         new_var = ABLFL, mode = "last")   # inside restrict_derivation()
+# derive_var_base(by_vars = exprs(USUBJID, PARAMCD))
+# derive_var_chg() and derive_var_pchg()</code></pre></div></div></section></div></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="baseline-change";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>ADaM Medical History Analysis Dataset (ADMH): variables explained | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="Medical history for analysis, in the Occurrence Data Structure (OCCDS): coded or pre-specified history, usually summarised at baseline by SOC and…">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/adam/admh/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="ADaM Medical History Analysis Dataset (ADMH): variables explained | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="Medical history for analysis, in the Occurrence Data Structure (OCCDS): coded or pre-specified history, usually summarised at baseline by SOC and…">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/adam/admh/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH" aria-current="page">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Reference / ADaM</p>
+<div class="dom" id="dom"><h2>Medical History Analysis Dataset (ADMH)</h2><p>Medical history for analysis, in the Occurrence Data Structure (OCCDS): coded or pre-specified history, usually summarised at baseline by SOC and preferred term. Core status follows OCCDS v1.1.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="false">SDTM</button><button class="std" data-s="ADaM" aria-pressed="true">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="false">Tools</button><button class="std" data-s="FIGS" aria-pressed="false">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-d="ADSL" aria-selected="false">ADSL</button><button class="tab" role="tab" data-d="ADEX" aria-selected="false">ADEX</button><button class="tab" role="tab" data-d="ADAE" aria-selected="false">ADAE</button><button class="tab" role="tab" data-d="ADCM" aria-selected="false">ADCM</button><button class="tab" role="tab" data-d="ADMH" aria-selected="true">ADMH</button><button class="tab" role="tab" data-d="ADLB" aria-selected="false">ADLB</button><button class="tab" role="tab" data-d="ADVS" aria-selected="false">ADVS</button><button class="tab" role="tab" data-d="ADEG" aria-selected="false">ADEG</button><button class="tab" role="tab" data-d="ADQS" aria-selected="false">ADQS</button><button class="tab" role="tab" data-d="ADPC" aria-selected="false">ADPC</button><button class="tab" role="tab" data-d="ADPP" aria-selected="false">ADPP</button><button class="tab" role="tab" data-d="ADRS" aria-selected="false">ADRS</button><button class="tab" role="tab" data-d="ADTTE" aria-selected="false">ADTTE</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false" hidden="">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count">20 of 20 variables · ADaMIG v1.3 / OCCDS v1.1 / NCA v1.0</p>
+<ul class="list" id="list"><li class="grp"><b>Identifiers</b></li><li><details class="row" id="ADMH-MHSEQ">
+<summary><span class="vn">MHSEQ</span><span class="lab">Sequence Number</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">MHSEQ copied from SDTM MH, the link back to the source record.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Identifiers</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required for traceability when rows come from MH alone, which is the usual case.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="MHSEQ">MHSEQ <small>(MH)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="ADMH-ASEQ">
+<summary><span class="vn">ASEQ</span><span class="lab">Analysis Sequence Number</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">Makes each ADMH record unique within a subject, if MHSEQ alone isn't enough.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Identifiers</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADMH-MHSEQ">MHSEQ</button></div></div>
+
+</div></details></li><li class="grp"><b>Treatment</b></li><li><details class="row" id="ADMH-TRT01P">
+<summary><span class="vn">TRT01P</span><span class="lab">Planned Treatment for Period 01</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The treatment variable used for summaries, copied from ADSL. Medical history happened before treatment, so a subject-level variable (TRT01P or TRT01A) is used rather than a record-level TRTA.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>The treatment variable used in the analysis must be in the dataset.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP <small>(ADSL)</small></button></div></div>
+
+</div></details></li><li class="grp"><b>Dictionary and coding</b></li><li><details class="row" id="ADMH-MHTERM">
+<summary><span class="vn">MHTERM</span><span class="lab">Reported Term for the Medical History</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from MH unchanged.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Dictionary and coding</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>For pre-specified history (e.g. 'Diabetes mellitus' on a checklist), MHTERM has a fixed set of values and can be summarised directly without coding.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="MHTERM">MHTERM <small>(MH)</small></button><button class="rel in" data-go="ADMH-MHDECOD">MHDECOD</button></div></div>
+
+</div></details></li><li><details class="row" id="ADMH-MHDECOD">
+<summary><span class="vn">MHDECOD</span><span class="lab">Dictionary-Derived Term</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The MedDRA preferred term, copied from MH.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Dictionary and coding</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>MedDRA</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required if history is coded and the analysis uses it, which is the usual case for free-text history.</li><li>Include the MedDRA version in define.xml.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="MHDECOD">MHDECOD <small>(MH)</small></button><button class="rel in" data-go="ADMH-MHBODSYS">MHBODSYS</button></div></div>
+
+</div></details></li><li><details class="row" id="ADMH-MHBODSYS">
+<summary><span class="vn">MHBODSYS</span><span class="lab">Body System or Organ Class</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The system organ class, copied from MH. Medical history tables are typically by SOC and preferred term.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Dictionary and coding</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>MedDRA</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required if coded and used in analysis.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="MHBODSYS">MHBODSYS <small>(MH)</small></button><button class="rel in" data-go="ADMH-AOCCSFL">AOCCSFL</button></div></div>
+
+</div></details></li><li><details class="row" id="ADMH-MHCAT">
+<summary><span class="vn">MHCAT</span><span class="lab">Category for Medical History</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from MH, e.g. 'GENERAL MEDICAL HISTORY' vs 'DIABETES HISTORY'.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Dictionary and coding</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Often the first level of the summary table, above SOC.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="MHCAT">MHCAT <small>(MH)</small></button><button class="rel in" data-go="ADMH-MHSCAT">MHSCAT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADMH-MHSCAT">
+<summary><span class="vn">MHSCAT</span><span class="lab">Subcategory for Medical History</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from MH.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Dictionary and coding</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="MHSCAT">MHSCAT <small>(MH)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="ADMH-ACATy">
+<summary><span class="vn">ACATy</span><span class="lab">Analysis Category y</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">A category created for analysis, e.g. conditions of special interest, derived from MHCAT/MHSCAT or the coded terms.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Dictionary and coding</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADMH-MHCAT">MHCAT</button></div></div>
+
+</div></details></li><li class="grp"><b>Timing</b></li><li><details class="row" id="ADMH-MHSTDTC">
+<summary><span class="vn">MHSTDTC</span><span class="lab">Start Date/Time of Medical History Event</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from MH, often only a year.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="MHSTDTC">MHSTDTC <small>(MH)</small></button><button class="rel in" data-go="ADMH-ASTDT">ASTDT</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADMH-ASTDT">
+<summary><span class="vn">ASTDT</span><span class="lab">Analysis Start Date</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The start date as a numeric date, with any imputation of partial dates applied.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>If imputed, ASTDTF is required.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADMH-ASTDTF">ASTDTF</button><button class="rel in" data-go="ADMH-MHSTDTC">MHSTDTC</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/date-imputation/" data-go="date-imputation"><small>Tool</small>Date imputation <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADMH-ASTDTF">
+<summary><span class="vn">ASTDTF</span><span class="lab">Analysis Start Date Imputation Flag</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">D, M or Y depending on which part of the start date was imputed.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>DATEFL</code></dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADMH-ASTDT">ASTDT</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/date-imputation/" data-go="date-imputation"><small>Tool</small>Date imputation <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADMH-MHENDTC">
+<summary><span class="vn">MHENDTC</span><span class="lab">End Date/Time of Medical History Event</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from MH.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="MHENDTC">MHENDTC <small>(MH)</small></button><button class="rel in" data-go="ADMH-AENDT">AENDT</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADMH-AENDT">
+<summary><span class="vn">AENDT</span><span class="lab">Analysis End Date</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The end date as a numeric date.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Null for ongoing conditions.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADMH-MHENDTC">MHENDTC</button><button class="rel in" data-go="ADMH-MHENRTPT">MHENRTPT</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/date-imputation/" data-go="date-imputation"><small>Tool</small>Date imputation <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADMH-MHENRTPT">
+<summary><span class="vn">MHENRTPT</span><span class="lab">End Relative to Reference Time Point</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from MH, e.g. ONGOING at screening, for 'current vs past' medical history tables.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>STENRF</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Keep MHENTPT with it.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="MHENRTPT">MHENRTPT <small>(MH)</small></button></div></div>
+
+</div></details></li><li class="grp"><b>Analysis flags</b></li><li><details class="row" id="ADMH-MHPRESP">
+<summary><span class="vn">MHPRESP</span><span class="lab">Medical History Event Pre-Specified</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from MH: Y for conditions asked about specifically on the CRF.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Analysis flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>NY</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required if pre-specified history is part of the analysis.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="MHPRESP">MHPRESP <small>(MH)</small></button><button class="rel in" data-go="ADMH-MHOCCUR">MHOCCUR</button></div></div>
+
+</div></details></li><li><details class="row" id="ADMH-MHOCCUR">
+<summary><span class="vn">MHOCCUR</span><span class="lab">Medical History Occurrence</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from MH: Y or N for pre-specified conditions.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Analysis flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>NY</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Unlike ADAE, ADMH can keep MHOCCUR = N rows, e.g. to count subjects with and without a pre-specified condition.</li><li>Choose the denominator carefully (subjects asked vs whole population) and say which on the table.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="MHOCCUR">MHOCCUR <small>(MH)</small></button><button class="rel in" data-go="ADMH-MHPRESP">MHPRESP</button></div></div>
+
+</div></details></li><li><details class="row" id="ADMH-ONTRTFL">
+<summary><span class="vn">ONTRTFL</span><span class="lab">On Treatment Record Flag</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Optional flags such as ONTRTFL or PREFL, only if the analysis needs them, e.g. history still active after first dose.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Analysis flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>Y</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Most ADMH datasets are only used for baseline summaries and leave the timing flags out.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT <small>(ADSL)</small></button></div></div>
+
+</div></details></li><li class="grp"><b>Occurrence flags</b></li><li><details class="row" id="ADMH-AOCCSFL">
+<summary><span class="vn">AOCCSFL</span><span class="lab">1st Occurrence of SOC Flag</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">'Y' on the first record per subject per SOC, for counting subjects.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Occurrence flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>Y</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Permissible; only needed if you want traceability from table counts to records.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADMH-MHBODSYS">MHBODSYS</button></div></div>
+
+</div></details></li><li><details class="row" id="ADMH-AOCCPFL">
+<summary><span class="vn">AOCCPFL</span><span class="lab">1st Occurrence of Preferred Term Flag</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">'Y' on the first record per subject per preferred term.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Occurrence flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>Y</code></dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADMH-MHDECOD">MHDECOD</button></div></div>
+
+</div></details></li></ul>
+<div id="toolview"></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="ADMH";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

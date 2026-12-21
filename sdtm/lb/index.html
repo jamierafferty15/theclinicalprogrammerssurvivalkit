@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>SDTM Laboratory Test Results (LB) and SUPPLB: variables explained | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="One row per lab test per sample: haematology, chemistry, urinalysis and more. Results come in original units and in a standardised form.">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/sdtm/lb/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="SDTM Laboratory Test Results (LB) and SUPPLB: variables explained | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="One row per lab test per sample: haematology, chemistry, urinalysis and more. Results come in original units and in a standardised form.">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/sdtm/lb/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB" aria-current="page">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Reference / SDTM</p>
+<div class="dom" id="dom"><h2>Laboratory Test Results (LB) and SUPPLB</h2><p>One row per lab test per sample: haematology, chemistry, urinalysis and more. Results come in original units and in a standardised form.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="true">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="false">Tools</button><button class="std" data-s="FIGS" aria-pressed="false">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-d="DM" aria-selected="false">DM / SUPPDM</button><button class="tab" role="tab" data-d="DS" aria-selected="false">DS / SUPPDS</button><button class="tab" role="tab" data-d="EX" aria-selected="false">EX / SUPPEX</button><button class="tab" role="tab" data-d="EC" aria-selected="false">EC / SUPPEC</button><button class="tab" role="tab" data-d="AE" aria-selected="false">AE / SUPPAE</button><button class="tab" role="tab" data-d="LB" aria-selected="true">LB / SUPPLB</button><button class="tab" role="tab" data-d="VS" aria-selected="false">VS / SUPPVS</button><button class="tab" role="tab" data-d="IE" aria-selected="false">IE / SUPPIE</button><button class="tab" role="tab" data-d="SV" aria-selected="false">SV</button><button class="tab" role="tab" data-d="SE" aria-selected="false">SE</button><button class="tab" role="tab" data-d="EG" aria-selected="false">EG / SUPPEG</button><button class="tab" role="tab" data-d="QS" aria-selected="false">QS / SUPPQS</button><button class="tab" role="tab" data-d="MH" aria-selected="false">MH / SUPPMH</button><button class="tab" role="tab" data-d="CM" aria-selected="false">CM / SUPPCM</button><button class="tab" role="tab" data-d="PR" aria-selected="false">PR / SUPPPR</button><button class="tab" role="tab" data-d="CO" aria-selected="false">CO</button><button class="tab" role="tab" data-d="DV" aria-selected="false">DV / SUPPDV</button><button class="tab" role="tab" data-d="CE" aria-selected="false">CE / SUPPCE</button><button class="tab" role="tab" data-d="HO" aria-selected="false">HO / SUPPHO</button><button class="tab" role="tab" data-d="PE" aria-selected="false">PE / SUPPPE</button><button class="tab" role="tab" data-d="FA" aria-selected="false">FA / SUPPFA</button><button class="tab" role="tab" data-d="PC" aria-selected="false">PC / SUPPPC</button><button class="tab" role="tab" data-d="PP" aria-selected="false">PP / SUPPPP</button><button class="tab" role="tab" data-d="TU" aria-selected="false">TU / SUPPTU</button><button class="tab" role="tab" data-d="TR" aria-selected="false">TR / SUPPTR</button><button class="tab" role="tab" data-d="RS" aria-selected="false">RS / SUPPRS</button><button class="tab" role="tab" data-d="SU" aria-selected="false">SU / SUPPSU</button><button class="tab" role="tab" data-d="SC" aria-selected="false">SC / SUPPSC</button><button class="tab" role="tab" data-d="DA" aria-selected="false">DA / SUPPDA</button><button class="tab" role="tab" data-d="DD" aria-selected="false">DD / SUPPDD</button><button class="tab" role="tab" data-d="RELREC" aria-selected="false">RELREC</button><button class="tab" role="tab" data-d="TD" aria-selected="false">Trial design</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count">34 of 34 variables · SDTMIG v3.4</p>
+<ul class="list" id="list"><li><details class="row" id="LBSEQ">
+<summary><span class="vn">LBSEQ</span><span class="lab">Sequence Number</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">A number that makes every LB row unique within a subject. On its own it means nothing clinically; it exists so other datasets (SUPPLB, RELREC, CO) can point at one exact row.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Unique within USUBJID in this domain, not across the study.</li><li>Assign it after your final sort, and don't re-derive it between data cuts if supplemental or related records point at it.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="USUBJID">USUBJID <small>(DM)</small></button><span class="rel out" title="Not in this batch yet">LBGRPID</span><span class="rel out" title="Not in this batch yet">LBSPID</span></div></div>
+
+</div></details></li><li><details class="row" id="LBTESTCD">
+<summary><span class="vn">LBTESTCD</span><span class="lab">Lab Test or Examination Short Name</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The short code for what was measured, such as ALT, HGB or GLUC. This is the topic variable: every LB row answers the question 'what was tested?' through this value.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Topic</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>LBTESTCD</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Maximum 8 characters, must not start with a number, letters, digits and underscores only.</li><li>Use the CDISC controlled term where one exists rather than the lab vendor's own code.</li><li>The same analyte in a different specimen keeps the same code. Glucose in serum and in urine are both GLUC, told apart by LBSPEC.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBTEST">LBTEST</button><button class="rel in" data-go="LBSPEC">LBSPEC</button><button class="rel in" data-go="LBMETHOD">LBMETHOD</button><span class="rel out" title="Not in this batch yet">LBLOINC</span></div></div>
+
+</div></details></li><li><details class="row" id="LBTEST">
+<summary><span class="vn">LBTEST</span><span class="lab">Lab Test or Examination Name</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The readable name that goes with LBTESTCD, for example 'Alanine Aminotransferase' for ALT. Think of it as the decode of the code.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Synonym Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>LBTEST</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Maximum 40 characters.</li><li>Must map one-to-one with LBTESTCD across the whole study: one code, one name.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBTESTCD">LBTESTCD</button></div></div>
+
+</div></details></li><li><details class="row" id="LBCAT">
+<summary><span class="vn">LBCAT</span><span class="lab">Category for Lab Test</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The panel a test belongs to, typically HEMATOLOGY, CHEMISTRY or URINALYSIS. Reviewers use it to filter and to lay out listings.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Grouping Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Sponsor-defined values, but keep them consistent across studies in a submission.</li><li>Don't let it duplicate LBTESTCD or LBSPEC; it should group, not identify.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSCAT">LBSCAT</button></div></div>
+
+</div></details></li><li><details class="row" id="LBSCAT">
+<summary><span class="vn">LBSCAT</span><span class="lab">Subcategory for Lab Test</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">A finer grouping under LBCAT, such as DIFFERENTIAL within haematology or LIVER FUNCTION within chemistry.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Grouping Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Only populate it if LBCAT is populated.</li><li>Leave it out entirely if it adds nothing; it's permissible.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBCAT">LBCAT</button></div></div>
+
+</div></details></li><li><details class="row" id="LBORRES">
+<summary><span class="vn">LBORRES</span><span class="lab">Result or Finding in Original Units</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The result exactly as the lab sent it or the site wrote it down, before any cleaning or unit conversion. It's always character, so '&lt;0.5', '2+', 'NEGATIVE' and '13.2' all fit.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Result Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Don't tidy it. The audit trail runs from here to LBSTRESC.</li><li>If the test wasn't done, leave it null and use LBSTAT and LBREASND instead.</li><li>Units live in LBORRESU, never in the result text.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORRESU">LBORRESU</button><button class="rel in" data-go="LBSTRESC">LBSTRESC</button><button class="rel in" data-go="LBSTAT">LBSTAT</button></div></div>
+
+</div></details></li><li><details class="row" id="LBORRESU">
+<summary><span class="vn">LBORRESU</span><span class="lab">Original Units</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The unit that LBORRES was reported in, for example g/dL or U/L.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>UNIT</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Map vendor spellings onto the UNIT codelist ('U/L' not 'IU/l' variants).</li><li>Null for tests that have no unit, such as a qualitative urine dipstick.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORRES">LBORRES</button><button class="rel in" data-go="LBSTRESU">LBSTRESU</button></div></div>
+
+</div></details></li><li><details class="row" id="LBORNRLO">
+<summary><span class="vn">LBORNRLO</span><span class="lab">Reference Range Lower Limit in Orig Unit</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The bottom of the normal range, as supplied by the lab, in the same units as LBORRES.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Character, so ranges come across as received.</li><li>Only for continuous results. Categorical normal values go in LBSTNRC.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORNRHI">LBORNRHI</button><button class="rel in" data-go="LBSTNRLO">LBSTNRLO</button><button class="rel in" data-go="LBNRIND">LBNRIND</button></div></div>
+
+</div></details></li><li><details class="row" id="LBORNRHI">
+<summary><span class="vn">LBORNRHI</span><span class="lab">Reference Range Upper Limit in Orig Unit</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The top of the normal range, as supplied by the lab, in original units.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Ranges often vary by age, sex or lab. Store the range that applied to this subject's sample, not a study-wide one.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORNRLO">LBORNRLO</button><button class="rel in" data-go="LBSTNRHI">LBSTNRHI</button><button class="rel in" data-go="LBNRIND">LBNRIND</button></div></div>
+
+</div></details></li><li><details class="row" id="LBSTRESC">
+<summary><span class="vn">LBSTRESC</span><span class="lab">Character Result/Finding in Std Format</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The cleaned-up result in your standard units and format. Every result has a value here, numeric or not, which makes this the column to use when you want one place for all results.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Result Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>LBSTRESC</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Populate it whenever LBORRES is populated.</li><li>Numbers are converted to standard units and written as text, e.g. '132'.</li><li>Values such as '&lt;0.5' stay as they are here, and LBSTRESN is left null. Don't impute a number in SDTM.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORRES">LBORRES</button><button class="rel in" data-go="LBSTRESN">LBSTRESN</button><button class="rel in" data-go="LBSTRESU">LBSTRESU</button></div></div>
+
+</div></details></li><li><details class="row" id="LBSTRESN">
+<summary><span class="vn">LBSTRESN</span><span class="lab">Numeric Result/Finding in Standard Units</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The numeric copy of LBSTRESC, for results that are genuinely numbers. This is what feeds AVAL in ADaM for most lab parameters.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Result Qualifier</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Only populated when LBSTRESC is a plain number.</li><li>'&lt;0.5', 'TRACE' or 'POSITIVE' give a null here. Any imputation for analysis belongs in ADaM, documented there.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSTRESC">LBSTRESC</button><button class="rel in" data-go="LBSTRESU">LBSTRESU</button><button class="rel in" data-go="ADLB-AVAL">AVAL <small>(ADLB)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="LBSTRESU">
+<summary><span class="vn">LBSTRESU</span><span class="lab">Standard Units</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The unit for LBSTRESC and LBSTRESN after conversion.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>UNIT</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Pick one standard unit per test (and specimen) and use it for the whole study.</li><li>Whether that's SI or conventional is the sponsor's choice, but say so in the reviewer's guide.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSTRESC">LBSTRESC</button><button class="rel in" data-go="LBSTRESN">LBSTRESN</button><button class="rel in" data-go="LBORRESU">LBORRESU</button></div></div>
+
+</div></details></li><li><details class="row" id="LBSTNRLO">
+<summary><span class="vn">LBSTNRLO</span><span class="lab">Reference Range Lower Limit-Std Units</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The lower normal limit converted to standard units, using the same factor as the result.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Numeric, unlike the original-unit version.</li><li>If you convert the result, convert the range too, or LBNRIND and ADaM flags won't line up.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSTNRHI">LBSTNRHI</button><button class="rel in" data-go="LBORNRLO">LBORNRLO</button><button class="rel in" data-go="ADLB-ANRLO">ANRLO <small>(ADLB)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="LBSTNRHI">
+<summary><span class="vn">LBSTNRHI</span><span class="lab">Reference Range Upper Limit-Std Units</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The upper normal limit in standard units.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Carries into ADaM as ANRHI, so get it right here and the analysis follows.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSTNRLO">LBSTNRLO</button><button class="rel in" data-go="LBORNRHI">LBORNRHI</button><button class="rel in" data-go="ADLB-ANRHI">ANRHI <small>(ADLB)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="LBNRIND">
+<summary><span class="vn">LBNRIND</span><span class="lab">Reference Range Indicator</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Where the result sits against its normal range: LOW, NORMAL, HIGH, or ABNORMAL for non-continuous tests.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>NRIND</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>It's about the reference range, not clinical significance. That's LBCLSIG.</li><li>Say in your define.xml or reviewer's guide whether it was derived from original or standard ranges, or taken from the lab's own flag.</li><li>Leave it null when there's no range to compare against.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBORNRLO">LBORNRLO</button><button class="rel in" data-go="LBORNRHI">LBORNRHI</button><span class="rel out" title="Not in this batch yet">LBCLSIG</span><button class="rel in" data-go="ADLB-ANRIND">ANRIND <small>(ADLB)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="LBSTAT">
+<summary><span class="vn">LBSTAT</span><span class="lab">Completion Status</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Set to NOT DONE when a planned test has no result. It's how you keep a record of a missed test without inventing a value.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>ND</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>The only allowed value is NOT DONE.</li><li>Must be null whenever LBORRES has a value.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBREASND">LBREASND</button><button class="rel in" data-go="LBORRES">LBORRES</button></div></div>
+
+</div></details></li><li><details class="row" id="LBREASND">
+<summary><span class="vn">LBREASND</span><span class="lab">Reason Test Not Done</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Why the test didn't happen, e.g. SAMPLE HAEMOLYSED or SUBJECT REFUSED.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Only used alongside LBSTAT = NOT DONE.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBSTAT">LBSTAT</button></div></div>
+
+</div></details></li><li><details class="row" id="LBSPEC">
+<summary><span class="vn">LBSPEC</span><span class="lab">Specimen Type</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">What the sample was: SERUM, PLASMA, URINE, WHOLE BLOOD and so on.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>SPECTYPE</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Permissible on paper, but in practice you need it whenever one test code covers more than one specimen.</li><li>It's part of what makes a lab result unique, so include it in your natural key.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBTESTCD">LBTESTCD</button><button class="rel in" data-go="LBMETHOD">LBMETHOD</button></div></div>
+
+</div></details></li><li><details class="row" id="LBMETHOD">
+<summary><span class="vn">LBMETHOD</span><span class="lab">Method of Test or Examination</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">How the test was run, such as a dipstick or a particular assay.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>METHOD</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Worth populating when the same test was measured by different methods and the results aren't comparable.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBTESTCD">LBTESTCD</button><button class="rel in" data-go="LBSPEC">LBSPEC</button></div></div>
+
+</div></details></li><li><details class="row" id="LBLOBXFL">
+<summary><span class="vn">LBLOBXFL</span><span class="lab">Last Observation Before Exposure Flag</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Marks the last non-missing result before the subject's first dose (RFXSTDTC). It's an objective, mechanical flag. It isn't your analysis baseline.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>NY</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>'Y' or null; never 'N'.</li><li>Flag one record per test (and specimen, where relevant) per subject.</li><li>Your ADaM baseline (ABLFL) may follow different rules, such as an average or a specific visit window. That's fine.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBBLFL">LBBLFL</button><button class="rel in" data-go="RFXSTDTC">RFXSTDTC <small>(DM)</small></button><button class="rel in" data-go="ADLB-ABLFL">ABLFL <small>(ADLB)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="LBBLFL">
+<summary><span class="vn">LBBLFL</span><span class="lab">Baseline Flag</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The older-style baseline flag. In SDTMIG 3.4 it's only kept for backward compatibility; LBLOBXFL is the one to use.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>NY</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>For new studies on 3.4, use LBLOBXFL and leave this out unless there's a reason to keep it.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBLOBXFL">LBLOBXFL</button><button class="rel in" data-go="ADLB-ABLFL">ABLFL <small>(ADLB)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="LBFAST">
+<summary><span class="vn">LBFAST</span><span class="lab">Fasting Status</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Whether the subject had fasted before the sample was taken: Y, N or U.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>NY</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Matters for glucose and lipids; reviewers will look for it there.</li><li>Reflects what actually happened, not just what the protocol asked for.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBTESTCD">LBTESTCD</button></div></div>
+
+</div></details></li><li><details class="row" id="LBTOXGR">
+<summary><span class="vn">LBTOXGR</span><span class="lab">Standard Toxicity Grade</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The toxicity grade for the result on a standard scale, usually NCI CTCAE, e.g. '3'.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>It's character, even though grades look like numbers.</li><li>Document which scale and version you used. Graders differ between CTCAE versions.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><span class="rel out" title="Not in this batch yet">LBTOX</span><button class="rel in" data-go="ADLB-ATOXGR">ATOXGR <small>(ADLB)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="LBDTC">
+<summary><span class="vn">LBDTC</span><span class="lab">Date/Time of Specimen Collection</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">When the sample was taken, in ISO 8601 format, e.g. 2026-03-14T08:30.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Collection time, not the date the lab reported it.</li><li>Partial dates are written by truncating, e.g. '2026-03'. Don't impute in SDTM.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBDY">LBDY</button><button class="rel in" data-go="VISITNUM">VISITNUM</button><span class="rel out" title="Not in this batch yet">LBENDTC</span></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="LBDY">
+<summary><span class="vn">LBDY</span><span class="lab">Study Day of Specimen Collection</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The day of the study the sample was taken, counted from the reference start date RFSTDTC.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>There's no day 0. The reference start date is day 1, the day before it is day -1.</li><li>On or after RFSTDTC: date - RFSTDTC + 1. Before: date - RFSTDTC.</li><li>Leave it null when LBDTC is a partial date.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="LBDTC">LBDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button><button class="rel in" data-go="ADLB-ADY">ADY <small>(ADLB)</small></button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="VISITNUM">
+<summary><span class="vn">VISITNUM</span><span class="lab">Visit Number</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The numeric visit identifier, used for sorting and for linking back to the Trial Visits (TV) dataset.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Planned visits should match TV.</li><li>Unscheduled visits often get decimals (e.g. 3.01) so they sort after the planned visit. That's a common convention, so document yours.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SV-VISIT">VISIT <small>(SV)</small></button><button class="rel in" data-go="SV-VISITDY">VISITDY <small>(SV)</small></button><button class="rel in" data-go="ADLB-AVISITN">AVISITN <small>(ADLB)</small></button><button class="rel in" data-go="SV-VISITNUM">VISITNUM <small>(SV)</small></button><button class="rel in" data-go="TV-VISITNUM">VISITNUM <small>(TV)</small></button></div></div>
+
+</div></details></li><li class="grp"><b>SUPPLB</b>Supplemental qualifiers: one row per extra value, linked back to a LB row</li><li><details class="row" id="SUPPLB-RDOMAIN">
+<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The domain the extra information belongs to. In SUPPLB that's always LB.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>DOMAIN</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>SUPPLB also carries STUDYID and USUBJID, both Required, matching the parent LB row.</li><li>There's no DOMAIN variable in a SUPP dataset; RDOMAIN does that job.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPLB-IDVARVAL">IDVARVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPLB-IDVAR">
+<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The name of the LB variable that identifies the parent row or rows, usually LBSEQ.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Holds the variable name as text, e.g. 'LBSEQ', not its value.</li><li>LB is often the biggest domain. If one value applies to a whole sample or panel, pointing IDVAR at LBGRPID or LBREFID can save thousands of SUPPLB rows.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="LBSEQ">LBSEQ</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPLB-IDVARVAL">
+<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The value of IDVAR on the parent row, e.g. '1042' for LBSEQ = 1042.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Character, even when it holds a number. In SAS, use strip(put(lbseq,best.)) to avoid leading spaces that break the merge back.</li><li>Every value must match a real LB row. Orphan records fail conformance checks, and they're easy to create if LB is re-sequenced after SUPPLB is built.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-IDVAR">IDVAR</button><button class="rel in" data-go="LBSEQ">LBSEQ</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPLB-QNAM">
+<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The short name of the extra variable, i.e. the column name it would have had if LB had a standard slot for it. Typical SUPPLB items are sponsor- or vendor-specific details about a sample or result.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Topic</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Maximum 8 characters, can't start with a number, letters, digits and underscores only.</li><li>Check SDTMIG v3.4 before adding one. Items older studies kept in SUPPLB now have standard LB variables, such as LBCLSIG (clinical significance), LBLLOD (lower limit of detection), LBSPCCND (specimen condition) and LBNAM (lab name).</li><li>Results longer than 200 characters keep the first 200 in LBORRES; the rest goes in SUPPLB as LBORRES1, LBORRES2 and so on, split between words.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPLB-QVAL">QVAL</button><button class="rel in" data-go="LBORRES">LBORRES</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPLB-QLABEL">
+<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The readable label for QNAM.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Synonym Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Maximum 40 characters.</li><li>For long-text overflow records, QLABEL is the parent variable's own label, without a number on the end.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-QNAM">QNAM</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPLB-QVAL">
+<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The value of the extra variable for that LB record.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Result Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Always character, up to 200 characters.</li><li>No row without a value. If QVAL would be blank, leave the record out.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-QNAM">QNAM</button><button class="rel in" data-go="SUPPLB-QORIG">QORIG</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPLB-QORIG">
+<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Where the value came from: collected, derived, assigned and so on. For SUPPLB, much of it arrives in the lab vendor's data transfer rather than on a CRF.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Should agree with the origin you give for that QNAM in define.xml.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPLB-QVAL">QVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPLB-QEVAL">
+<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>EVAL</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Null for objective values such as numbers from the lab's data transfer.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPLB-QORIG">QORIG</button></div></div>
+
+</div></details></li></ul>
+<div id="toolview"></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="LB";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

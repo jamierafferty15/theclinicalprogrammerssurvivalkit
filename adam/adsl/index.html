@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>ADaM Subject-Level Analysis Dataset (ADSL): variables explained | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="One row per subject with everything an analysis needs to know about them: demographics, population flags, planned and actual treatment, key dates and…">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/adam/adsl/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="ADaM Subject-Level Analysis Dataset (ADSL): variables explained | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="One row per subject with everything an analysis needs to know about them: demographics, population flags, planned and actual treatment, key dates and…">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/adam/adsl/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL" aria-current="page">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Reference / ADaM</p>
+<div class="dom" id="dom"><h2>Subject-Level Analysis Dataset (ADSL)</h2><p>One row per subject with everything an analysis needs to know about them: demographics, population flags, planned and actual treatment, key dates and disposition. Every other ADaM dataset merges from it.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="false">SDTM</button><button class="std" data-s="ADaM" aria-pressed="true">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="false">Tools</button><button class="std" data-s="FIGS" aria-pressed="false">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-d="ADSL" aria-selected="true">ADSL</button><button class="tab" role="tab" data-d="ADEX" aria-selected="false">ADEX</button><button class="tab" role="tab" data-d="ADAE" aria-selected="false">ADAE</button><button class="tab" role="tab" data-d="ADCM" aria-selected="false">ADCM</button><button class="tab" role="tab" data-d="ADMH" aria-selected="false">ADMH</button><button class="tab" role="tab" data-d="ADLB" aria-selected="false">ADLB</button><button class="tab" role="tab" data-d="ADVS" aria-selected="false">ADVS</button><button class="tab" role="tab" data-d="ADEG" aria-selected="false">ADEG</button><button class="tab" role="tab" data-d="ADQS" aria-selected="false">ADQS</button><button class="tab" role="tab" data-d="ADPC" aria-selected="false">ADPC</button><button class="tab" role="tab" data-d="ADPP" aria-selected="false">ADPP</button><button class="tab" role="tab" data-d="ADRS" aria-selected="false">ADRS</button><button class="tab" role="tab" data-d="ADTTE" aria-selected="false">ADTTE</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false" hidden="">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count">56 of 56 variables · ADaMIG v1.3 / OCCDS v1.1 / NCA v1.0</p>
+<ul class="list" id="list"><li class="grp"><b>Identifiers</b></li><li><details class="row" id="ADSL-USUBJID">
+<summary><span class="vn">USUBJID</span><span class="lab">Unique Subject Identifier</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Straight from DM. ADSL has exactly one row per subject, and every other ADaM dataset joins back to it on USUBJID.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Identifiers</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>One row per subject, no exceptions. A duplicate USUBJID in ADSL is a showstopper.</li><li>Usually includes every subject in DM, including screen failures if the SAP reports them; population flags decide who's analysed.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="USUBJID">USUBJID <small>(DM)</small></button><button class="rel in" data-go="ADSL-SAFFL">SAFFL</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-SUBJID">
+<summary><span class="vn">SUBJID</span><span class="lab">Subject Identifier for the Study</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from DM. Required in ADSL, though optional in other ADaM datasets.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Identifiers</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUBJID">SUBJID <small>(DM)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-SITEID">
+<summary><span class="vn">SITEID</span><span class="lab">Study Site Identifier</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from DM. Required in ADSL.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Identifiers</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Small sites are often pooled for analysis; that goes in SITEGRy, not here.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SITEID">SITEID <small>(DM)</small></button><button class="rel in" data-go="ADSL-SITEGRy">SITEGRy</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-SITEGRy">
+<summary><span class="vn">SITEGRy</span><span class="lab">Pooled Site Group y</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Sites grouped together for analysis, e.g. small sites combined. The y is a number for the grouping rule, so SITEGR1, SITEGR2 and so on.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Identifiers</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>SITEGR2 means 'site grouping using the second rule', not 'the second group of sites'.</li><li>Add SITEGRyN if you need a numeric version for ordering; the two must match one-to-one.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-SITEID">SITEID</button><button class="rel in" data-go="ADSL-REGIONy">REGIONy</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-REGIONy">
+<summary><span class="vn">REGIONy</span><span class="lab">Geographic Region y</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">A geographic grouping for analysis, e.g. REGION1 = Europe / North America / Rest of World.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Identifiers</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Different regional splits get different y values, e.g. REGION2 = United States vs Rest of World.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="COUNTRY">COUNTRY <small>(DM)</small></button><button class="rel in" data-go="ADSL-SITEGRy">SITEGRy</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/figures/forest-plot/" data-go="forest-plot"><small>Figure</small>Forest plot <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li class="grp"><b>Demographics</b></li><li><details class="row" id="ADSL-AGE">
+<summary><span class="vn">AGE</span><span class="lab">Age</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">Copied from DM.AGE without change.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Demographics</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>If the analysis needs age calculated differently (e.g. at randomisation rather than consent), keep AGE as-is and add AAGE.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AGE">AGE <small>(DM)</small></button><button class="rel in" data-go="ADSL-AAGE">AAGE</button><button class="rel in" data-go="ADSL-AGEGRy">AGEGRy</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/age/" data-go="age"><small>Tool</small>Age calculator <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADSL-AGEU">
+<summary><span class="vn">AGEU</span><span class="lab">Age Units</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from DM.AGEU.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Demographics</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>AGEU</code></dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-AGE">AGE</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/age/" data-go="age"><small>Tool</small>Age calculator <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADSL-AAGE">
+<summary><span class="vn">AAGE</span><span class="lab">Analysis Age</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">Age as calculated for analysis, when that differs from DM.AGE.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Demographics</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required whenever the analysis uses an age that's different from DM.AGE. Don't overwrite AGE.</li><li>Document the reference date and the rounding rule in define.xml.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-AGE">AGE</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-AGEGRy">
+<summary><span class="vn">AGEGRy</span><span class="lab">Pooled Age Group y</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">An age grouping for analysis, e.g. AGEGR1 = '&lt;65' / '&gt;=65'.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Demographics</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Use a separate y for each grouping scheme in the SAP.</li><li>Pair with AGEGRyN for sort order.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-AGEGRyN">AGEGRyN</button><button class="rel in" data-go="ADSL-AGE">AGE</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/age/" data-go="age"><small>Tool</small>Age calculator <span aria-hidden="true">→</span></a><a class="pglink" href="/figures/forest-plot/" data-go="forest-plot"><small>Figure</small>Forest plot <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADSL-AGEGRyN">
+<summary><span class="vn">AGEGRyN</span><span class="lab">Pooled Age Group y (N)</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The numeric version of AGEGRy, used to order the groups in tables.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Demographics</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>One-to-one with AGEGRy, and can't exist without it.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-AGEGRy">AGEGRy</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/age/" data-go="age"><small>Tool</small>Age calculator <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADSL-SEX">
+<summary><span class="vn">SEX</span><span class="lab">Sex</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from DM.SEX.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Demographics</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>SEX</code></dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SEX">SEX <small>(DM)</small></button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/figures/forest-plot/" data-go="forest-plot"><small>Figure</small>Forest plot <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADSL-RACE">
+<summary><span class="vn">RACE</span><span class="lab">Race</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from DM.RACE.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Demographics</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>RACE</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Groupings for analysis, e.g. White vs Other, go in RACEGRy.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RACE">RACE <small>(DM)</small></button><button class="rel in" data-go="ADSL-RACEGRy">RACEGRy</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-RACEGRy">
+<summary><span class="vn">RACEGRy</span><span class="lab">Pooled Race Group y</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">A grouping of race for analysis.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Demographics</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Add RACEGRyN for ordering if needed.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-RACE">RACE</button></div></div>
+
+</div></details></li><li class="grp"><b>Population flags</b></li><li><details class="row" id="ADSL-SAFFL">
+<summary><span class="vn">SAFFL</span><span class="lab">Safety Population Flag</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Y if the subject is in the safety population, as defined in the SAP (typically everyone who took at least one dose); otherwise N.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Population flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>Y, N</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>ADSL needs at least one population flag. Include the ones your SAP defines, not all of them.</li><li>Population flags in ADSL are always Y or N, never blank. That's different from most other ADaM flags.</li><li>A numeric version (SAFFN: 1 = Y, 0 = N) is allowed alongside.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-ITTFL">ITTFL</button><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-ITTFL">
+<summary><span class="vn">ITTFL</span><span class="lab">Intent-To-Treat Population Flag</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Y if the subject is in the intent-to-treat population, as defined in the SAP; otherwise N.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Population flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>Y, N</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Usually based on randomisation, analysed by planned treatment (TRTxxP).</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-FASFL">FASFL</button><button class="rel in" data-go="ADSL-RANDFL">RANDFL</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-FASFL">
+<summary><span class="vn">FASFL</span><span class="lab">Full Analysis Set Population Flag</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Y if the subject is in the full analysis set, as defined in the SAP; otherwise N.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Population flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>Y, N</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Often close to ITT but with protocol-defined exclusions. Follow the SAP wording exactly.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-ITTFL">ITTFL</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-PPROTFL">
+<summary><span class="vn">PPROTFL</span><span class="lab">Per-Protocol Population Flag</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Y if the subject is in the per-protocol population; otherwise N.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Population flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>Y, N</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Usually depends on protocol deviations; keep the logic traceable, e.g. via DV or a deviation dataset.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-FASFL">FASFL</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-COMPLFL">
+<summary><span class="vn">COMPLFL</span><span class="lab">Completers Population Flag</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Y if the subject is in the completers population as defined in the SAP; otherwise N.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Population flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>Y, N</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Not necessarily the same as EOSSTT = COMPLETED. Check the SAP definition.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-EOSSTT">EOSSTT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-RANDFL">
+<summary><span class="vn">RANDFL</span><span class="lab">Randomized Population Flag</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Y if the subject was randomised; otherwise N.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Population flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>Y, N</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Should line up with RANDDT being populated.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-RANDDT">RANDDT</button><button class="rel in" data-go="ADSL-ITTFL">ITTFL</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-ENRLFL">
+<summary><span class="vn">ENRLFL</span><span class="lab">Enrolled Population Flag</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Y if the subject was enrolled, as the SAP defines it; otherwise N.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Population flags</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>Y, N</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Useful for disposition tables that start from everyone enrolled.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-ENRLDT">ENRLDT</button></div></div>
+
+</div></details></li><li class="grp"><b>Treatment</b></li><li><details class="row" id="ADSL-ARM">
+<summary><span class="vn">ARM</span><span class="lab">Description of Planned Arm</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from DM.ARM.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Tables normally use TRTxxP rather than ARM, because ARM can include non-treatment elements.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ARM">ARM <small>(DM)</small></button><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-ACTARM">
+<summary><span class="vn">ACTARM</span><span class="lab">Description of Actual Arm</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Copied from DM.ACTARM.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ACTARM">ACTARM <small>(DM)</small></button><button class="rel in" data-go="ADSL-TRTxxA">TRTxxA</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRTxxP">
+<summary><span class="vn">TRTxxP</span><span class="lab">Planned Treatment for Period xx</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The treatment the subject was planned (usually randomised) to get in period xx. In a simple parallel study, TRT01P is the randomised treatment and the main 'by treatment' variable.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>TRT01P is always required. Add TRT02P and so on for crossover or multi-period designs.</li><li>Usually derived from ARM, but holds only the treatment name, e.g. 'Drug X 10 mg' rather than the whole arm description.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTxxPN">TRTxxPN</button><button class="rel in" data-go="ADSL-TRTxxA">TRTxxA</button><button class="rel in" data-go="ADSL-ARM">ARM</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRTxxPN">
+<summary><span class="vn">TRTxxPN</span><span class="lab">Planned Treatment for Period xx (N)</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The numeric version of TRTxxP, used to order treatments in tables.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>One-to-one with TRTxxP.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRTxxA">
+<summary><span class="vn">TRTxxA</span><span class="lab">Actual Treatment for Period xx</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The treatment the subject actually received in period xx.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required when some subjects got a different treatment from the one planned and the SAP analyses data 'as treated', typically safety.</li><li>Safety tables usually summarise by TRT01A; efficacy by TRT01P.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTxxAN">TRTxxAN</button><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP</button><button class="rel in" data-go="ADSL-SAFFL">SAFFL</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRTxxAN">
+<summary><span class="vn">TRTxxAN</span><span class="lab">Actual Treatment for Period xx (N)</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The numeric version of TRTxxA.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>One-to-one with TRTxxA, and can't exist without it.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTxxA">TRTxxA</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRTSEQP">
+<summary><span class="vn">TRTSEQP</span><span class="lab">Planned Sequence of Treatments</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The planned sequence of treatments across periods, e.g. 'Drug A then Placebo'.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required when the analysis uses treatment sequence, e.g. in a crossover.</li><li>Not necessarily the same as ARM, which can include non-treatment elements.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTSEQA">TRTSEQA</button><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRTSEQA">
+<summary><span class="vn">TRTSEQA</span><span class="lab">Actual Sequence of Treatments</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The sequence of treatments the subject actually received.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required when actual sequence differs from planned for any subject and the analysis uses it.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTSEQP">TRTSEQP</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRxxPGy">
+<summary><span class="vn">TRxxPGy</span><span class="lab">Planned Pooled Treatment y for Period xx</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">A pooling of planned treatments for analysis, e.g. all active doses combined vs placebo.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>The actual-treatment version is TRxxAGy.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-DOSExxP">
+<summary><span class="vn">DOSExxP</span><span class="lab">Planned Treatment Dose for Period xx</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The planned dose for period xx, when it's useful to analyse dose numerically, e.g. dose-response.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>An addition to TRTxxP, never a replacement for it.</li><li>Unit goes in DOSExxU.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP</button></div></div>
+
+</div></details></li><li class="grp"><b>Treatment timing</b></li><li><details class="row" id="ADSL-TRTSDT">
+<summary><span class="vn">TRTSDT</span><span class="lab">Date of First Exposure to Treatment</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The date of first study treatment, as a numeric date. It drives treatment-emergent flags and study-day calculations across ADaM.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required when there's an investigational product (TRTSDT and/or TRTSDTM).</li><li>Doesn't have to equal DM.RFXSTDTC: the SAP may define first exposure differently, e.g. ignoring a run-in dose.</li><li>If any part was imputed, TRTSDTF must say so.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTSDTM">TRTSDTM</button><button class="rel in" data-go="ADSL-TRTSDTF">TRTSDTF</button><button class="rel in" data-go="RFXSTDTC">RFXSTDTC <small>(DM)</small></button><button class="rel in" data-go="ADSL-TRTEDT">TRTEDT</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/eair/" data-go="eair"><small>Code recipe</small>Exposure-adjusted rates <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADSL-TRTSDTM">
+<summary><span class="vn">TRTSDTM</span><span class="lab">Datetime of First Exposure to Treatment</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The datetime of first study treatment, numeric.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Needed when time matters, e.g. an AE on day 1 before or after the first dose.</li><li>TRTSDT is usually the date part of TRTSDTM.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRTSDTF">
+<summary><span class="vn">TRTSDTF</span><span class="lab">Date of First Exposure Imput. Flag</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Says which part of the first-dose date was imputed: D (day), M (month and day) or Y (year, month and day).</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>DATEFL</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required whenever any part of TRTSDT was imputed; null when nothing was.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRTEDT">
+<summary><span class="vn">TRTEDT</span><span class="lab">Date of Last Exposure to Treatment</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The date of last study treatment, as a numeric date.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required when there's an investigational product.</li><li>Missing for subjects still on treatment at data cut-off; the SAP should say how to handle that.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTEDTM">TRTEDTM</button><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT</button><button class="rel in" data-go="ADSL-TRTDURD">TRTDURD</button><button class="rel in" data-go="RFXENDTC">RFXENDTC <small>(DM)</small></button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/recipes/eair/" data-go="eair"><small>Code recipe</small>Exposure-adjusted rates <span aria-hidden="true">→</span></a><a class="pglink" href="/figures/swimmer-plot/" data-go="swimmer-plot"><small>Figure</small>Swimmer plot <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADSL-TRTEDTM">
+<summary><span class="vn">TRTEDTM</span><span class="lab">Datetime of Last Exposure to Treatment</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The datetime of last study treatment.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTEDT">TRTEDT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRxxSDT">
+<summary><span class="vn">TRxxSDT</span><span class="lab">Date of First Exposure in Period xx</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The date of first treatment in period xx, e.g. TR01SDT, TR02SDT.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Only required when there's more than one treatment period (i.e. TRT02P exists), e.g. crossovers.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRxxEDT">TRxxEDT</button><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP</button><button class="rel in" data-go="ADSL-APxxSDT">APxxSDT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRxxEDT">
+<summary><span class="vn">TRxxEDT</span><span class="lab">Date of Last Exposure in Period xx</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The date of last treatment in period xx.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Same condition as TRxxSDT.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRxxSDT">TRxxSDT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-APxxSDT">
+<summary><span class="vn">APxxSDT</span><span class="lab">Period xx Start Date</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The start of analysis period xx, which may differ from the treatment dates, e.g. including a washout.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Used to assign records to periods (APERIOD) in BDS and OCCDS datasets.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-APxxEDT">APxxEDT</button><button class="rel in" data-go="ADSL-TRxxSDT">TRxxSDT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-APxxEDT">
+<summary><span class="vn">APxxEDT</span><span class="lab">Period xx End Date</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The end of analysis period xx.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Treatment timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-APxxSDT">APxxSDT</button></div></div>
+
+</div></details></li><li class="grp"><b>Trial experience and disposition</b></li><li><details class="row" id="ADSL-RFICDT">
+<summary><span class="vn">RFICDT</span><span class="lab">Date of Informed Consent</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The informed consent date, numeric, usually from DM.RFICDTC.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFICDTC">RFICDTC <small>(DM)</small></button><button class="rel in" data-go="ADSL-RANDDT">RANDDT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-ENRLDT">
+<summary><span class="vn">ENRLDT</span><span class="lab">Date of Enrollment</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The date the subject was enrolled, as defined by the study.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-ENRLFL">ENRLFL</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-RANDDT">
+<summary><span class="vn">RANDDT</span><span class="lab">Date of Randomization</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The date the subject was randomised, usually from the DS randomisation milestone.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required in randomised trials.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-RANDFL">RANDFL</button><button class="rel in" data-go="DSSTDTC">DSSTDTC <small>(DS)</small></button><button class="rel in" data-go="ADTTE-STARTDT">STARTDT <small>(ADTTE)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-EOSSTT">
+<summary><span class="vn">EOSSTT</span><span class="lab">End of Study Status</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The subject's study status at the end of the study or the data cut-off: COMPLETED, DISCONTINUED or ONGOING.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>SBJTSTAT</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>ONGOING matters for interim analyses; don't force everyone into completed or discontinued.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-DCSREAS">DCSREAS</button><button class="rel in" data-go="ADSL-EOSDT">EOSDT</button><button class="rel in" data-go="ADSL-EOTSTT">EOTSTT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-EOSDT">
+<summary><span class="vn">EOSDT</span><span class="lab">End of Study Date</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The date the subject completed or discontinued the study, or the cut-off date for interim analyses.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-EOSSTT">EOSSTT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-DCSREAS">
+<summary><span class="vn">DCSREAS</span><span class="lab">Reason for Discontinuation from Study</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The reason the subject discontinued the study, usually from DS.DSDECOD on the study-participation disposition record.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Null for completers and ongoing subjects.</li><li>Extra detail (e.g. 'other, specify') goes in DCSREASP.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-EOSSTT">EOSSTT</button><button class="rel in" data-go="DSDECOD">DSDECOD <small>(DS)</small></button><button class="rel in" data-go="ADSL-DCTREAS">DCTREAS</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-DCSREASP">
+<summary><span class="vn">DCSREASP</span><span class="lab">Reason Spec for Discont from Study</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Free-text detail about why the subject discontinued, e.g. the 'other, specify' text.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-DCSREAS">DCSREAS</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-EOTSTT">
+<summary><span class="vn">EOTSTT</span><span class="lab">End of Treatment Status</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The subject's treatment status: COMPLETED, DISCONTINUED or ONGOING.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>SBJTSTAT</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Separate from EOSSTT. A subject can stop treatment early but stay in the study for follow-up.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-DCTREAS">DCTREAS</button><button class="rel in" data-go="ADSL-EOSSTT">EOSSTT</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/figures/swimmer-plot/" data-go="swimmer-plot"><small>Figure</small>Swimmer plot <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="ADSL-DCTREAS">
+<summary><span class="vn">DCTREAS</span><span class="lab">Reason for Discontinuation of Treatment</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The reason the subject stopped study treatment early.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Usually from the DS study-treatment disposition record.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-EOTSTT">EOTSTT</button><button class="rel in" data-go="DSSCAT">DSSCAT <small>(DS)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRTDURD">
+<summary><span class="vn">TRTDURD</span><span class="lab">Total Treatment Duration (Days)</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">Total time on treatment in days, typically TRTEDT - TRTSDT + 1.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Spell out the formula in define.xml, including what happens for subjects with no last-dose date.</li><li>TRTDURM and TRTDURY give the same duration in months or years.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT</button><button class="rel in" data-go="ADSL-TRTEDT">TRTEDT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-TRCMP">
+<summary><span class="vn">TRCMP</span><span class="lab">Treatment Compliance (%)</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">Overall percentage compliance with study treatment.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Useful for subgroups or a per-protocol definition. Document the formula.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-PPROTFL">PPROTFL</button><button class="rel in" data-go="DASTRESN">DASTRESN <small>(DA)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-LSTALVDT">
+<summary><span class="vn">LSTALVDT</span><span class="lab">Date Last Known Alive</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The last date the subject was known to be alive, often used for survival censoring.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>If you include it, populate it for everyone.</li><li>Document how it's derived, especially if it differs for subjects who died.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-DTHDT">DTHDT</button><button class="rel in" data-go="ADTTE-ADT">ADT <small>(ADTTE)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-DTHDT">
+<summary><span class="vn">DTHDT</span><span class="lab">Date of Death</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The date of death, derived from DM.DTHDTC.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>If any part was imputed, DTHDTF must say so.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-DTHDTF">DTHDTF</button><button class="rel in" data-go="DTHDTC">DTHDTC <small>(DM)</small></button><button class="rel in" data-go="ADSL-DTHCAUS">DTHCAUS</button><button class="rel in" data-go="ADTTE-ADT">ADT <small>(ADTTE)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-DTHDTF">
+<summary><span class="vn">DTHDTF</span><span class="lab">Date of Death Imputation Flag</span>
+<span class="tags"><span class="tag Cond">Conditional</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Says which part of the death date was imputed.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Conditional</dd></div><div><dt>Codelist</dt><dd><code>DATEFL</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required whenever DTHDT was imputed.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-DTHDT">DTHDT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-DTHCAUS">
+<summary><span class="vn">DTHCAUS</span><span class="lab">Cause of Death</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The cause of death, e.g. from the DS or AE data.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Trial experience and disposition</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Groupings for tables go in DTHCGRy.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-DTHDT">DTHDT</button><button class="rel in" data-go="DDTESTCD">DDTESTCD <small>(DD)</small></button></div></div>
+
+</div></details></li><li class="grp"><b>Stratification</b></li><li><details class="row" id="ADSL-STRATAR">
+<summary><span class="vn">STRATAR</span><span class="lab">Strata Used for Randomization</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The full stratum the subject was randomised in, as recorded by the randomisation system, e.g. 'Europe / Age &lt; 65'.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Stratification</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Keep the randomisation-system value even if it was wrong. Verified values go in STRATAV.</li><li>Analyses stratified 'as randomised' use these, not the verified values.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-STRATwR">STRATwR</button><button class="rel in" data-go="ADSL-RANDDT">RANDDT</button></div></div>
+
+</div></details></li><li><details class="row" id="ADSL-STRATwR">
+<summary><span class="vn">STRATwR</span><span class="lab">Strat Factor w Value Used for Rand</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The subject's value of stratification factor w as used for randomisation, e.g. STRAT1R = 'Europe'.</p>
+<dl class="meta"><div><dt>Group</dt><dd>Stratification</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Describe each factor in STRATwD.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ADSL-STRATAR">STRATAR</button></div></div>
+
+</div></details></li></ul>
+<div id="toolview"></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="ADSL";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>SDTM Concomitant/Prior Medications (CM) and SUPPCM: variables explained | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="Every medication the subject took besides study treatment, before or during the study, as reported and coded, usually to WHODrug.">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/sdtm/cm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="SDTM Concomitant/Prior Medications (CM) and SUPPCM: variables explained | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="Every medication the subject took besides study treatment, before or during the study, as reported and coded, usually to WHODrug.">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/sdtm/cm/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM" aria-current="page">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Reference / SDTM</p>
+<div class="dom" id="dom"><h2>Concomitant/Prior Medications (CM) and SUPPCM</h2><p>Every medication the subject took besides study treatment, before or during the study, as reported and coded, usually to WHODrug.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="true">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="false">Tools</button><button class="std" data-s="FIGS" aria-pressed="false">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-d="DM" aria-selected="false">DM / SUPPDM</button><button class="tab" role="tab" data-d="DS" aria-selected="false">DS / SUPPDS</button><button class="tab" role="tab" data-d="EX" aria-selected="false">EX / SUPPEX</button><button class="tab" role="tab" data-d="EC" aria-selected="false">EC / SUPPEC</button><button class="tab" role="tab" data-d="AE" aria-selected="false">AE / SUPPAE</button><button class="tab" role="tab" data-d="LB" aria-selected="false">LB / SUPPLB</button><button class="tab" role="tab" data-d="VS" aria-selected="false">VS / SUPPVS</button><button class="tab" role="tab" data-d="IE" aria-selected="false">IE / SUPPIE</button><button class="tab" role="tab" data-d="SV" aria-selected="false">SV</button><button class="tab" role="tab" data-d="SE" aria-selected="false">SE</button><button class="tab" role="tab" data-d="EG" aria-selected="false">EG / SUPPEG</button><button class="tab" role="tab" data-d="QS" aria-selected="false">QS / SUPPQS</button><button class="tab" role="tab" data-d="MH" aria-selected="false">MH / SUPPMH</button><button class="tab" role="tab" data-d="CM" aria-selected="true">CM / SUPPCM</button><button class="tab" role="tab" data-d="PR" aria-selected="false">PR / SUPPPR</button><button class="tab" role="tab" data-d="CO" aria-selected="false">CO</button><button class="tab" role="tab" data-d="DV" aria-selected="false">DV / SUPPDV</button><button class="tab" role="tab" data-d="CE" aria-selected="false">CE / SUPPCE</button><button class="tab" role="tab" data-d="HO" aria-selected="false">HO / SUPPHO</button><button class="tab" role="tab" data-d="PE" aria-selected="false">PE / SUPPPE</button><button class="tab" role="tab" data-d="FA" aria-selected="false">FA / SUPPFA</button><button class="tab" role="tab" data-d="PC" aria-selected="false">PC / SUPPPC</button><button class="tab" role="tab" data-d="PP" aria-selected="false">PP / SUPPPP</button><button class="tab" role="tab" data-d="TU" aria-selected="false">TU / SUPPTU</button><button class="tab" role="tab" data-d="TR" aria-selected="false">TR / SUPPTR</button><button class="tab" role="tab" data-d="RS" aria-selected="false">RS / SUPPRS</button><button class="tab" role="tab" data-d="SU" aria-selected="false">SU / SUPPSU</button><button class="tab" role="tab" data-d="SC" aria-selected="false">SC / SUPPSC</button><button class="tab" role="tab" data-d="DA" aria-selected="false">DA / SUPPDA</button><button class="tab" role="tab" data-d="DD" aria-selected="false">DD / SUPPDD</button><button class="tab" role="tab" data-d="RELREC" aria-selected="false">RELREC</button><button class="tab" role="tab" data-d="TD" aria-selected="false">Trial design</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count">37 of 37 variables · SDTMIG v3.4</p>
+<ul class="list" id="list"><li><details class="row" id="CMSEQ">
+<summary><span class="vn">CMSEQ</span><span class="lab">Sequence Number</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">Makes each medication row unique within a subject.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Keep it stable if SUPPCM or RELREC point at it, e.g. when linking a medication to the AE it treated.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMSPID">CMSPID</button><button class="rel in" data-go="SUPPCM-IDVAR">IDVAR</button></div></div>
+
+</div></details></li><li><details class="row" id="CMSPID">
+<summary><span class="vn">CMSPID</span><span class="lab">Sponsor-Defined Identifier</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The sponsor's own identifier, often the line number on the con-med log.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Handy for tracing back to the CRF and for building RELREC links to AE or MH.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMSEQ">CMSEQ</button><button class="rel in" data-go="AECONTRT">AECONTRT <small>(AE)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="CMTRT">
+<summary><span class="vn">CMTRT</span><span class="lab">Reported Name of Drug, Med, or Therapy</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The medication exactly as reported, e.g. 'paracetamol 500mg' or a brand name. This is the topic variable.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Topic</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Don't correct or standardise it. Coding goes in CMDECOD; coder edits go in CMMODIFY.</li><li>One medication per row. A combination product recorded as one item stays one row.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMDECOD">CMDECOD</button><button class="rel in" data-go="CMMODIFY">CMMODIFY</button><button class="rel in" data-go="PRTRT">PRTRT <small>(PR)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="CMMODIFY">
+<summary><span class="vn">CMMODIFY</span><span class="lab">Modified Reported Name</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The version of the reported name the coder used, if it had to be changed to code it.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Synonym Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Only populate it when the name was actually modified.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMTRT">CMTRT</button><button class="rel in" data-go="CMDECOD">CMDECOD</button></div></div>
+
+</div></details></li><li><details class="row" id="CMDECOD">
+<summary><span class="vn">CMDECOD</span><span class="lab">Standardized Medication Name</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The standardised name from the coding dictionary, usually WHODrug. This is what con-med tables summarise by.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Synonym Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Permissible on paper in v3.4, but in practice reviewers expect con-meds to be coded.</li><li>State the dictionary and version in define.xml.</li><li>WHODrug is a licensed dictionary. Using it in your data is fine; republishing its content isn't.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMTRT">CMTRT</button><button class="rel in" data-go="CMCLAS">CMCLAS</button><button class="rel in" data-go="ADCM-CMDECOD">CMDECOD <small>(ADCM)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="CMCAT">
+<summary><span class="vn">CMCAT</span><span class="lab">Category for Medication</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">A grouping you choose, often to separate CRF pages such as general con-meds and prior cancer therapies.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Grouping Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Don't use it to label prior vs concomitant. That depends on dates and is usually an ADaM flag.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMSCAT">CMSCAT</button></div></div>
+
+</div></details></li><li><details class="row" id="CMSCAT">
+<summary><span class="vn">CMSCAT</span><span class="lab">Subcategory for Medication</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">A further grouping under CMCAT.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Grouping Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Only populate it if CMCAT is populated.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMCAT">CMCAT</button></div></div>
+
+</div></details></li><li><details class="row" id="CMPRESP">
+<summary><span class="vn">CMPRESP</span><span class="lab">CM Pre-specified</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Y when the CRF asked about this specific medication, e.g. 'Has the subject taken aspirin in the last 7 days?'.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>NY</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>'Y' or null. Free-text con-meds stay null.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMOCCUR">CMOCCUR</button></div></div>
+
+</div></details></li><li><details class="row" id="CMOCCUR">
+<summary><span class="vn">CMOCCUR</span><span class="lab">CM Occurrence</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Whether a pre-specified medication was taken: Y or N.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>NY</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Only use it when CMPRESP = Y.</li><li>Never on free-text con-med rows: if it was written down, it was taken.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMPRESP">CMPRESP</button><button class="rel in" data-go="CMSTAT">CMSTAT</button></div></div>
+
+</div></details></li><li><details class="row" id="CMSTAT">
+<summary><span class="vn">CMSTAT</span><span class="lab">Completion Status</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">NOT DONE when a pre-specified medication question wasn't asked or answered.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>ND</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Different from CMOCCUR = N. 'Not taken' and 'didn't ask' are separate facts.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMREASND">CMREASND</button><button class="rel in" data-go="CMOCCUR">CMOCCUR</button></div></div>
+
+</div></details></li><li><details class="row" id="CMREASND">
+<summary><span class="vn">CMREASND</span><span class="lab">Reason Medication Not Collected</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Why the information about a pre-specified medication wasn't collected.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Only alongside CMSTAT = NOT DONE.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMSTAT">CMSTAT</button></div></div>
+
+</div></details></li><li><details class="row" id="CMINDC">
+<summary><span class="vn">CMINDC</span><span class="lab">Indication</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Why the medication was taken, as reported, e.g. 'headache' or 'hypertension'.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>If it was given for an AE or a medical history condition, RELREC can link the records formally.</li><li>It's free text, so don't expect it to match AETERM exactly.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AECONTRT">AECONTRT <small>(AE)</small></button><button class="rel in" data-go="CMTRT">CMTRT</button><button class="rel in" data-go="MHTERM">MHTERM <small>(MH)</small></button><button class="rel in" data-go="RELREC-RELID">RELID <small>(RELREC)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="CMCLAS">
+<summary><span class="vn">CMCLAS</span><span class="lab">Medication Class</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The drug class from the coding dictionary, usually an ATC level such as 'ANTIBACTERIALS FOR SYSTEMIC USE'.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>A drug can belong to several ATC classes. Pick one approach and document it, rather than duplicating CM rows.</li><li>Comes with its code in CMCLASCD.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMDECOD">CMDECOD</button></div></div>
+
+</div></details></li><li><details class="row" id="CMDOSE">
+<summary><span class="vn">CMDOSE</span><span class="lab">Dose per Administration</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The amount taken each time, e.g. 500 for 500 mg.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Use CMDOSE or CMDOSTXT, never both on the same row.</li><li>Leave the unit out of the number; it goes in CMDOSU.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMDOSU">CMDOSU</button><button class="rel in" data-go="CMDOSTXT">CMDOSTXT</button><button class="rel in" data-go="CMDOSTOT">CMDOSTOT</button></div></div>
+
+</div></details></li><li><details class="row" id="CMDOSTXT">
+<summary><span class="vn">CMDOSTXT</span><span class="lab">Dose Description</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The dose when it isn't a single number, e.g. '1-2' tablets.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Null whenever CMDOSE is populated.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMDOSE">CMDOSE</button></div></div>
+
+</div></details></li><li><details class="row" id="CMDOSU">
+<summary><span class="vn">CMDOSU</span><span class="lab">Dose Units</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The unit for CMDOSE or CMDOSTOT, e.g. mg or TABLET.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>UNIT</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Map CRF spellings to the UNIT codelist.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMDOSE">CMDOSE</button></div></div>
+
+</div></details></li><li><details class="row" id="CMDOSFRM">
+<summary><span class="vn">CMDOSFRM</span><span class="lab">Dose Form</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The form of the medication: TABLET, CREAM, INJECTION and so on.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>FRM</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Use the FRM codelist.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMROUTE">CMROUTE</button></div></div>
+
+</div></details></li><li><details class="row" id="CMDOSFRQ">
+<summary><span class="vn">CMDOSFRQ</span><span class="lab">Dosing Frequency per Interval</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">How often it's taken, e.g. QD, BID or PRN (as needed).</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>FREQ</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>A change in dose or frequency usually starts a new row, with new start and end dates.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMDOSE">CMDOSE</button></div></div>
+
+</div></details></li><li><details class="row" id="CMDOSTOT">
+<summary><span class="vn">CMDOSTOT</span><span class="lab">Total Daily Dose</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The total amount taken over a day, when that's what the CRF collected.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Usually populated instead of CMDOSE, not as well.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMDOSE">CMDOSE</button><button class="rel in" data-go="CMDOSU">CMDOSU</button></div></div>
+
+</div></details></li><li><details class="row" id="CMROUTE">
+<summary><span class="vn">CMROUTE</span><span class="lab">Route of Administration</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">How the medication was taken: ORAL, TOPICAL, INTRAVENOUS and so on.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>ROUTE</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Use the ROUTE codelist.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMDOSFRM">CMDOSFRM</button></div></div>
+
+</div></details></li><li><details class="row" id="CMRSDISC">
+<summary><span class="vn">CMRSDISC</span><span class="lab">Reason the Intervention Was Discontinued</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Why the subject stopped taking the medication, when that was collected.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Leave null if it wasn't asked.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMENDTC">CMENDTC</button></div></div>
+
+</div></details></li><li><details class="row" id="CMSTDTC">
+<summary><span class="vn">CMSTDTC</span><span class="lab">Start Date/Time of Medication</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">When the subject started taking the medication, in ISO 8601.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Partial dates are very common for con-meds, e.g. '2019' for a long-standing medication. Never impute in SDTM.</li><li>Prior vs concomitant flags need imputed dates, so they belong in ADaM.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMENDTC">CMENDTC</button><button class="rel in" data-go="CMSTDY">CMSTDY</button><button class="rel in" data-go="CMSTRF">CMSTRF</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button><button class="rel in" data-go="ADCM-ASTDT">ASTDT <small>(ADCM)</small></button><button class="rel in" data-go="ADCM-PREFL">PREFL <small>(ADCM)</small></button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="CMENDTC">
+<summary><span class="vn">CMENDTC</span><span class="lab">End Date/Time of Medication</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">When the subject stopped taking the medication, in ISO 8601.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Null for ongoing medications. Use CMENRTPT and CMENTPT to say it was ongoing.</li><li>Can't be before CMSTDTC.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMSTDTC">CMSTDTC</button><button class="rel in" data-go="CMENRTPT">CMENRTPT</button><button class="rel in" data-go="CMENDY">CMENDY</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="CMSTDY">
+<summary><span class="vn">CMSTDY</span><span class="lab">Study Day of Start of Medication</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">Study day the medication started, counted from RFSTDTC. Often negative for prior medications.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>No day 0. Null when CMSTDTC is partial.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMSTDTC">CMSTDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="CMENDY">
+<summary><span class="vn">CMENDY</span><span class="lab">Study Day of End of Medication</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">Study day the medication stopped.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Same no-day-0 rule as CMSTDY.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMENDTC">CMENDTC</button><button class="rel in" data-go="CMSTDY">CMSTDY</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="CMSTRF">
+<summary><span class="vn">CMSTRF</span><span class="lab">Start Relative to Reference Period</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">When the medication started relative to the study reference period (RFSTDTC to RFENDTC), e.g. BEFORE.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>STENRF</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Mainly useful when only a relative answer was collected, like a 'started before the study' tick box.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMSTDTC">CMSTDTC</button><button class="rel in" data-go="CMENRF">CMENRF</button><button class="rel in" data-go="RFSTDTC">RFSTDTC <small>(DM)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="CMENRF">
+<summary><span class="vn">CMENRF</span><span class="lab">End Relative to Reference Period</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">When the medication ended relative to the study reference period.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>STENRF</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>For a CRF 'ongoing' tick box tied to a specific visit, CMENRTPT with CMENTPT is usually the better fit.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMENDTC">CMENDTC</button><button class="rel in" data-go="CMENRTPT">CMENRTPT</button></div></div>
+
+</div></details></li><li><details class="row" id="CMENRTPT">
+<summary><span class="vn">CMENRTPT</span><span class="lab">End Relative to Reference Time Point</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Says whether the medication was still being taken at a named reference point, e.g. ONGOING at the final visit.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>STENRF</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Always paired with CMENTPT.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMENTPT">CMENTPT</button><button class="rel in" data-go="CMENDTC">CMENDTC</button><button class="rel in" data-go="AEENRTPT">AEENRTPT <small>(AE)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="CMENTPT">
+<summary><span class="vn">CMENTPT</span><span class="lab">End Reference Time Point</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The reference point CMENRTPT is measured against, e.g. 'END OF STUDY'.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Must be populated whenever CMENRTPT is.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="CMENRTPT">CMENRTPT</button></div></div>
+
+</div></details></li><li class="grp"><b>SUPPCM</b>Supplemental qualifiers: one row per extra value, linked back to a CM row</li><li><details class="row" id="SUPPCM-RDOMAIN">
+<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The domain the extra information belongs to. In SUPPCM that's always CM.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>DOMAIN</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>SUPPCM also carries STUDYID and USUBJID, both Required, matching the parent CM row.</li><li>There's no DOMAIN variable in a SUPP dataset; RDOMAIN does that job.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPCM-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPCM-IDVARVAL">IDVARVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPCM-IDVAR">
+<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The name of the CM variable that identifies the parent row, usually CMSEQ.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Holds the variable name as text, e.g. 'CMSEQ', not its value.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPCM-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="CMSEQ">CMSEQ</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPCM-IDVARVAL">
+<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The value of IDVAR on the parent row, e.g. '8' for CMSEQ = 8.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Character, even when it holds a number. In SAS, use strip(put(cmseq,best.)) to avoid leading spaces that break the merge back.</li><li>Every value must match a real CM row. Re-sequencing CM after building SUPPCM is the usual cause of orphan records.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPCM-IDVAR">IDVAR</button><button class="rel in" data-go="CMSEQ">CMSEQ</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPCM-QNAM">
+<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The short name of the extra variable, i.e. the column name it would have had if CM had a standard slot for it.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Topic</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Maximum 8 characters, can't start with a number, letters, digits and underscores only.</li><li>Only for genuinely non-standard information. Check the CM variables in SDTMIG v3.4 first; many items have a standard home now.</li><li>Text over 200 characters keeps the first 200 in the parent variable; the rest goes here with QNAMs formed by adding 1, 2 and so on to the parent variable name.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPCM-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPCM-QVAL">QVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPCM-QLABEL">
+<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The readable label for QNAM.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Synonym Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Maximum 40 characters.</li><li>One QNAM, one QLABEL, consistently across the whole dataset.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPCM-QNAM">QNAM</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPCM-QVAL">
+<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The value of the extra variable for that CM record.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Result Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Always character, up to 200 characters.</li><li>No row without a value. If QVAL would be blank, leave the record out.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPCM-QNAM">QNAM</button><button class="rel in" data-go="SUPPCM-QORIG">QORIG</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPCM-QORIG">
+<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Where the value came from: collected, derived, assigned and so on.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Should agree with the origin you give for that QNAM in define.xml.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPCM-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPCM-QVAL">QVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPCM-QEVAL">
+<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>EVAL</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Null for objective values such as data copied straight from the CRF.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPCM-QORIG">QORIG</button></div></div>
+
+</div></details></li></ul>
+<div id="toolview"></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="CM";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

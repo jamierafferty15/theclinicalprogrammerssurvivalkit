@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>ISO 8601 converter, with SAS and R code | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="Turn a date as collected, including unknown parts, into an SDTM --DTC value, or build an ISO 8601 duration.">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/tools/iso-8601/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="ISO 8601 converter, with SAS and R code | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="Turn a date as collected, including unknown parts, into an SDTM --DTC value, or build an ISO 8601 duration.">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/tools/iso-8601/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601" aria-current="page">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Programming / Derivation tools</p>
+<div class="dom" id="dom"><h2>ISO 8601 converter</h2><p>Turn a date as collected, including unknown parts, into an SDTM --DTC value, or build an ISO 8601 duration.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="false">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="true">Tools</button><button class="std" data-s="FIGS" aria-pressed="false">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-tool="study-day" aria-selected="false">Study day calculator</button><button class="tab" role="tab" data-tool="iso-8601" aria-selected="true">ISO 8601 converter</button><button class="tab" role="tab" data-tool="date-imputation" aria-selected="false">Date imputation</button><button class="tab" role="tab" data-tool="visit-windows" aria-selected="false">Visit windowing</button><button class="tab" role="tab" data-tool="age" aria-selected="false">Age calculator</button><button class="tab" role="tab" data-tool="vitals-ecg" aria-selected="false">Vitals and ECG</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core" hidden="">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count"></p>
+<ul class="list" id="list"></ul>
+<div id="toolview"><div class="ptabs" role="tablist" aria-label="Page sections"><button class="ptab" role="tab" type="button" data-ptab="overview" aria-selected="true">Calculator</button><button class="ptab" role="tab" type="button" data-ptab="sas" aria-selected="false">SAS code</button><button class="ptab" role="tab" type="button" data-ptab="r" aria-selected="false">R code</button></div><section class="calc" id="pg-iso-8601">
+<p class="msg">Unknown parts at the end are dropped; unknown parts in the middle become a single hyphen.</p>
+<label class="fld"><span>Paste a date as written (optional)</span><input id="iso-text" placeholder="e.g. 15MAR2026 14:30, UN-MAR-2026, 15/03/2026" autocomplete="off" spellcheck="false" aria-describedby="iso-textmsg"></label>
+<p class="msg" id="iso-textmsg">Numeric dates are read day first (15/03/2026). Use UN or UNK for unknown parts.</p>
+<div class="parts"><label class="fld"><span>Year</span><input data-iso="y" value="2026" autocomplete="off" spellcheck="false" placeholder="2026"></label><label class="fld"><span>Month</span><input data-iso="mo" value="MAR" autocomplete="off" spellcheck="false" placeholder="03 or MAR"></label><label class="fld"><span>Day</span><input data-iso="d" value="15" autocomplete="off" spellcheck="false" placeholder="—"></label><label class="fld"><span>Hour</span><input data-iso="h" value="14" autocomplete="off" spellcheck="false" placeholder="—"></label><label class="fld"><span>Minute</span><input data-iso="mi" value="30" autocomplete="off" spellcheck="false" placeholder="—"></label><label class="fld"><span>Second</span><input data-iso="s" value="" autocomplete="off" spellcheck="false" placeholder="—"></label></div>
+<div class="result" aria-live="polite"><div class="rbody"><span class="rlab">ISO 8601 date/time (--DTC)</span><code class="big" id="iso-out">2026-03-15T14:30</code></div><button class="copy inline" type="button" data-copy="iso-out">Copy</button></div>
+<p class="msg" id="iso-why">Unknown second is dropped from the end (right truncation).</p>
+<div class="chips ex"><button class="chip" type="button" data-isoex="0">Full date and time</button><button class="chip" type="button" data-isoex="1">Date only</button><button class="chip" type="button" data-isoex="2">Month and year</button><button class="chip" type="button" data-isoex="3">Year only</button><button class="chip" type="button" data-isoex="4">Unknown month, known day</button><button class="chip" type="button" data-isoex="5">Unknown year</button><button class="chip" type="button" data-isoex="6">Unknown hour, known minute</button></div>
+<h4 class="sas-h">Duration builder</h4><p class="msg">For --DUR, --ELTM, --EVLINT and TEDUR. Enter how long something lasted, e.g. 5 days, to get its ISO 8601 form.</p>
+<div class="parts dur"><label class="fld"><span>Years</span><input data-dur="Y" value="" inputmode="numeric" autocomplete="off"></label><label class="fld"><span>Months</span><input data-dur="M" value="" inputmode="numeric" autocomplete="off"></label><label class="fld"><span>Weeks</span><input data-dur="W" value="" inputmode="numeric" autocomplete="off"></label><label class="fld"><span>Days</span><input data-dur="D" value="" inputmode="numeric" autocomplete="off"></label><label class="fld"><span>Hours</span><input data-dur="H" value="" inputmode="numeric" autocomplete="off"></label><label class="fld"><span>Minutes</span><input data-dur="TM" value="" inputmode="numeric" autocomplete="off"></label><label class="fld"><span>Seconds</span><input data-dur="S" value="" inputmode="numeric" autocomplete="off"></label></div>
+<label class="chk"><input type="checkbox" id="dur-neg"> Before the reference point (negative)</label>
+<div class="result" aria-live="polite"><div class="rbody"><span class="rlab">ISO 8601 duration</span><code class="big na" id="dur-out">(empty)</code><span class="read" id="dur-read"></span></div><button class="copy inline" type="button" data-copy="dur-out">Copy</button></div>
+<p class="msg" id="dur-why">Enter one or more values above to build a duration.</p>
+
+</section><section class="calc pagevars"><h4 class="sas-h">Related variables</h4><p class="vgh">SDTM</p><div class="vchips"><a class="vchip" href="/sdtm/dm/#RFSTDTC" data-go="RFSTDTC" title="DM">RFSTDTC</a><a class="vchip" href="/sdtm/dm/#RFENDTC" data-go="RFENDTC" title="DM">RFENDTC</a><a class="vchip" href="/sdtm/dm/#RFXSTDTC" data-go="RFXSTDTC" title="DM">RFXSTDTC</a><a class="vchip" href="/sdtm/dm/#RFXENDTC" data-go="RFXENDTC" title="DM">RFXENDTC</a><a class="vchip" href="/sdtm/dm/#RFICDTC" data-go="RFICDTC" title="DM">RFICDTC</a><a class="vchip" href="/sdtm/dm/#RFPENDTC" data-go="RFPENDTC" title="DM">RFPENDTC</a><a class="vchip" href="/sdtm/dm/#DTHDTC" data-go="DTHDTC" title="DM">DTHDTC</a><a class="vchip" href="/sdtm/dm/#BRTHDTC" data-go="BRTHDTC" title="DM">BRTHDTC</a><a class="vchip" href="/sdtm/dm/#DMDTC" data-go="DMDTC" title="DM">DMDTC</a><a class="vchip" href="/sdtm/ds/#DSSTDTC" data-go="DSSTDTC" title="DS">DSSTDTC</a><a class="vchip" href="/sdtm/ds/#DSDTC" data-go="DSDTC" title="DS">DSDTC</a><a class="vchip" href="/sdtm/ex/#EXSTDTC" data-go="EXSTDTC" title="EX">EXSTDTC</a><a class="vchip" href="/sdtm/ex/#EXENDTC" data-go="EXENDTC" title="EX">EXENDTC</a><a class="vchip" href="/sdtm/ec/#ECSTDTC" data-go="ECSTDTC" title="EC">ECSTDTC</a><a class="vchip" href="/sdtm/ec/#ECENDTC" data-go="ECENDTC" title="EC">ECENDTC</a><a class="vchip" href="/sdtm/ae/#AESTDTC" data-go="AESTDTC" title="AE">AESTDTC<small>AE</small></a><a class="vchip" href="/sdtm/ae/#AEENDTC" data-go="AEENDTC" title="AE">AEENDTC<small>AE</small></a><a class="vchip" href="/sdtm/lb/#LBDTC" data-go="LBDTC" title="LB">LBDTC</a><a class="vchip" href="/sdtm/vs/#VSDTC" data-go="VSDTC" title="VS">VSDTC</a><a class="vchip" href="/sdtm/ie/#IEDTC" data-go="IEDTC" title="IE">IEDTC</a><a class="vchip" href="/sdtm/sv/#SV-SVSTDTC" data-go="SV-SVSTDTC" title="SV">SVSTDTC</a><a class="vchip" href="/sdtm/sv/#SV-SVENDTC" data-go="SV-SVENDTC" title="SV">SVENDTC</a><a class="vchip" href="/sdtm/se/#SE-SESTDTC" data-go="SE-SESTDTC" title="SE">SESTDTC</a><a class="vchip" href="/sdtm/se/#SE-SEENDTC" data-go="SE-SEENDTC" title="SE">SEENDTC</a><a class="vchip" href="/sdtm/eg/#EGDTC" data-go="EGDTC" title="EG">EGDTC</a><a class="vchip" href="/sdtm/qs/#QSDTC" data-go="QSDTC" title="QS">QSDTC</a><a class="vchip" href="/sdtm/mh/#MHSTDTC" data-go="MHSTDTC" title="MH">MHSTDTC<small>MH</small></a><a class="vchip" href="/sdtm/mh/#MHENDTC" data-go="MHENDTC" title="MH">MHENDTC<small>MH</small></a><a class="vchip" href="/sdtm/mh/#MHDTC" data-go="MHDTC" title="MH">MHDTC</a><a class="vchip" href="/sdtm/cm/#CMSTDTC" data-go="CMSTDTC" title="CM">CMSTDTC</a><a class="vchip" href="/sdtm/cm/#CMENDTC" data-go="CMENDTC" title="CM">CMENDTC</a><a class="vchip" href="/sdtm/pr/#PRSTDTC" data-go="PRSTDTC" title="PR">PRSTDTC</a><a class="vchip" href="/sdtm/pr/#PRENDTC" data-go="PRENDTC" title="PR">PRENDTC</a><a class="vchip" href="/sdtm/co/#CODTC" data-go="CODTC" title="CO">CODTC</a><a class="vchip" href="/sdtm/dv/#DVSTDTC" data-go="DVSTDTC" title="DV">DVSTDTC</a><a class="vchip" href="/sdtm/dv/#DVENDTC" data-go="DVENDTC" title="DV">DVENDTC</a><a class="vchip" href="/sdtm/ce/#CEDTC" data-go="CEDTC" title="CE">CEDTC</a><a class="vchip" href="/sdtm/ce/#CESTDTC" data-go="CESTDTC" title="CE">CESTDTC</a><a class="vchip" href="/sdtm/ce/#CEENDTC" data-go="CEENDTC" title="CE">CEENDTC</a><a class="vchip" href="/sdtm/ho/#HOSTDTC" data-go="HOSTDTC" title="HO">HOSTDTC</a><a class="vchip" href="/sdtm/ho/#HOENDTC" data-go="HOENDTC" title="HO">HOENDTC</a><a class="vchip" href="/sdtm/pe/#PEDTC" data-go="PEDTC" title="PE">PEDTC</a><a class="vchip" href="/sdtm/fa/#FADTC" data-go="FADTC" title="FA">FADTC</a><a class="vchip" href="/sdtm/pc/#PCDTC" data-go="PCDTC" title="PC">PCDTC</a><a class="vchip" href="/sdtm/pc/#PCENDTC" data-go="PCENDTC" title="PC">PCENDTC</a><a class="vchip" href="/sdtm/pc/#PCRFTDTC" data-go="PCRFTDTC" title="PC">PCRFTDTC</a><a class="vchip" href="/sdtm/pp/#PPRFTDTC" data-go="PPRFTDTC" title="PP">PPRFTDTC</a><a class="vchip" href="/sdtm/tu/#TUDTC" data-go="TUDTC" title="TU">TUDTC</a><a class="vchip" href="/sdtm/tr/#TRDTC" data-go="TRDTC" title="TR">TRDTC</a><a class="vchip" href="/sdtm/rs/#RSDTC" data-go="RSDTC" title="RS">RSDTC</a><a class="vchip" href="/sdtm/su/#SUSTDTC" data-go="SUSTDTC" title="SU">SUSTDTC</a><a class="vchip" href="/sdtm/su/#SUENDTC" data-go="SUENDTC" title="SU">SUENDTC</a><a class="vchip" href="/sdtm/sc/#SCDTC" data-go="SCDTC" title="SC">SCDTC</a><a class="vchip" href="/sdtm/da/#DADTC" data-go="DADTC" title="DA">DADTC</a><a class="vchip" href="/sdtm/dd/#DDDTC" data-go="DDDTC" title="DD">DDDTC</a></div><p class="vgh">ADaM</p><div class="vchips"><a class="vchip" href="/adam/adae/#ADAE-AESTDTC" data-go="ADAE-AESTDTC" title="ADAE">AESTDTC<small>ADAE</small></a><a class="vchip" href="/adam/adae/#ADAE-AEENDTC" data-go="ADAE-AEENDTC" title="ADAE">AEENDTC<small>ADAE</small></a><a class="vchip" href="/adam/admh/#ADMH-MHSTDTC" data-go="ADMH-MHSTDTC" title="ADMH">MHSTDTC<small>ADMH</small></a><a class="vchip" href="/adam/admh/#ADMH-MHENDTC" data-go="ADMH-MHENDTC" title="ADMH">MHENDTC<small>ADMH</small></a></div></section><div data-prerendered-tab="sas" hidden=""><section class="calc" id="pg-iso-8601-code"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code>/* Build AESTDTC (ISO 8601) from separately collected parts.  */
+/* Unknown parts at the end are dropped (right truncation);   */
+/* unknown parts in the middle become a single hyphen,        */
+/* e.g. year 2026, month unknown, day 15 gives 2026---15.     */
+/* AEMONTH is numeric here; convert month names first.        */
+data ae1 (drop=fulldtc);
+  length fulldtc aestdtc $20;
+  set ae;
+  fulldtc = cats(
+    catx('-', ifc(missing(aeyear),  '-', put(aeyear,  4.)),
+              ifc(missing(aemonth), '-', put(aemonth, z2.)),
+              ifc(missing(aeday),   '-', put(aeday,   z2.))),
+    'T',
+    catx(':', ifc(missing(aehour),  '-', put(aehour,  z2.)),
+              ifc(missing(aemin),   '-', put(aemin,   z2.)),
+              ifc(missing(aesec),   '-', put(aesec,   z2.))));
+  aestdtc = prxchange('s/(T?[-:]*-)+$//', 1, strip(fulldtc));
+run;
+
+/* Complete SAS dates and datetimes can use the ISO formats */
+data ae2;
+  set ae1;
+  aestdtc = put(aestdt, e8601da10.);      /* 2026-03-15          */
+  /* or: put(aestdtm, e8601dt19.)            2026-03-15T14:30:00 */
+run;</code></pre></div></div></section></div><div data-prerendered-tab="r" hidden=""><section class="calc" id="pg-iso-8601-code"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code># Build AESTDTC (ISO 8601) from separately collected parts.
+# Unknown parts (NA) at the end are dropped (right truncation);
+# unknown parts in the middle become a single hyphen,
+# e.g. year 2026, month unknown, day 15 gives 2026---15.
+# AEMONTH is numeric here; convert month names first.
+library(dplyr)
+
+part &lt;- function(x, width) ifelse(is.na(x), "-", formatC(x, width = width, flag = "0"))
+
+ae &lt;- ae %&gt;%
+  mutate(
+    fulldtc = paste0(
+      part(aeyear, 4), "-", part(aemonth, 2), "-", part(aeday, 2), "T",
+      part(aehour, 2), ":", part(aemin, 2), ":", part(aesec, 2)
+    ),
+    AESTDTC = sub("(T?[-:]*-)+$", "", fulldtc)
+  ) %&gt;%
+  select(-fulldtc)
+
+# Complete R dates and date-times
+ae &lt;- ae %&gt;%
+  mutate(
+    AESTDTC = format(aestdt, "%Y-%m-%d")              # 2026-03-15
+    # or: format(aestdtm, "%Y-%m-%dT%H:%M:%S")        # 2026-03-15T14:30:00
+  )
+
+# sdtm.oak (pharmaverse, SDTM) alternative: parse collected text to ISO 8601
+# create_iso8601("12 NOV 2020", .format = "dd mmm yyyy")   # "2020-11-12"</code></pre></div></div></section></div></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="iso-8601";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

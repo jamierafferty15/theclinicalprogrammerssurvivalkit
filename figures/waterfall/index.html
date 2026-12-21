@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>Waterfall plot in SAS and R | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="One bar per subject showing the best percentage change in tumour size from baseline, sorted from largest increase to largest shrinkage. A common oncology…">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/figures/waterfall/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="Waterfall plot in SAS and R | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="One bar per subject showing the best percentage change in tumour size from baseline, sorted from largest increase to largest shrinkage. A common oncology…">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/figures/waterfall/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall" aria-current="page">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Figures / Oncology</p>
+<div class="dom" id="dom"><h2>Waterfall plot</h2><p>One bar per subject showing the best percentage change in tumour size from baseline, sorted from largest increase to largest shrinkage. A common oncology figure.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="false">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="false">Tools</button><button class="std" data-s="FIGS" aria-pressed="true">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-tool="kaplan-meier" aria-selected="false">Kaplan–Meier plot</button><button class="tab" role="tab" data-tool="mean-over-time" aria-selected="false">Mean over time</button><button class="tab" role="tab" data-tool="waterfall" aria-selected="true">Waterfall plot</button><button class="tab" role="tab" data-tool="spider-plot" aria-selected="false">Spider plot</button><button class="tab" role="tab" data-tool="forest-plot" aria-selected="false">Forest plot</button><button class="tab" role="tab" data-tool="edish" aria-selected="false">eDISH plot</button><button class="tab" role="tab" data-tool="ae-dot-plot" aria-selected="false">AE dot plot</button><button class="tab" role="tab" data-tool="swimmer-plot" aria-selected="false">Swimmer plot</button><button class="tab" role="tab" data-tool="box-plot" aria-selected="false">Box plot by visit</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core" hidden="">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count"></p>
+<ul class="list" id="list"></ul>
+<div id="toolview"><div class="ptabs" role="tablist" aria-label="Page sections"><button class="ptab" role="tab" type="button" data-ptab="overview" aria-selected="true">Overview</button><button class="ptab" role="tab" type="button" data-ptab="input" aria-selected="false">Input data</button><button class="ptab" role="tab" type="button" data-ptab="sas" aria-selected="false">SAS code</button><button class="ptab" role="tab" type="button" data-ptab="r" aria-selected="false">R code</button></div><section class="calc figpage" id="pg-waterfall"><div class="figwrap"><svg class="fig" viewBox="0 0 660 354" role="img" aria-label="Waterfall plot of best percentage change in tumour size for 40 subjects, coloured by best overall response"><line x1="70" x2="640" y1="294" y2="294" stroke="var(--line)"></line><text x="62" y="298" text-anchor="end" class="ax">-100</text><line x1="70" x2="640" y1="259" y2="259" stroke="var(--line)"></line><text x="62" y="263" text-anchor="end" class="ax">-75</text><line x1="70" x2="640" y1="224" y2="224" stroke="var(--line)"></line><text x="62" y="228" text-anchor="end" class="ax">-50</text><line x1="70" x2="640" y1="189" y2="189" stroke="var(--line)"></line><text x="62" y="193" text-anchor="end" class="ax">-25</text><line x1="70" x2="640" y1="154" y2="154" stroke="var(--line)"></line><text x="62" y="158" text-anchor="end" class="ax">0</text><line x1="70" x2="640" y1="119" y2="119" stroke="var(--line)"></line><text x="62" y="123" text-anchor="end" class="ax">25</text><line x1="70" x2="640" y1="84" y2="84" stroke="var(--line)"></line><text x="62" y="88" text-anchor="end" class="ax">50</text><line x1="70" x2="640" y1="49" y2="49" stroke="var(--line)"></line><text x="62" y="53" text-anchor="end" class="ax">75</text><line x1="70" x2="640" y1="14" y2="14" stroke="var(--line)"></line><text x="62" y="18" text-anchor="end" class="ax">100</text><rect x="71.425" y="81.48" width="11.4" height="72.52" fill="#e8590c"><title>STUDY01-122: 51.8% (PD)</title></rect><rect x="85.675" y="98.84" width="11.4" height="55.16" fill="#e8590c"><title>STUDY01-114: 39.4% (PD)</title></rect><rect x="99.925" y="112" width="11.4" height="42" fill="#e8590c"><title>STUDY01-131: 30% (PD)</title></rect><rect x="114.175" y="122.92" width="11.4" height="31.08" fill="#e8590c"><title>STUDY01-129: 22.2% (PD)</title></rect><rect x="128.425" y="123.06" width="11.4" height="30.939999999999998" fill="#e8590c"><title>STUDY01-105: 22.1% (PD)</title></rect><rect x="142.675" y="140.14" width="11.4" height="13.860000000000014" fill="#8a8f98"><title>STUDY01-124: 9.9% (SD)</title></rect><rect x="156.925" y="146.16" width="11.4" height="7.840000000000003" fill="#8a8f98"><title>STUDY01-127: 5.6% (SD)</title></rect><rect x="171.175" y="154" width="11.4" height="1" fill="#8a8f98"><title>STUDY01-136: -0.3% (SD)</title></rect><rect x="185.425" y="154" width="11.4" height="3.5" fill="#8a8f98"><title>STUDY01-140: -2.5% (SD)</title></rect><rect x="199.675" y="154" width="11.4" height="6.579999999999984" fill="#8a8f98"><title>STUDY01-116: -4.7% (SD)</title></rect><rect x="213.925" y="154" width="11.4" height="10.639999999999986" fill="#8a8f98"><title>STUDY01-102: -7.6% (SD)</title></rect><rect x="228.175" y="154" width="11.4" height="14" fill="#8a8f98"><title>STUDY01-119: -10% (SD)</title></rect><rect x="242.425" y="154" width="11.4" height="16.23999999999998" fill="#e8590c"><title>STUDY01-108: -11.6% (PD)</title></rect><rect x="256.675" y="154" width="11.4" height="23.519999999999982" fill="#8a8f98"><title>STUDY01-132: -16.8% (SD)</title></rect><rect x="270.925" y="154" width="11.4" height="28.28" fill="#e8590c"><title>STUDY01-134: -20.2% (PD)</title></rect><rect x="285.175" y="154" width="11.4" height="49" fill="var(--blue)"><title>STUDY01-115: -35% (PR)</title></rect><rect x="299.425" y="154" width="11.4" height="51.379999999999995" fill="var(--blue)"><title>STUDY01-133: -36.7% (PR)</title></rect><rect x="313.675" y="154" width="11.4" height="51.66" fill="var(--blue)"><title>STUDY01-117: -36.9% (PR)</title></rect><rect x="327.925" y="154" width="11.4" height="55.02000000000001" fill="var(--blue)"><title>STUDY01-104: -39.3% (PR)</title></rect><rect x="342.175" y="154" width="11.4" height="65.24000000000001" fill="var(--blue)"><title>STUDY01-107: -46.6% (PR)</title></rect><rect x="356.425" y="154" width="11.4" height="66.5" fill="var(--blue)"><title>STUDY01-121: -47.5% (PR)</title></rect><rect x="370.675" y="154" width="11.4" height="69.30000000000001" fill="var(--blue)"><title>STUDY01-126: -49.5% (PR)</title></rect><rect x="384.925" y="154" width="11.4" height="72.38" fill="var(--blue)"><title>STUDY01-118: -51.7% (PR)</title></rect><rect x="399.175" y="154" width="11.4" height="72.80000000000001" fill="var(--blue)"><title>STUDY01-112: -52% (PR)</title></rect><rect x="413.425" y="154" width="11.4" height="73.07999999999998" fill="var(--blue)"><title>STUDY01-120: -52.2% (PR)</title></rect><rect x="427.675" y="154" width="11.4" height="79.52000000000001" fill="var(--blue)"><title>STUDY01-101: -56.8% (PR)</title></rect><rect x="441.925" y="154" width="11.4" height="80.07999999999998" fill="var(--blue)"><title>STUDY01-125: -57.2% (PR)</title></rect><rect x="456.175" y="154" width="11.4" height="82.87999999999997" fill="var(--blue)"><title>STUDY01-111: -59.2% (PR)</title></rect><rect x="470.425" y="154" width="11.4" height="95.06" fill="var(--blue)"><title>STUDY01-109: -67.9% (PR)</title></rect><rect x="484.675" y="154" width="11.4" height="97.86000000000001" fill="var(--blue)"><title>STUDY01-130: -69.9% (PR)</title></rect><rect x="498.925" y="154" width="11.4" height="102.19999999999999" fill="var(--blue)"><title>STUDY01-139: -73% (PR)</title></rect><rect x="513.175" y="154" width="11.4" height="106.39999999999998" fill="var(--blue)"><title>STUDY01-110: -76% (PR)</title></rect><rect x="527.425" y="154" width="11.4" height="109.62" fill="var(--blue)"><title>STUDY01-137: -78.3% (PR)</title></rect><rect x="541.675" y="154" width="11.4" height="109.89999999999998" fill="var(--blue)"><title>STUDY01-123: -78.5% (PR)</title></rect><rect x="555.925" y="154" width="11.4" height="129.5" fill="var(--blue)"><title>STUDY01-135: -92.5% (PR)</title></rect><rect x="570.175" y="154" width="11.4" height="133" fill="var(--blue)"><title>STUDY01-106: -95% (PR)</title></rect><rect x="584.425" y="154" width="11.4" height="140" fill="#1a7f37"><title>STUDY01-103: -100% (CR)</title></rect><rect x="598.675" y="154" width="11.4" height="140" fill="#1a7f37"><title>STUDY01-113: -100% (CR)</title></rect><rect x="612.925" y="154" width="11.4" height="140" fill="#1a7f37"><title>STUDY01-128: -100% (CR)</title></rect><rect x="627.175" y="154" width="11.4" height="140" fill="#1a7f37"><title>STUDY01-138: -100% (CR)</title></rect><line x1="70" x2="640" y1="126" y2="126" stroke="var(--ink)" stroke-dasharray="5 4"></line><text x="636" y="121" text-anchor="end" class="lg">+20%</text><line x1="70" x2="640" y1="196" y2="196" stroke="var(--ink)" stroke-dasharray="5 4"></line><text x="636" y="191" text-anchor="end" class="lg">−30%</text><line x1="70" x2="640" y1="154" y2="154" stroke="var(--soft)"></line><text transform="translate(24,154) rotate(-90)" text-anchor="middle" class="ax">Best % change in sum of diameters</text><text x="355" y="316" text-anchor="middle" class="ax">Subjects, ordered by best % change</text><rect x="210" y="332" width="12" height="12" fill="#1a7f37"></rect><text x="228" y="342" class="lg">CR</text><rect x="300" y="332" width="12" height="12" fill="var(--blue)"></rect><text x="318" y="342" class="lg">PR</text><rect x="390" y="332" width="12" height="12" fill="#8a8f98"></rect><text x="408" y="342" class="lg">SD</text><rect x="480" y="332" width="12" height="12" fill="#e8590c"></rect><text x="498" y="342" class="lg">PD</text><text x="78" y="342" class="lg b">Best overall response</text></svg></div>
+<p class="sample">Made-up data, drawn in your browser. Your output will look similar but follow your own style guide.</p>
+
+<h4 class="sas-h">Watch out for</h4><ul class="tips"><li>Best % change usually means the lowest post-baseline value (the most shrinkage), not the last one.</li><li>Subjects with no post-baseline scan get no bar. Say how many in a footnote.</li><li>The lines at +20% and −30% are the RECIST 1.1 thresholds for progression and partial response in target lesions. Overall response also depends on non-target and new lesions, so a bar below −30% can still be PD.</li><li>A few very large increases squash everything else. Cap the axis (for example at 100%) and flag capped bars.</li><li>Fix the colour for each response (an attribute map in SAS, named colours in R) so CR, PR, SD and PD look the same in every output, even when a category is missing.</li></ul></section><section class="calc pagevars"><h4 class="sas-h">Related variables</h4><p class="vgh">ADaM</p><div class="vchips"><a class="vchip" href="/adam/adrs/#ADRS-AVALC" data-go="ADRS-AVALC" title="ADRS">AVALC<small>ADRS</small></a></div></section><div data-prerendered-tab="input" hidden=""><section class="calc figpage" id="pg-waterfall"><h4 class="sas-h">The ADaM input</h4><p>The sum of target lesion diameters (often PARAMCD = "SUMDIAM") with PCHG from a tumour results dataset such as ADTR, built from SDTM <a href="/sdtm/tr/#TRTESTCD" data-go="TRTESTCD"><code>TR</code></a>. Best overall response comes from <a href="/adam/adrs/#ADRS-PARAMCD" data-go="ADRS-PARAMCD"><code>ADRS</code></a> (PARAMCD = "BOR", <a href="/adam/adrs/#ADRS-AVALC" data-go="ADRS-AVALC"><code>AVALC</code></a>). One row per subject:</p><div class="tscroll"><table class="sdy mini"><thead><tr><th>USUBJID</th><th>Best % change</th><th>BOR</th></tr></thead><tbody><tr><td>STUDY01-122</td><td>51.8</td><td>PD</td></tr><tr><td>STUDY01-136</td><td>-0.3</td><td>SD</td></tr><tr><td>STUDY01-134</td><td>-20.2</td><td>PD</td></tr><tr><td>STUDY01-126</td><td>-49.5</td><td>PR</td></tr><tr><td>STUDY01-109</td><td>-67.9</td><td>PR</td></tr><tr><td>STUDY01-106</td><td>-95.0</td><td>PR</td></tr></tbody></table></div></section></div><div data-prerendered-tab="sas" hidden=""><section class="calc figpage" id="pg-waterfall"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code>/* Waterfall plot of best % change in sum of diameters */
+proc sql noprint;
+  create table best as
+  select a.usubjid, min(a.pchg) as bestpchg, b.avalc as bor
+  from adtr as a
+       left join adrs as b
+       on a.usubjid = b.usubjid and b.paramcd = 'BOR'
+  where a.paramcd = 'SUMDIAM' and a.ablfl ne 'Y' and not missing(a.pchg)
+  group by a.usubjid, b.avalc;
+quit;
+
+proc sort data=best;
+  by descending bestpchg;
+run;
+
+data best1;
+  set best;
+  subjorder = _n_;   /* bar position */
+run;
+
+/* Fixed colours for each response, even if one is missing */
+data attrmap;
+  length id $3 value $20 fillcolor $8;
+  id = 'bor';
+  value = 'CR'; fillcolor = 'cx1a7f37'; output;
+  value = 'PR'; fillcolor = 'cx3b5bdb'; output;
+  value = 'SD'; fillcolor = 'cx8a8f98'; output;
+  value = 'PD'; fillcolor = 'cxe8590c'; output;
+run;
+
+proc sgplot data=best1 dattrmap=attrmap;
+  vbar subjorder / response=bestpchg group=bor attrid=bor nooutline barwidth=0.8;
+  refline 20 -30 / axis=y lineattrs=(pattern=dash);
+  xaxis display=none;
+  yaxis values=(-100 to 100 by 25) label='Best % change from baseline in sum of diameters';
+  keylegend / title='Best overall response';
+run;</code></pre></div></div></section></div><div data-prerendered-tab="r" hidden=""><section class="calc figpage" id="pg-waterfall"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code># Waterfall plot of best % change in sum of diameters
+library(dplyr)
+library(ggplot2)
+
+best &lt;- adtr %&gt;%
+  filter(PARAMCD == "SUMDIAM", is.na(ABLFL) | ABLFL != "Y", !is.na(PCHG)) %&gt;%
+  group_by(USUBJID) %&gt;%
+  summarise(bestpchg = min(PCHG), .groups = "drop") %&gt;%
+  left_join(
+    adrs %&gt;% filter(PARAMCD == "BOR") %&gt;% select(USUBJID, BOR = AVALC),
+    by = "USUBJID"
+  ) %&gt;%
+  arrange(desc(bestpchg)) %&gt;%
+  mutate(
+    USUBJID = factor(USUBJID, levels = USUBJID),   # keep the sorted order
+    BOR = factor(BOR, levels = c("CR", "PR", "SD", "PD"))
+  )
+
+ggplot(best, aes(USUBJID, bestpchg, fill = BOR)) +
+  geom_col(width = 0.8) +
+  geom_hline(yintercept = c(20, -30), linetype = "dashed") +
+  scale_fill_manual(
+    values = c(CR = "#1a7f37", PR = "#3b5bdb", SD = "#8a8f98", PD = "#e8590c"),
+    drop = FALSE
+  ) +
+  scale_y_continuous(breaks = seq(-100, 100, by = 25)) +
+  coord_cartesian(ylim = c(-100, 100)) +   # limits() would drop capped bars
+  labs(x = NULL, y = "Best % change from baseline\nin sum of diameters",
+       fill = "Best overall response") +
+  theme_bw() +
+  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())</code></pre></div></div></section></div></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="waterfall";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

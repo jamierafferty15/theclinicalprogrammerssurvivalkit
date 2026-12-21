@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>Age calculator, with SAS and R code | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="Age in completed years at a reference date, plus an age group, the way DM AGE and ADSL AGEGR1 are usually derived.">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/tools/age/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="Age calculator, with SAS and R code | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="Age in completed years at a reference date, plus an age group, the way DM AGE and ADSL AGEGR1 are usually derived.">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/tools/age/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age" aria-current="page">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Programming / Derivation tools</p>
+<div class="dom" id="dom"><h2>Age calculator</h2><p>Age in completed years at a reference date, plus an age group, the way DM AGE and ADSL AGEGR1 are usually derived.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="false">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="true">Tools</button><button class="std" data-s="FIGS" aria-pressed="false">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-tool="study-day" aria-selected="false">Study day calculator</button><button class="tab" role="tab" data-tool="iso-8601" aria-selected="false">ISO 8601 converter</button><button class="tab" role="tab" data-tool="date-imputation" aria-selected="false">Date imputation</button><button class="tab" role="tab" data-tool="visit-windows" aria-selected="false">Visit windowing</button><button class="tab" role="tab" data-tool="age" aria-selected="true">Age calculator</button><button class="tab" role="tab" data-tool="vitals-ecg" aria-selected="false">Vitals and ECG</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core" hidden="">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count"></p>
+<ul class="list" id="list"></ul>
+<div id="toolview"><div class="ptabs" role="tablist" aria-label="Page sections"><button class="ptab" role="tab" type="button" data-ptab="overview" aria-selected="true">Calculator</button><button class="ptab" role="tab" type="button" data-ptab="sas" aria-selected="false">SAS code</button><button class="ptab" role="tab" type="button" data-ptab="r" aria-selected="false">R code</button></div><section class="calc" id="pg-age">
+<div class="parts two"><label class="fld"><span>Birth date (BRTHDTC)</span><input data-age="brth" value="1988-03-11" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 1988-03-11"></label>
+<label class="fld"><span>Reference date (e.g. RFICDTC or RFSTDTC)</span><input data-age="ref" value="2026-03-10" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 2026-03-10"></label></div>
+<div class="result" aria-live="polite"><div class="rbody"><span class="rlab">AGE (AGEU = YEARS)</span><code class="big" id="age-out">37</code></div><button class="copy inline" type="button" data-copy="age-out">Copy</button></div>
+<p class="msg" id="age-why">Completed years on 10 Mar 2026. The next birthday is in 1 day. </p>
+<label class="fld"><span>Age group cut-offs, separated by commas</span><input data-age="cuts" value="65,75" inputmode="numeric" autocomplete="off" placeholder="e.g. 65,75"></label>
+<div class="result" aria-live="polite"><div class="rbody"><span class="rlab">AGEGR1</span><code class="big" id="age-grp">&lt;65</code></div></div>
+<div class="chips ex"><button class="chip" type="button" data-ageex="0">Birthday tomorrow</button><button class="chip" type="button" data-ageex="1">Birthday today</button><button class="chip" type="button" data-ageex="2">Leap day birthday</button><button class="chip" type="button" data-ageex="3">Birth year only</button><button class="chip" type="button" data-ageex="4">Year and month</button></div>
+<p class="sample">Which reference date to use is a study decision: informed consent and first dose are both common. In this calculator, a 29 February birthday counts from 1 March in non-leap years. Some SAPs use 28 February instead.</p>
+
+</section><section class="calc pagevars"><h4 class="sas-h">Related variables</h4><p class="vgh">SDTM</p><div class="vchips"><a class="vchip" href="/sdtm/dm/#BRTHDTC" data-go="BRTHDTC" title="DM">BRTHDTC</a><a class="vchip" href="#AGE" data-go="AGE" title="DM">AGE<small>DM</small></a><a class="vchip" href="/sdtm/dm/#AGEU" data-go="AGEU" title="DM">AGEU<small>DM</small></a></div><p class="vgh">ADaM</p><div class="vchips"><a class="vchip" href="/adam/adsl/#ADSL-AGE" data-go="ADSL-AGE" title="ADSL">AGE<small>ADSL</small></a><a class="vchip" href="/adam/adsl/#ADSL-AGEU" data-go="ADSL-AGEU" title="ADSL">AGEU<small>ADSL</small></a><a class="vchip" href="/adam/adsl/#ADSL-AGEGRy" data-go="ADSL-AGEGRy" title="ADSL">AGEGRy<small>ADSL</small></a><a class="vchip" href="/adam/adsl/#ADSL-AGEGRyN" data-go="ADSL-AGEGRyN" title="ADSL">AGEGRyN<small>ADSL</small></a></div></section><div data-prerendered-tab="sas" hidden=""><section class="calc" id="pg-age-code"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code>/* AGE in completed years at the reference date             */
+/* Partial dates are left missing, so no invalid-data notes */
+data dm1 (drop=brthdate refdate);
+  set dm;
+  if length(brthdtc) ge 10 then brthdate = input(substr(brthdtc, 1, 10), yymmdd10.);
+  if length(rficdtc) ge 10 then refdate = input(substr(rficdtc, 1, 10), yymmdd10.);
+  if not missing(brthdate) and not missing(refdate) then
+    age = year(refdate) - year(brthdate)
+          - (month(refdate) lt month(brthdate)
+             or (month(refdate) eq month(brthdate) and day(refdate) lt day(brthdate)));
+  ageu = 'YEARS';
+
+  /* A common one-line alternative */
+  /* age = floor(yrdif(brthdate, refdate, 'AGE')); */
+
+  /* Avoid: can be one year out near a birthday */
+  /* age = floor((refdate - brthdate) / 365.25); */
+run;</code></pre></div></div></section></div><div data-prerendered-tab="r" hidden=""><section class="calc" id="pg-age-code"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code># AGE in completed years at the reference date
+library(dplyr)
+
+dm &lt;- dm %&gt;%
+  mutate(
+    brthdate = as.Date(BRTHDTC, format = "%Y-%m-%d"),
+    refdate = as.Date(substr(RFICDTC, 1, 10), format = "%Y-%m-%d"),
+    AGE = as.integer(format(refdate, "%Y")) - as.integer(format(brthdate, "%Y")) -
+      (format(refdate, "%m%d") &lt; format(brthdate, "%m%d")),
+    AGEU = "YEARS"
+  ) %&gt;%
+  select(-brthdate, -refdate)
+
+# admiral (ADaM): adds AAGE and AAGEU
+# derive_vars_aage(start_date = BRTHDT, end_date = RFICDT)
+
+# Avoid: can be one year out near a birthday
+# AGE &lt;- floor(as.numeric(refdate - brthdate) / 365.25)</code></pre></div></div></section></div></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="age";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>

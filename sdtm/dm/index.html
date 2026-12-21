@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/site.css">
+<title>SDTM Demographics (DM) and SUPPDM: variables explained | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="One row per subject: who they are, where they enrolled, which arm they were in, and the key reference dates every other domain depends on.">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/sdtm/dm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="SDTM Demographics (DM) and SUPPDM: variables explained | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="One row per subject: who they are, where they enrolled, which arm they were in, and the key reference dates every other domain depends on.">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/sdtm/dm/">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM" aria-current="page">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">6</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Reference / SDTM</p>
+<div class="dom" id="dom"><h2>Demographics (DM) and SUPPDM</h2><p>One row per subject: who they are, where they enrolled, which arm they were in, and the key reference dates every other domain depends on.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="true">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="false">Tools</button><button class="std" data-s="FIGS" aria-pressed="false">Figures</button><button class="std" data-s="RECIPES" aria-pressed="false">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-d="DM" aria-selected="true">DM / SUPPDM</button><button class="tab" role="tab" data-d="DS" aria-selected="false">DS / SUPPDS</button><button class="tab" role="tab" data-d="EX" aria-selected="false">EX / SUPPEX</button><button class="tab" role="tab" data-d="EC" aria-selected="false">EC / SUPPEC</button><button class="tab" role="tab" data-d="AE" aria-selected="false">AE / SUPPAE</button><button class="tab" role="tab" data-d="LB" aria-selected="false">LB / SUPPLB</button><button class="tab" role="tab" data-d="VS" aria-selected="false">VS / SUPPVS</button><button class="tab" role="tab" data-d="IE" aria-selected="false">IE / SUPPIE</button><button class="tab" role="tab" data-d="SV" aria-selected="false">SV</button><button class="tab" role="tab" data-d="SE" aria-selected="false">SE</button><button class="tab" role="tab" data-d="EG" aria-selected="false">EG / SUPPEG</button><button class="tab" role="tab" data-d="QS" aria-selected="false">QS / SUPPQS</button><button class="tab" role="tab" data-d="MH" aria-selected="false">MH / SUPPMH</button><button class="tab" role="tab" data-d="CM" aria-selected="false">CM / SUPPCM</button><button class="tab" role="tab" data-d="PR" aria-selected="false">PR / SUPPPR</button><button class="tab" role="tab" data-d="CO" aria-selected="false">CO</button><button class="tab" role="tab" data-d="DV" aria-selected="false">DV / SUPPDV</button><button class="tab" role="tab" data-d="CE" aria-selected="false">CE / SUPPCE</button><button class="tab" role="tab" data-d="HO" aria-selected="false">HO / SUPPHO</button><button class="tab" role="tab" data-d="PE" aria-selected="false">PE / SUPPPE</button><button class="tab" role="tab" data-d="FA" aria-selected="false">FA / SUPPFA</button><button class="tab" role="tab" data-d="PC" aria-selected="false">PC / SUPPPC</button><button class="tab" role="tab" data-d="PP" aria-selected="false">PP / SUPPPP</button><button class="tab" role="tab" data-d="TU" aria-selected="false">TU / SUPPTU</button><button class="tab" role="tab" data-d="TR" aria-selected="false">TR / SUPPTR</button><button class="tab" role="tab" data-d="RS" aria-selected="false">RS / SUPPRS</button><button class="tab" role="tab" data-d="SU" aria-selected="false">SU / SUPPSU</button><button class="tab" role="tab" data-d="SC" aria-selected="false">SC / SUPPSC</button><button class="tab" role="tab" data-d="DA" aria-selected="false">DA / SUPPDA</button><button class="tab" role="tab" data-d="DD" aria-selected="false">DD / SUPPDD</button><button class="tab" role="tab" data-d="RELREC" aria-selected="false">RELREC</button><button class="tab" role="tab" data-d="TD" aria-selected="false">Trial design</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count">35 of 35 variables · SDTMIG v3.4</p>
+<ul class="list" id="list"><li><details class="row" id="USUBJID">
+<summary><span class="vn">USUBJID</span><span class="lab">Unique Subject Identifier</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The subject's identifier across the whole submission. DM has exactly one row per USUBJID, and every other domain joins to it.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Must be unique across every study in the submission, not just this one. A subject in two studies keeps the same USUBJID.</li><li>A common convention is STUDYID, SITEID and SUBJID joined with hyphens. It's a convention, not a rule.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUBJID">SUBJID</button><button class="rel in" data-go="SITEID">SITEID</button></div></div>
+
+</div></details></li><li><details class="row" id="SUBJID">
+<summary><span class="vn">SUBJID</span><span class="lab">Subject Identifier for the Study</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The subject's identifier as used within this study, typically the number on the CRF. It's the topic variable of DM.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Topic</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Unique within the study, but not necessarily across studies. That's USUBJID's job.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="USUBJID">USUBJID</button><button class="rel in" data-go="SITEID">SITEID</button></div></div>
+
+</div></details></li><li><details class="row" id="RFSTDTC">
+<summary><span class="vn">RFSTDTC</span><span class="lab">Subject Reference Start Date/Time</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The sponsor-defined reference start date, usually the first dose. Every --DY variable in every domain counts from this date, so it's one of the most important values in the submission.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>The definition is yours. State it clearly in the reviewer's guide, and keep it consistent across studies.</li><li>Usually null for screen failures and subjects never treated.</li><li>If it changes, every study day in every domain changes with it. Re-derive them all.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFXSTDTC">RFXSTDTC</button><button class="rel in" data-go="RFENDTC">RFENDTC</button><button class="rel in" data-go="LBDY">LBDY <small>(LB)</small></button><button class="rel in" data-go="AESTDY">AESTDY <small>(AE)</small></button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="RFENDTC">
+<summary><span class="vn">RFENDTC</span><span class="lab">Subject Reference End Date/Time</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The sponsor-defined reference end date, often the last dose or the end-of-study date.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Pair its definition with RFSTDTC's in the reviewer's guide.</li><li>Not the same as RFPENDTC, which is the very last contact including follow-up.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFSTDTC">RFSTDTC</button><button class="rel in" data-go="RFXENDTC">RFXENDTC</button><button class="rel in" data-go="RFPENDTC">RFPENDTC</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="RFXSTDTC">
+<summary><span class="vn">RFXSTDTC</span><span class="lab">Date/Time of First Study Treatment</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The first time the subject received study treatment, taken from EX. Unlike RFSTDTC, its definition is fixed by the standard.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Should equal the earliest EXSTDTC for the subject.</li><li>It's the cut-off for LBLOBXFL and other last-observation-before-exposure flags.</li><li>Null if the subject was never treated.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXSTDTC">EXSTDTC <small>(EX)</small></button><button class="rel in" data-go="RFSTDTC">RFSTDTC</button><button class="rel in" data-go="LBLOBXFL">LBLOBXFL <small>(LB)</small></button><button class="rel in" data-go="ADSL-TRTSDT">TRTSDT <small>(ADSL)</small></button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="RFXENDTC">
+<summary><span class="vn">RFXENDTC</span><span class="lab">Date/Time of Last Study Treatment</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The last time the subject received study treatment, taken from EX.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Should equal the latest EXENDTC (or EXSTDTC where there's no end) for the subject.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="EXENDTC">EXENDTC <small>(EX)</small></button><button class="rel in" data-go="RFXSTDTC">RFXSTDTC</button><button class="rel in" data-go="ADSL-TRTEDT">TRTEDT <small>(ADSL)</small></button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="RFICDTC">
+<summary><span class="vn">RFICDTC</span><span class="lab">Date/Time of Informed Consent</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">When the subject gave informed consent to take part.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Populated for screen failures too, since they consented.</li><li>Should match the informed consent date in DS, if you record that milestone there.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFPENDTC">RFPENDTC</button><button class="rel in" data-go="DMDTC">DMDTC</button><button class="rel in" data-go="DSSTDTC">DSSTDTC <small>(DS)</small></button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="RFPENDTC">
+<summary><span class="vn">RFPENDTC</span><span class="lab">Date/Time of End of Participation</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The last date the subject had any contact with the study, including follow-up and screening.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Populated for every subject, screen failures included.</li><li>Should be the latest date anywhere in the subject's data. A data date after it is a classic consistency finding.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RFICDTC">RFICDTC</button><button class="rel in" data-go="RFENDTC">RFENDTC</button><button class="rel in" data-go="DTHDTC">DTHDTC</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="DTHDTC">
+<summary><span class="vn">DTHDTC</span><span class="lab">Date/Time of Death</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The date of death, wherever in the study it was recorded.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Should agree with AE (AESDTH, AEOUT = FATAL) and DS. Reviewers cross-check all three.</li><li>Partial dates are fine; don't impute in SDTM.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DTHFL">DTHFL</button><button class="rel in" data-go="AESDTH">AESDTH <small>(AE)</small></button><button class="rel in" data-go="AEOUT">AEOUT <small>(AE)</small></button><button class="rel in" data-go="ADSL-DTHDT">DTHDT <small>(ADSL)</small></button><button class="rel in" data-go="DDTESTCD">DDTESTCD <small>(DD)</small></button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="DTHFL">
+<summary><span class="vn">DTHFL</span><span class="lab">Subject Death Flag</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Y if the subject died, for any reason, at any time covered by the study data.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>NY</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>'Y' or null, never 'N'.</li><li>Can be Y with DTHDTC null if the date isn't known.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DTHDTC">DTHDTC</button><button class="rel in" data-go="DSDECOD">DSDECOD <small>(DS)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="SITEID">
+<summary><span class="vn">SITEID</span><span class="lab">Study Site Identifier</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The identifier of the site the subject belongs to.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Unique within the study. If a subject transfers sites, the usual approach is to keep the original site here.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="USUBJID">USUBJID</button><button class="rel in" data-go="INVNAM">INVNAM</button><button class="rel in" data-go="COUNTRY">COUNTRY</button></div></div>
+
+</div></details></li><li><details class="row" id="INVNAM">
+<summary><span class="vn">INVNAM</span><span class="lab">Investigator Name</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The name of the investigator at the subject's site.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Synonym Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Permissible, and some sponsors leave it out for privacy reasons.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SITEID">SITEID</button></div></div>
+
+</div></details></li><li><details class="row" id="BRTHDTC">
+<summary><span class="vn">BRTHDTC</span><span class="lab">Date/Time of Birth</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The subject's date of birth, often collected as a partial date such as year only.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Many CRFs only collect year of birth for privacy, which is fine: BRTHDTC = '1972'.</li><li>If you derive AGE from it, document how partial dates were handled.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AGE">AGE</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a><a class="pglink" href="/tools/age/" data-go="age"><small>Tool</small>Age calculator <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="AGE">
+<summary><span class="vn">AGE</span><span class="lab">Age</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">The subject's age, either collected or derived from date of birth.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Say in define.xml which date age is calculated at (e.g. consent or RFSTDTC). Different choices give different ages.</li><li>Always paired with AGEU.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AGEU">AGEU</button><button class="rel in" data-go="BRTHDTC">BRTHDTC</button><button class="rel in" data-go="ADSL-AAGE">AAGE <small>(ADSL)</small></button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/age/" data-go="age"><small>Tool</small>Age calculator <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="AGEU">
+<summary><span class="vn">AGEU</span><span class="lab">Age Units</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The units for AGE, usually YEARS. Paediatric studies may use MONTHS, WEEKS or DAYS.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Variable Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>AGEU</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Null when AGE is null.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AGE">AGE</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/age/" data-go="age"><small>Tool</small>Age calculator <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="SEX">
+<summary><span class="vn">SEX</span><span class="lab">Sex</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The subject's sex, using the SEX codelist, e.g. F, M or U.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>SEX</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Required, so every subject needs a value. Use U (unknown) if it genuinely wasn't collected.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="AGE">AGE</button></div></div>
+
+</div></details></li><li><details class="row" id="RACE">
+<summary><span class="vn">RACE</span><span class="lab">Race</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The subject's race, as self-reported, using the RACE codelist.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>RACE</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>If more than one race was reported, RACE = MULTIPLE and each individual race goes in SUPPDM.</li><li>'Other, specify' free text goes in SUPPDM too, rather than in RACE.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ETHNIC">ETHNIC</button><button class="rel in" data-go="SUPPDM-QNAM">QNAM</button></div></div>
+
+</div></details></li><li><details class="row" id="ETHNIC">
+<summary><span class="vn">ETHNIC</span><span class="lab">Ethnicity</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The subject's ethnicity, e.g. HISPANIC OR LATINO / NOT HISPANIC OR LATINO.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>ETHNIC</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Permissible in v3.4, but often required in practice by regulators, particularly FDA.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="RACE">RACE</button></div></div>
+
+</div></details></li><li><details class="row" id="ARMCD">
+<summary><span class="vn">ARMCD</span><span class="lab">Planned Arm Code</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Short code for the arm the subject was randomised or assigned to. It must match an ARMCD in the Trial Arms (TA) dataset.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Maximum 20 characters.</li><li>In v3.4, subjects not assigned to an arm (e.g. screen failures) have ARMCD null, with the reason in ARMNRS. Older versions used values like SCRNFAIL instead.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ARM">ARM</button><button class="rel in" data-go="ACTARMCD">ACTARMCD</button><button class="rel in" data-go="ARMNRS">ARMNRS</button><button class="rel in" data-go="TA-ARMCD">ARMCD <small>(TA)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="ARM">
+<summary><span class="vn">ARM</span><span class="lab">Description of Planned Arm</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The full name of the planned arm, e.g. 'Drug X 10 mg'. One ARMCD, one ARM.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Synonym Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Null whenever ARMCD is null.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ARMCD">ARMCD</button><button class="rel in" data-go="ACTARM">ACTARM</button><button class="rel in" data-go="ADSL-TRTxxP">TRTxxP <small>(ADSL)</small></button></div></div>
+
+</div></details></li><li><details class="row" id="ACTARMCD">
+<summary><span class="vn">ACTARMCD</span><span class="lab">Actual Arm Code</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Code for the arm the subject actually experienced, which can differ from the planned arm if they got the wrong treatment.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Must be a TA arm code or null; never invent one for a mix-up. Use ARMNRS = UNPLANNED TREATMENT and describe it in ACTARMUD.</li><li>Randomised but never treated: ACTARMCD null, ARMNRS = ASSIGNED, NOT TREATED.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ARMCD">ARMCD</button><button class="rel in" data-go="ACTARM">ACTARM</button><button class="rel in" data-go="ARMNRS">ARMNRS</button><button class="rel in" data-go="ACTARMUD">ACTARMUD</button></div></div>
+
+</div></details></li><li><details class="row" id="ACTARM">
+<summary><span class="vn">ACTARM</span><span class="lab">Description of Actual Arm</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The full name that goes with ACTARMCD.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Synonym Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Null whenever ACTARMCD is null.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ACTARMCD">ACTARMCD</button><button class="rel in" data-go="ARM">ARM</button></div></div>
+
+</div></details></li><li><details class="row" id="ARMNRS">
+<summary><span class="vn">ARMNRS</span><span class="lab">Reason Arm and/or Actual Arm is Null</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Explains why ARMCD and/or ACTARMCD is null: SCREEN FAILURE, NOT ASSIGNED, ASSIGNED, NOT TREATED or UNPLANNED TREATMENT.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>ARMNULRS</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Only populated when at least one of the arm codes is null.</li><li>UNPLANNED TREATMENT must come with a description in ACTARMUD.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ARMCD">ARMCD</button><button class="rel in" data-go="ACTARMCD">ACTARMCD</button><button class="rel in" data-go="ACTARMUD">ACTARMUD</button></div></div>
+
+</div></details></li><li><details class="row" id="ACTARMUD">
+<summary><span class="vn">ACTARMUD</span><span class="lab">Description of Unplanned Actual Arm</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">A description of what the subject actually received when it doesn't match any planned arm.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Only populated when ARMNRS = UNPLANNED TREATMENT.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="ARMNRS">ARMNRS</button><button class="rel in" data-go="ACTARMCD">ACTARMCD</button></div></div>
+
+</div></details></li><li><details class="row" id="COUNTRY">
+<summary><span class="vn">COUNTRY</span><span class="lab">Country</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The country of the subject's site, as a three-letter ISO code, e.g. GBR or USA.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>ISO 3166-1 alpha-3</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>It's the site's country, not the subject's nationality.</li><li>Three-letter codes, not two: GBR, not GB or UK.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SITEID">SITEID</button></div></div>
+
+</div></details></li><li><details class="row" id="DMDTC">
+<summary><span class="vn">DMDTC</span><span class="lab">Date/Time of Collection</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">When the demographic data were collected, usually the screening visit.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd><code>ISO 8601</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Helps explain how AGE was calculated if it's based on the collection date.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DMDY">DMDY</button><button class="rel in" data-go="AGE">AGE</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/iso-8601/" data-go="iso-8601"><small>Tool</small>ISO 8601 converter <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li><details class="row" id="DMDY">
+<summary><span class="vn">DMDY</span><span class="lab">Study Day of Collection</span>
+<span class="tags"><span class="tag Perm">Permissible</span><span class="tag">Num</span></span></summary>
+<div class="body">
+<p class="what">Study day of DMDTC, counted from RFSTDTC, so usually negative.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Timing</dd></div><div><dt>Type</dt><dd>Num</dd></div><div><dt>Core</dt><dd>Permissible</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>No day 0. Null if RFSTDTC is null, e.g. for screen failures.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="DMDTC">DMDTC</button><button class="rel in" data-go="RFSTDTC">RFSTDTC</button></div></div>
+<div><h3>Worked through elsewhere</h3><div class="pglinks"><a class="pglink" href="/tools/study-day/" data-go="study-day"><small>Tool</small>Study day calculator <span aria-hidden="true">→</span></a></div></div>
+</div></details></li><li class="grp"><b>SUPPDM</b>Supplemental qualifiers: extra subject-level values, linked to DM by USUBJID alone</li><li><details class="row" id="SUPPDM-RDOMAIN">
+<summary><span class="vn">RDOMAIN</span><span class="lab">Related Domain Abbreviation</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The domain the extra information belongs to. In SUPPDM that's always DM.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd><code>DOMAIN</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>SUPPDM also carries STUDYID and USUBJID, both Required, matching the parent DM row.</li><li>There's no DOMAIN variable in a SUPP dataset; RDOMAIN does that job.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-IDVAR">IDVAR</button><button class="rel in" data-go="SUPPDM-IDVARVAL">IDVARVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPDM-IDVAR">
+<summary><span class="vn">IDVAR</span><span class="lab">Identifying Variable</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Usually left null in SUPPDM. DM has one row per subject, so USUBJID alone is enough to find the parent row.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>There's no DMSEQ, so there's nothing for IDVAR to point at.</li><li>Null IDVAR is normal here, not an error.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-IDVARVAL">IDVARVAL</button><button class="rel in" data-go="USUBJID">USUBJID</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPDM-IDVARVAL">
+<summary><span class="vn">IDVARVAL</span><span class="lab">Identifying Variable Value</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Null in SUPPDM, for the same reason as IDVAR: USUBJID already identifies the one DM row.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Identifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>If IDVAR is null, IDVARVAL must be null too.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-IDVAR">IDVAR</button><button class="rel in" data-go="USUBJID">USUBJID</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPDM-QNAM">
+<summary><span class="vn">QNAM</span><span class="lab">Qualifier Variable Name</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The short name of the extra variable, i.e. the column name it would have had if DM had a standard slot for it.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Topic</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Maximum 8 characters, can't start with a number, letters, digits and underscores only.</li><li>Only for genuinely non-standard information. Check the DM variables in SDTMIG v3.4 first; many items have a standard home now.</li><li>Text over 200 characters keeps the first 200 in the parent variable; the rest goes here with QNAMs formed by adding 1, 2 and so on to the parent variable name.</li><li>The classic SUPPDM use: when RACE = MULTIPLE, each race goes in its own record (QNAM RACE1, RACE2 and so on). Many sponsors also use a QNAM such as RACEOTH for 'other, specify' text.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-QLABEL">QLABEL</button><button class="rel in" data-go="SUPPDM-QVAL">QVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPDM-QLABEL">
+<summary><span class="vn">QLABEL</span><span class="lab">Qualifier Variable Label</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The readable label for QNAM.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Synonym Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Maximum 40 characters.</li><li>One QNAM, one QLABEL, consistently across the whole dataset.</li><li>For multiple races, the usual labels are 'Race 1', 'Race 2' and so on.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-QNAM">QNAM</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPDM-QVAL">
+<summary><span class="vn">QVAL</span><span class="lab">Data Value</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">The value of the extra variable for that DM record.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Result Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Always character, up to 200 characters.</li><li>No row without a value. If QVAL would be blank, leave the record out.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-QNAM">QNAM</button><button class="rel in" data-go="SUPPDM-QORIG">QORIG</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPDM-QORIG">
+<summary><span class="vn">QORIG</span><span class="lab">Origin</span>
+<span class="tags"><span class="tag Req">Required</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Where the value came from: collected, derived, assigned and so on.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Required</dd></div><div><dt>Codelist</dt><dd>None</dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Should agree with the origin you give for that QNAM in define.xml.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-QEVAL">QEVAL</button><button class="rel in" data-go="SUPPDM-QVAL">QVAL</button></div></div>
+
+</div></details></li><li><details class="row" id="SUPPDM-QEVAL">
+<summary><span class="vn">QEVAL</span><span class="lab">Evaluator</span>
+<span class="tags"><span class="tag Exp">Expected</span><span class="tag">Char</span></span></summary>
+<div class="body">
+<p class="what">Who made the judgement, for subjective values only, e.g. INVESTIGATOR or SPONSOR.</p>
+<dl class="meta"><div><dt>Role</dt><dd>Record Qualifier</dd></div><div><dt>Type</dt><dd>Char</dd></div><div><dt>Core</dt><dd>Expected</dd></div><div><dt>Codelist</dt><dd><code>EVAL</code></dd></div></dl>
+<div><h3>Watch out for</h3><ul class="tips"><li>Null for objective values such as data copied straight from the CRF.</li></ul></div>
+<div><h3>Related</h3><div class="rels"><button class="rel in" data-go="SUPPDM-QORIG">QORIG</button></div></div>
+
+</div></details></li></ul>
+<div id="toolview"></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names, labels and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="DM";
+</script>
+<script src="/assets/app.js"></script>
+
+
+</body>
+</html>
