@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#141b2d">
+<link rel="stylesheet" href="/assets/site.css?v=81cd813f">
+<title>Merging SUPP-- domains: SAS and R code | The Clinical Programmer’s Survival Kit</title>
+<meta name="description" content="Put the extra variables held in a supplemental qualifier dataset, such as SUPPAE, back onto their parent domain as ordinary columns.">
+<link rel="canonical" href="https://theclinicalprogrammerssurvivalkit.com/recipes/supp-merge/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Clinical Programmer’s Survival Kit">
+<meta property="og:title" content="Merging SUPP-- domains: SAS and R code | The Clinical Programmer’s Survival Kit">
+<meta property="og:description" content="Put the extra variables held in a supplemental qualifier dataset, such as SUPPAE, back onto their parent domain as ordinary columns.">
+<meta property="og:url" content="https://theclinicalprogrammerssurvivalkit.com/recipes/supp-merge/">
+<meta property="og:image" content="https://theclinicalprogrammerssurvivalkit.com/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Clinical Programmer’s Survival Kit: SDTM and ADaM explained in plain English, with tools, recipes and figures">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Merging SUPP-- domains: SAS and R code | The Clinical Programmer’s Survival Kit">
+<meta name="twitter:description" content="Put the extra variables held in a supplemental qualifier dataset, such as SUPPAE, back onto their parent domain as ordinary columns.">
+<meta name="twitter:image" content="https://theclinicalprogrammerssurvivalkit.com/assets/og-card.png">
+</head>
+<body>
+<header class="topbar">
+ <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+ <a class="brand" href="/" id="home"><h1>The Clinical Programmer’s Survival Kit</h1><p>An independent reference for clinical programmers</p></a>
+ <div class="hctl"><a class="about-link" id="about-link" href="/about/">About</a>
+ <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+  <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"></path></svg>
+  <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"></circle><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></g></svg>
+ </button></div>
+</header>
+<div class="shell">
+<div class="scrim" id="scrim" hidden=""></div>
+<nav class="side" id="side" aria-label="Site sections"><p class="grp">Reference</p><details data-k="SDTM"><summary>SDTM<span class="n">32</span></summary><ul><li><a href="/sdtm/dm/" data-id="DM">DM<small>Demographics</small></a></li><li><a href="/sdtm/ds/" data-id="DS">DS<small>Disposition</small></a></li><li><a href="/sdtm/ex/" data-id="EX">EX<small>Exposure</small></a></li><li><a href="/sdtm/ec/" data-id="EC">EC<small>Exposure as Collected</small></a></li><li><a href="/sdtm/ae/" data-id="AE">AE<small>Adverse Events</small></a></li><li><a href="/sdtm/lb/" data-id="LB">LB<small>Laboratory Test Results</small></a></li><li><a href="/sdtm/vs/" data-id="VS">VS<small>Vital Signs</small></a></li><li><a href="/sdtm/ie/" data-id="IE">IE<small>Inclusion/Exclusion Criteria Not Met</small></a></li><li><a href="/sdtm/sv/" data-id="SV">SV<small>Subject Visits</small></a></li><li><a href="/sdtm/se/" data-id="SE">SE<small>Subject Elements</small></a></li><li><a href="/sdtm/eg/" data-id="EG">EG<small>ECG Test Results</small></a></li><li><a href="/sdtm/qs/" data-id="QS">QS<small>Questionnaires</small></a></li><li><a href="/sdtm/mh/" data-id="MH">MH<small>Medical History</small></a></li><li><a href="/sdtm/cm/" data-id="CM">CM<small>Concomitant/Prior Medications</small></a></li><li><a href="/sdtm/pr/" data-id="PR">PR<small>Procedures</small></a></li><li><a href="/sdtm/co/" data-id="CO">CO<small>Comments</small></a></li><li><a href="/sdtm/dv/" data-id="DV">DV<small>Protocol Deviations</small></a></li><li><a href="/sdtm/ce/" data-id="CE">CE<small>Clinical Events</small></a></li><li><a href="/sdtm/ho/" data-id="HO">HO<small>Healthcare Encounters</small></a></li><li><a href="/sdtm/pe/" data-id="PE">PE<small>Physical Examination</small></a></li><li><a href="/sdtm/fa/" data-id="FA">FA<small>Findings About Events or Interventions</small></a></li><li><a href="/sdtm/pc/" data-id="PC">PC<small>Pharmacokinetics Concentrations</small></a></li><li><a href="/sdtm/pp/" data-id="PP">PP<small>Pharmacokinetics Parameters</small></a></li><li><a href="/sdtm/tu/" data-id="TU">TU<small>Tumor/Lesion Identification</small></a></li><li><a href="/sdtm/tr/" data-id="TR">TR<small>Tumor/Lesion Results</small></a></li><li><a href="/sdtm/rs/" data-id="RS">RS<small>Disease Response and Clin Classification</small></a></li><li><a href="/sdtm/su/" data-id="SU">SU<small>Substance Use</small></a></li><li><a href="/sdtm/sc/" data-id="SC">SC<small>Subject Characteristics</small></a></li><li><a href="/sdtm/da/" data-id="DA">DA<small>Product Accountability</small></a></li><li><a href="/sdtm/dd/" data-id="DD">DD<small>Death Details</small></a></li><li><a href="/sdtm/relrec/" data-id="RELREC">RELREC<small>Related Records</small></a></li><li><a href="/sdtm/td/" data-id="TD">Trial design<small>TA, TE, TV, TI and TS</small></a></li></ul></details><details data-k="ADaM"><summary>ADaM<span class="n">13</span></summary><ul><li><a href="/adam/adsl/" data-id="ADSL">ADSL<small>Subject-Level</small></a></li><li><a href="/adam/adex/" data-id="ADEX">ADEX<small>Exposure</small></a></li><li><a href="/adam/adae/" data-id="ADAE">ADAE<small>Adverse Events</small></a></li><li><a href="/adam/adcm/" data-id="ADCM">ADCM<small>Concomitant Medications</small></a></li><li><a href="/adam/admh/" data-id="ADMH">ADMH<small>Medical History</small></a></li><li><a href="/adam/adlb/" data-id="ADLB">ADLB<small>Laboratory</small></a></li><li><a href="/adam/advs/" data-id="ADVS">ADVS<small>Vital Signs</small></a></li><li><a href="/adam/adeg/" data-id="ADEG">ADEG<small>ECG</small></a></li><li><a href="/adam/adqs/" data-id="ADQS">ADQS<small>Questionnaire</small></a></li><li><a href="/adam/adpc/" data-id="ADPC">ADPC<small>ADNCA / ADPC: PK Concentrations for Non-compartmental Analysis</small></a></li><li><a href="/adam/adpp/" data-id="ADPP">ADPP<small>PK Parameters</small></a></li><li><a href="/adam/adrs/" data-id="ADRS">ADRS<small>Response</small></a></li><li><a href="/adam/adtte/" data-id="ADTTE">ADTTE<small>Time-to-Event</small></a></li></ul></details><p class="grp">Programming</p><details data-k="TOOLS"><summary>Derivation tools<span class="n">6</span></summary><ul><li><a href="/tools/study-day/" data-id="study-day">Study day calculator</a></li><li><a href="/tools/iso-8601/" data-id="iso-8601">ISO 8601 converter</a></li><li><a href="/tools/date-imputation/" data-id="date-imputation">Date imputation</a></li><li><a href="/tools/visit-windows/" data-id="visit-windows">Visit windowing</a></li><li><a href="/tools/age/" data-id="age">Age calculator</a></li><li><a href="/tools/vitals-ecg/" data-id="vitals-ecg">Vitals and ECG</a></li></ul></details><details data-k="RECIPES"><summary>Code recipes<span class="n">7</span></summary><ul><li><a href="/recipes/teae-flag/" data-id="teae-flag">Treatment-emergent AEs</a></li><li><a href="/recipes/first-occurrence/" data-id="first-occurrence">First occurrence flags</a></li><li><a href="/recipes/baseline-change/" data-id="baseline-change">Baseline and change</a></li><li><a href="/recipes/pfs-os/" data-id="pfs-os">PFS and OS</a></li><li><a href="/recipes/eair/" data-id="eair">Exposure-adjusted rates</a></li><li><a href="/recipes/ecg-triplicates/" data-id="ecg-triplicates">ECG triplicates</a></li><li><a href="/recipes/supp-merge/" data-id="supp-merge" aria-current="page">Merging SUPP-- domains</a></li></ul></details><p class="grp">Figures</p><details data-k="FIG-Efficacy"><summary>Efficacy<span class="n">2</span></summary><ul><li><a href="/figures/kaplan-meier/" data-id="kaplan-meier">Kaplan–Meier plot</a></li><li><a href="/figures/forest-plot/" data-id="forest-plot">Forest plot</a></li></ul></details><details data-k="FIG-Oncology"><summary>Oncology<span class="n">3</span></summary><ul><li><a href="/figures/waterfall/" data-id="waterfall">Waterfall plot</a></li><li><a href="/figures/spider-plot/" data-id="spider-plot">Spider plot</a></li><li><a href="/figures/swimmer-plot/" data-id="swimmer-plot">Swimmer plot</a></li></ul></details><details data-k="FIG-Safety"><summary>Safety<span class="n">2</span></summary><ul><li><a href="/figures/edish/" data-id="edish">eDISH plot</a></li><li><a href="/figures/ae-dot-plot/" data-id="ae-dot-plot">AE dot plot</a></li></ul></details><details data-k="FIG-General"><summary>General<span class="n">2</span></summary><ul><li><a href="/figures/mean-over-time/" data-id="mean-over-time">Mean over time</a></li><li><a href="/figures/box-plot/" data-id="box-plot">Box plot by visit</a></li></ul></details><p class="grp">Site</p><ul class="flat"><li><a href="/about/" data-id="about">About this site</a></li><li><a href="/privacy/">Privacy</a></li></ul></nav>
+<main class="main" id="main">
+<div class="gsearch" role="search">
+ <svg class="gico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+ <input id="gq" type="search" placeholder="Search variables, datasets, tools, recipes and figures…" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-autocomplete="list" data-ph="Search variables, datasets, tools, recipes and figures…">
+ <kbd class="gkey" aria-hidden="true">/</kbd>
+ <div class="gres" id="gres" role="listbox" hidden=""></div>
+</div>
+<p class="crumb" id="crumb">Programming / Code recipes</p>
+<div class="dom" id="dom"><h2>Merging SUPP-- domains</h2><p>Put the extra variables held in a supplemental qualifier dataset, such as SUPPAE, back onto their parent domain as ordinary columns.</p></div>
+<div class="bar" id="bar">
+ <div class="stds" id="stds" hidden=""><button class="std" data-s="SDTM" aria-pressed="false">SDTM</button><button class="std" data-s="ADaM" aria-pressed="false">ADaM</button><button class="std" data-s="TOOLS" aria-pressed="false">Tools</button><button class="std" data-s="FIGS" aria-pressed="false">Figures</button><button class="std" data-s="RECIPES" aria-pressed="true">Recipes</button></div>
+ <div id="filters">
+ <div class="tabs" id="tabs" role="tablist" hidden=""><button class="tab" role="tab" data-tool="teae-flag" aria-selected="false">Treatment-emergent AEs</button><button class="tab" role="tab" data-tool="first-occurrence" aria-selected="false">First occurrence flags</button><button class="tab" role="tab" data-tool="baseline-change" aria-selected="false">Baseline and change</button><button class="tab" role="tab" data-tool="pfs-os" aria-selected="false">PFS and OS</button><button class="tab" role="tab" data-tool="eair" aria-selected="false">Exposure-adjusted rates</button><button class="tab" role="tab" data-tool="ecg-triplicates" aria-selected="false">ECG triplicates</button><button class="tab" role="tab" data-tool="supp-merge" aria-selected="true">Merging SUPP-- domains</button></div>
+ <input id="q" class="search" type="search" hidden="" aria-hidden="true">
+ <div class="chips" id="core" role="group" aria-label="Filter by core" hidden="">
+  <button class="chip" data-c="all" aria-pressed="true">All</button>
+  <button class="chip" data-c="Req" aria-pressed="false">Required</button>
+  <button class="chip" data-c="Exp" id="echip" aria-pressed="false">Expected</button>
+  <button class="chip" data-c="Cond" id="cchip" aria-pressed="false" hidden="">Conditional</button>
+  <button class="chip" data-c="Perm" aria-pressed="false">Permissible</button>
+ </div>
+ </div>
+</div>
+<p class="count" id="count"></p>
+<ul class="list" id="list"></ul>
+<div id="toolview"><div class="ptabs" role="tablist" aria-label="Page sections"><button class="ptab" role="tab" type="button" data-ptab="overview" aria-selected="true">Overview</button><button class="ptab" role="tab" type="button" data-ptab="input" aria-selected="false">Input data</button><button class="ptab" role="tab" type="button" data-ptab="sas" aria-selected="false">SAS code</button><button class="ptab" role="tab" type="button" data-ptab="r" aria-selected="false">R code</button></div><section class="calc recipe" id="pg-supp-merge"><h4 class="sas-h">The problem</h4><p>SDTM keeps sponsor-specific variables out of the main domain. Each value sits in a SUPP-- dataset as its own row, with QNAM naming the variable and QVAL holding the value. To use them in ADaM or a listing, you turn those rows into columns and join them back to the right parent records.</p>
+<h4 class="sas-h">The usual rules</h4><ul class="tips"><li>RDOMAIN names the parent domain, and IDVAR names the parent variable that links the two, usually --SEQ.</li><li>IDVARVAL holds the linking value as text, so convert it to a number when the parent variable is numeric.</li><li>When IDVAR and IDVARVAL are blank, the value belongs to the whole subject, so join on USUBJID alone (common in SUPPDM).</li><li>Transpose by the link: QNAM becomes the new variable name, QLABEL its label and QVAL its value.</li><li>Use a left join, so parent records with no SUPP-- values are kept.</li></ul>
+<p class="sample">Your SAP has the final say on every one of these.</p>
+<h4 class="sas-h">Watch out for</h4><ul class="tips"><li>Each USUBJID, IDVAR, IDVARVAL and QNAM combination should appear only once. Check before transposing, because duplicates make SAS stop with an error and R make list columns.</li><li>QVAL is always character, up to 200 long. Convert numbers and set sensible lengths before the values reach ADaM.</li><li>A SUPP-- dataset can mix links, such as some rows on AESEQ and others on AEGRPID. Merge each IDVAR separately.</li><li>QNAM values become variable names, so they must be valid names of up to 8 characters. That's already an SDTM rule, but legacy data can break it.</li><li>In ADaM, keep the QNAM as the variable name where you can, so reviewers can trace it back to SUPP--.</li></ul>
+<h4 class="sas-h">Related variables</h4><p class="relvars"><a href="/sdtm/ae/#SUPPAE-QNAM" data-go="SUPPAE-QNAM"><code>QNAM</code></a> <a href="/sdtm/ae/#SUPPAE-QVAL" data-go="SUPPAE-QVAL"><code>QVAL</code></a> <a href="/sdtm/ae/#SUPPAE-QLABEL" data-go="SUPPAE-QLABEL"><code>QLABEL</code></a> <a href="/sdtm/ae/#SUPPAE-IDVAR" data-go="SUPPAE-IDVAR"><code>IDVAR</code></a> <a href="/sdtm/ae/#SUPPAE-IDVARVAL" data-go="SUPPAE-IDVARVAL"><code>IDVARVAL</code></a> <a href="/sdtm/ae/#SUPPAE-RDOMAIN" data-go="SUPPAE-RDOMAIN"><code>RDOMAIN</code></a></p></section><div data-prerendered-tab="input" hidden=""><section class="calc recipe" id="pg-supp-merge"><h4 class="sas-h">Worked example</h4><p class="sample">Two subjects with four AEs between them. SUPPAE holds two sponsor-defined variables, AETRTEM and AEINFRX (an infusion reaction flag), for some of those AEs.</p>
+<p class="exlab">AE</p><div class="tscroll"><table class="sdy mini"><thead><tr><th>USUBJID</th><th>AESEQ</th><th>AETERM</th></tr></thead><tbody><tr><td>01-001</td><td>1</td><td>Headache</td></tr><tr><td>01-001</td><td>2</td><td>Rash</td></tr><tr><td>01-001</td><td>3</td><td>Nausea</td></tr><tr><td>01-002</td><td>1</td><td>Cough</td></tr></tbody></table></div><p class="exlab">SUPPAE</p><div class="tscroll"><table class="sdy mini"><thead><tr><th>USUBJID</th><th>RDOMAIN</th><th>IDVAR</th><th>IDVARVAL</th><th>QNAM</th><th>QVAL</th></tr></thead><tbody><tr><td>01-001</td><td>AE</td><td>AESEQ</td><td>1</td><td>AETRTEM</td><td>Y</td></tr><tr><td>01-001</td><td>AE</td><td>AESEQ</td><td>2</td><td>AETRTEM</td><td>Y</td></tr><tr><td>01-001</td><td>AE</td><td>AESEQ</td><td>2</td><td>AEINFRX</td><td>Y</td></tr><tr><td>01-002</td><td>AE</td><td>AESEQ</td><td>1</td><td>AETRTEM</td><td>N</td></tr></tbody></table></div>
+<p class="exlab">Result</p><div class="tscroll"><table class="sdy mini"><thead><tr><th>USUBJID</th><th>AESEQ</th><th>AETERM</th><th>AETRTEM</th><th>AEINFRX</th></tr></thead><tbody><tr><td>01-001</td><td>1</td><td>Headache</td><td>Y</td><td></td></tr><tr><td>01-001</td><td>2</td><td>Rash</td><td>Y</td><td>Y</td></tr><tr><td>01-001</td><td>3</td><td>Nausea</td><td></td><td></td></tr><tr><td>01-002</td><td>1</td><td>Cough</td><td>N</td><td></td></tr></tbody></table></div></section></div><div data-prerendered-tab="sas" hidden=""><section class="calc recipe" id="pg-supp-merge"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code>/* Merge SUPPAE back onto AE: one new column per QNAM        */
+/* IDVAR is AESEQ here, so IDVARVAL becomes a number to match  */
+
+data suppae1 (keep=usubjid aeseq qnam qlabel qval);
+  set suppae;
+  where rdomain eq 'AE' and idvar eq 'AESEQ';
+  aeseq = input(idvarval, best32.);
+  label qval = 'Data Value';   /* makes _LABEL_ predictable */
+run;
+
+proc sort data=suppae1;
+  by usubjid aeseq qnam;
+run;
+
+/* QNAM becomes the variable name, QLABEL its label */
+proc transpose data=suppae1 out=suppae2 (drop=_name_ _label_);
+  by usubjid aeseq;
+  id qnam;
+  idlabel qlabel;
+  var qval;
+run;
+
+proc sort data=ae out=ae1;
+  by usubjid aeseq;
+run;
+
+/* Keep every AE record, with or without SUPPAE values */
+data ae2;
+  merge ae1 (in=inae) suppae2;
+  by usubjid aeseq;
+  if inae;
+run;</code></pre></div></div></section></div><div data-prerendered-tab="r" hidden=""><section class="calc recipe" id="pg-supp-merge"><div class="sas"><div class="sas-in"><button class="copy" data-copycode="" type="button">Copy</button><pre><code># Merge SUPPAE back onto AE: one new column per QNAM
+library(dplyr)
+library(tidyr)
+
+suppae_wide &lt;- suppae %&gt;%
+  filter(RDOMAIN == "AE", IDVAR == "AESEQ") %&gt;%
+  mutate(AESEQ = as.numeric(IDVARVAL)) %&gt;%           # IDVARVAL is always text
+  select(USUBJID, AESEQ, QNAM, QVAL) %&gt;%
+  pivot_wider(names_from = QNAM, values_from = QVAL)
+
+# Keep every AE record, with or without SUPPAE values
+ae &lt;- ae %&gt;%
+  left_join(suppae_wide, by = c("USUBJID", "AESEQ"))
+
+# pharmaverse alternative (metatools package), which also handles
+# subject-level records and other IDVARs:
+# ae &lt;- metatools::combine_supp(ae, suppae)</code></pre></div></div></section></div></div>
+<footer>
+ <p>An independent, unofficial guide. Explanations are original and are not CDISC text. <span id="src">Variable names and Core status follow SDTMIG v3.4, ADaMIG v1.3, ADaM OCCDS v1.1 and the ADaMIG for NCA Input Data v1.0; the short descriptions are our own.</span> For the authoritative standard, see <a href="https://www.cdisc.org/standards/foundational/sdtmig">CDISC SDTMIG</a>. Controlled terminology is published by <a href="https://evs.nci.nih.gov/ftp1/CDISC/">NCI EVS</a>.</p>
+ <p>CDISC is a registered trademark of the Clinical Data Interchange Standards Consortium. This site isn't affiliated with or endorsed by CDISC.</p>
+</footer>
+</main>
+</div>
+<script>
+window.SK_STATIC=1;window.SK_ROUTE="supp-merge";
+</script>
+<script src="/assets/app.js?v=373f8fd8"></script>
+
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "91f651b38d424e2c89fc06fa619ed0db"}'></script>
+</body>
+</html>
